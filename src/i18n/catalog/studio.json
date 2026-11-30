@@ -202,5 +202,21 @@
   "m_0e5daffdb4bf": {
     "en": "Wireless update speed, range and physical power-loss recovery remain unverified.",
     "zh-Hant": "無線更新速度、距離與實物斷電恢復仍待驗證。"
+  },
+  "m_14bec1a1e97a": {
+    "en": "23 distinct lighting effects with shared white/gray defaults.",
+    "zh-Hant": "23 種獨立燈效，共用白／灰預設顏色。"
+  },
+  "m_603f2bc3c995": {
+    "en": "Choose a recent project, recovery snapshot or version backup at every launch.",
+    "zh-Hant": "每次啟動皆可選擇最近專案、復原快照或版本備份。"
+  },
+  "m_7b8ebbee57cd": {
+    "en": "Drop clips before or after occupied clips without overwriting your arrangement.",
+    "zh-Hant": "將片段放在既有片段前後，不覆寫編排。"
+  },
+  "m_08a8cee85025": {
+    "en": "Upgrade existing wireless players before sending programs with new effects.",
+    "zh-Hant": "傳送新燈效節目前，可先無線升級既有播放器。"
   }
 }
