@@ -1,5 +1,59 @@
 [
   {
+    "version": "0.11.0",
+    "date": "2026-12-01",
+    "changes": {
+      "en": {
+        "added": [
+          "A project center at every launch, with recent projects, recovery and version backups.",
+          "Drag clips onto the front or back of occupied clips with a visible placement preview.",
+          "Six native effects: alternating bands, meteor shower, center spread, lightning arcs, energy charge and beat segments.",
+          "Wireless player migration preserves the existing programs before installing new-effect programs."
+        ],
+        "improved": [
+          "Effect capability checks explain when to upgrade the player; old effect numbering and network identity remain compatible.",
+          "Startup choices preserve recovery data, and update restarts retain the original project path and unsaved state."
+        ],
+        "fixed": [
+          "Overlapping clip drops try adjacent placement instead of silently reverting.",
+          "Trim handles stop at neighboring clips without moving or overwriting existing edits."
+        ]
+      },
+      "zh-CN": {
+        "added": [
+          "每次启动显示项目中心，提供最近项目、恢复及版本备份。",
+          "片段拖到已有片段上可前后吸附，并显示实际落点。",
+          "六种原生灯效：色块交替、流星雨、中心扩散、电弧闪电、能量蓄积及节拍分区。",
+          "支持无线迁移播放器，先保留设备原节目，再安装含新灯效的编排。"
+        ],
+        "improved": [
+          "根据设备灯效能力说明何时需要升级播放器；旧效果编号及网络身份保持兼容。",
+          "启动选择保护恢复资料，更新重启继续保留原项目路径及未保存状态。"
+        ],
+        "fixed": [
+          "片段重叠时尝试相邻位置，不再无提示地还原。",
+          "裁剪在相邻片段处停止，不移动或覆盖已有编排。"
+        ]
+      },
+      "zh-TW": {
+        "added": [
+          "每次啟動顯示專案中心，提供最近專案、復原及版本備份。",
+          "片段拖到既有片段上可前後吸附，並顯示實際落點。",
+          "六種原生燈效：色塊交替、流星雨、中心擴散、電弧閃電、能量蓄積及節拍分區。",
+          "支援無線遷移播放器，先保留裝置原節目，再安裝含新燈效的編排。"
+        ],
+        "improved": [
+          "依裝置燈效能力說明何時需要升級播放器；舊效果編號及網路身分保持相容。",
+          "啟動選擇保護復原資料，更新重啟繼續保留原專案路徑及未儲存狀態。"
+        ],
+        "fixed": [
+          "片段重疊時嘗試相鄰位置，不再無提示地還原。",
+          "裁剪在相鄰片段處停止，不移動或覆蓋既有編排。"
+        ]
+      }
+    }
+  },
+  {
     "version": "0.10.0",
     "date": "2026-11-30",
     "changes": {

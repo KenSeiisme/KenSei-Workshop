@@ -1,38 +1,40 @@
-version: 0.10.0
+version: 0.11.0
 files:
-  - url: https://2nuoywu6nupmxirk.public.blob.vercel-storage.com/kensei-studio/windows/x64/0.10.0/KenSei-Studio-0.10.0-Setup.exe
-    sha512: yd+Y5U+zXLB2JtwO8zXjW/KDB8ItymEbz2D1acMPUmnC+X06CfVC2387K9+5V+3FJgLAyVrWQH0cqvzA4cSzLg==
-    size: 125842359
-path: https://2nuoywu6nupmxirk.public.blob.vercel-storage.com/kensei-studio/windows/x64/0.10.0/KenSei-Studio-0.10.0-Setup.exe
-sha512: yd+Y5U+zXLB2JtwO8zXjW/KDB8ItymEbz2D1acMPUmnC+X06CfVC2387K9+5V+3FJgLAyVrWQH0cqvzA4cSzLg==
-releaseDate: 2026-11-30T14:31:01.371Z
-releaseName: KenSei Studio 0.10.0
+  - url: https://2nuoywu6nupmxirk.public.blob.vercel-storage.com/kensei-studio/windows/x64/0.11.0/KenSei-Studio-0.11.0-Setup.exe
+    sha512: MF22X4IejkP7vDy55AQRli3KuFFu0LJlS1o/f3fzAXcKs/yGVb7tdSGIDXs9XmkyJTyOpJMtXabqJ6pMyghSqA==
+    size: 125858020
+path: https://2nuoywu6nupmxirk.public.blob.vercel-storage.com/kensei-studio/windows/x64/0.11.0/KenSei-Studio-0.11.0-Setup.exe
+sha512: MF22X4IejkP7vDy55AQRli3KuFFu0LJlS1o/f3fzAXcKs/yGVb7tdSGIDXs9XmkyJTyOpJMtXabqJ6pMyghSqA==
+releaseDate: 2026-11-30T19:43:58.063Z
+releaseName: KenSei Studio 0.11.0
 releaseNotes: >
   ADDED
 
-  - Recent projects, self-contained version backups and a local diagnostics
-  panel.
+  - A project center at every launch, with recent projects, recovery and version
+  backups.
 
-  - Five-minute backup history with five versions per project and a protected
-  latest version.
+  - Drag clips onto the front or back of occupied clips with a visible placement
+  preview.
+
+  - Six native effects: alternating bands, meteor shower, center spread,
+  lightning arcs, energy charge and beat segments.
+
+  - Wireless player migration preserves the existing programs before installing
+  new-effect programs.
 
 
   IMPROVED
 
-  - Session-bound saves, two-generation recovery and background project
-  compression.
+  - Effect capability checks explain when to upgrade the player; old effect
+  numbering and network identity remain compatible.
 
-  - Consistent workspace dialogs, keyboard focus, compact layout and persistent
-  device-task status.
-
-  - Cancellable audio analysis and protection against stale project or song
-  requests.
+  - Startup choices preserve recovery data, and update restarts retain the
+  original project path and unsaved state.
 
 
   FIXED
 
-  - Pending recovery is no longer overwritten before you choose to restore or
-  dismiss it.
+  - Overlapping clip drops try adjacent placement instead of silently reverting.
 
-  - Saving during edits preserves unsaved changes; outdated tasks cannot change
-  another project.
+  - Trim handles stop at neighboring clips without moving or overwriting
+  existing edits.
