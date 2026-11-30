@@ -1,5 +1,56 @@
 [
   {
+    "version": "0.10.0",
+    "date": "2026-11-30",
+    "changes": {
+      "en": {
+        "added": [
+          "Recent projects, self-contained version backups and a local diagnostics panel.",
+          "Five-minute backup history with five versions per project and a protected latest version."
+        ],
+        "improved": [
+          "Session-bound saves, two-generation recovery and background project compression.",
+          "Consistent workspace dialogs, keyboard focus, compact layout and persistent device-task status.",
+          "Cancellable audio analysis and protection against stale project or song requests."
+        ],
+        "fixed": [
+          "Pending recovery is no longer overwritten before you choose to restore or dismiss it.",
+          "Saving during edits preserves unsaved changes; outdated tasks cannot change another project."
+        ]
+      },
+      "zh-CN": {
+        "added": [
+          "最近项目、完整版本备份及本地诊断面板。",
+          "每五分钟自动备份，每项目五份并保护最新版本。"
+        ],
+        "improved": [
+          "绑定项目会话的保存、双代恢复及后台项目压缩。",
+          "统一弹窗、键盘焦点、小窗口布局与持续显示的设备任务状态。",
+          "可取消音乐分析，防止旧项目或歌曲请求写回。"
+        ],
+        "fixed": [
+          "处理恢复选择前不再覆盖待恢复内容。",
+          "保存中继续编辑保留未保存状态；过期任务不能改变其他项目。"
+        ]
+      },
+      "zh-TW": {
+        "added": [
+          "最近專案、完整版本備份及本機診斷面板。",
+          "每五分鐘自動備份，每專案五份並保護最新版本。"
+        ],
+        "improved": [
+          "綁定專案工作階段的儲存、雙代復原及背景專案壓縮。",
+          "統一對話框、鍵盤焦點、小視窗版面與持續顯示的裝置工作狀態。",
+          "可取消音樂分析，防止舊專案或歌曲請求寫回。"
+        ],
+        "fixed": [
+          "處理復原選擇前不再覆蓋待復原內容。",
+          "儲存中繼續編輯保留未儲存狀態；過期工作不能改變其他專案。"
+        ]
+      }
+    }
+  },
+  {
     "version": "0.9.2",
     "date": "2026-11-05",
     "changes": {
@@ -333,7 +384,9 @@
           "复制道具时包含全部歌曲轨道，生成新标识并要求重新确认 GPIO。",
           "调整音量时预览与灯光持续运行，不影响固件构建结果。"
         ],
-        "fixed": ["节目副本共用音频文件，保留撤销所需的音乐资源。"]
+        "fixed": [
+          "节目副本共用音频文件，保留撤销所需的音乐资源。"
+        ]
       },
       "zh-TW": {
         "added": [
@@ -345,7 +398,9 @@
           "複製道具時包含全部歌曲軌道，產生新識別碼並要求重新確認 GPIO。",
           "調整音量時預覽與燈光持續執行，不影響韌體建置結果。"
         ],
-        "fixed": ["節目副本共用音訊檔案，保留復原所需的音樂資源。"]
+        "fixed": [
+          "節目副本共用音訊檔案，保留復原所需的音樂資源。"
+        ]
       }
     }
   },
@@ -379,7 +434,9 @@
           "更新前保存工作区，重启后恢复，保留项目与编译缓存。",
           "KenSei Workshop 提供 Windows 下载与更新源。"
         ],
-        "fixed": ["保护快速播放／暂停及切歌，避免旧音频回调影响当前播放。"]
+        "fixed": [
+          "保护快速播放／暂停及切歌，避免旧音频回调影响当前播放。"
+        ]
       },
       "zh-TW": {
         "added": [
@@ -392,7 +449,9 @@
           "更新前儲存工作區，重新啟動後還原，保留專案與編譯快取。",
           "KenSei Workshop 提供 Windows 下載與更新來源。"
         ],
-        "fixed": ["保護快速播放／暫停及切歌，避免舊音訊回呼影響目前播放。"]
+        "fixed": [
+          "保護快速播放／暫停及切歌，避免舊音訊回呼影響目前播放。"
+        ]
       }
     }
   },
