@@ -77,8 +77,9 @@ const {
     );
     await row.getByRole("button", { name: "邀請遊戲" }).click();
     const choices = page.locator("#friend-game-choice:modal a");
-    assert.equal(await choices.count(), 4);
-    for (const game of ["go", "chess", "xiangqi", "pong"])
+    const inviteGames = ["go", "chess", "xiangqi", "pong", "block-drop"];
+    assert.equal(await choices.count(), inviteGames.length);
+    for (const game of inviteGames)
       assert.equal(
         await page
           .locator(
