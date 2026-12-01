@@ -57,16 +57,21 @@ const base = process.env.TEST_BASE_URL || "http://127.0.0.1:8769";
     assert(await room.locator("#drop-versus-sign-in").isVisible());
     await room.locator("#drop-versus-close").click();
     assert(await page.locator("#game-resume").isVisible());
-    assert(
-      await page
-        .locator(".drop-versus-open")
-        .evaluate((button) => button === document.activeElement),
+    await page.waitForFunction(() =>
+      document.activeElement?.classList.contains("drop-versus-open"),
     );
     assert(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth + 1,
       ),
     );
+    await page.goto(base + "/zh-hant/games/block-drop/?code=4F12E0AA");
+    await page.locator(".drop-versus-dialog[open]").waitFor();
+    assert.equal(
+      await page.locator("#drop-versus-code").inputValue(),
+      "4F12E0AA",
+    );
+    assert(await page.locator("#drop-versus-join").isVisible());
     assert.deepEqual(errors, []);
     console.log(
       "PASS Block Drop mobile five-piece queue, key remap, Practice undo/touch, bilingual room entry, focus restore.",

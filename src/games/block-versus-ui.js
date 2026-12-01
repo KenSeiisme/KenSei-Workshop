@@ -83,7 +83,11 @@ export function mountDropVersus(root, { getOptions, cover, paint, mini }) {
   const $ = (selector) => dialog.querySelector(selector);
   const status = $("#drop-versus-status");
   const codeInput = $("#drop-versus-code");
-  codeInput.value = (link.searchParams.get("room") || "").slice(0, 8);
+  codeInput.value = (
+    link.searchParams.get("room") ||
+    link.searchParams.get("code") ||
+    ""
+  ).slice(0, 8);
   const stage = $("#drop-versus-stage");
   const trigger = document.createElement("button");
   trigger.type = "button";
