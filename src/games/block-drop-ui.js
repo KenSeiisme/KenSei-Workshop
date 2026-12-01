@@ -188,11 +188,15 @@ export function createDropUI(ctx) {
           : award?.lines === 4
             ? uiMsg("Four-line clear")
             : "";
-    const feedback = award?.lines
-      ? uiMsg("{0} combo · {1} back-to-back", [
-          Math.max(0, award.combo),
-          award.chain,
-        ])
+    const counters = [];
+    if (s.combo > 0) counters.push(uiMsg("Combo ×{0}", [s.combo]));
+    if (s.backToBack > 1) counters.push(uiMsg("B2B ×{0}", [s.backToBack]));
+    const feedback = counters.length
+      ? uiJoin(
+          counters.flatMap((label, index) =>
+            index ? [" · ", label] : [label],
+          ),
+        )
       : "";
     uiText(
       board.querySelector("#drop-award"),

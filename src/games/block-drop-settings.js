@@ -363,8 +363,11 @@ export function mountDropSettings(root, mode) {
   node.append(rules);
   root.append(node);
   function update() {
-    custom.hidden = mode() !== "custom";
+    custom.hidden =
+      mode() !== "custom" ||
+      root.closest("[data-game]")?.dataset.dropMode === "friend";
   }
+  root.closest("[data-game]")?.addEventListener("drop-mode-change", update);
   update();
   return { read: () => structuredClone(saved), update };
 }
