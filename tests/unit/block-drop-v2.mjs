@@ -115,9 +115,9 @@ const round = createRound(31, [defaultHandling, defaultHandling]);
 assert.deepEqual(round.boards[0].queue, round.boards[1].queue);
 const hard = INPUTS.indexOf("hard");
 assert.throws(() =>
-  resolveWindow(round, [Array.from({ length: 9 }, () => [2, hard]), []], 15),
+  resolveWindow(round, [Array.from({ length: 9 }, () => [2, hard]), []], 60),
 );
-assert.equal(resolveWindow(round, [[[2, hard]], [[2, hard]]], 15).winner, null);
+assert.equal(resolveWindow(round, [[[2, hard]], [[2, hard]]], 60).winner, null);
 assert.deepEqual(round.boards[0], round.boards[1]);
 insertGarbage(round.boards[0], [3, 6]);
 assert.deepEqual(
