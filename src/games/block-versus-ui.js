@@ -360,6 +360,7 @@ export function mountDropVersus(root, { getOptions, cover, paint, mini }) {
           apply(board, { type: "drop-input", tick, input: INPUTS[index] });
         }
         if (through > board.ticks) advanceDrop(board, through);
+        if (through > rival.ticks) advanceDrop(rival, through);
       }
       paint($('[data-drop-side="you"]'), board);
       paint($('[data-drop-side="other"]'), rival);

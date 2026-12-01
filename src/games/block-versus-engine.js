@@ -8,7 +8,7 @@ import {
   insertGarbage,
 } from "./block-drop-v2.js";
 
-export const WINDOW = 15;
+export const WINDOW = 60;
 export const ROUND_TICKS = 18000;
 export const BATCH_LIMIT = 48;
 

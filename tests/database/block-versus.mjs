@@ -151,19 +151,19 @@ const batch = (user, seq, through, events = []) =>
     through,
     events,
   });
-assert.equal((await batch(0, 1, 15)).early, true);
+assert.equal((await batch(0, 1, 60)).early, true);
 await db.query(
   "update workshop_private.block_versus_rooms set start_at=clock_timestamp()-interval '2 seconds' where id=$1",
   [id],
 );
-assert.equal((await batch(0, 1, 15, [[1, 999]])).error, "Invalid input batch.");
+assert.equal((await batch(0, 1, 60, [[1, 999]])).error, "Invalid input batch.");
 const hard = INPUTS.indexOf("hard");
-assert.equal((await batch(0, 1, 15, [[5, hard]])).queued, true);
-let second = await batch(1, 1, 15, [[5, hard]]);
-assert.equal(second.state?.tick, 15, JSON.stringify(second.error));
+assert.equal((await batch(0, 1, 60, [[5, hard]])).queued, true);
+let second = await batch(1, 1, 60, [[5, hard]]);
+assert.equal(second.state?.tick, 60, JSON.stringify(second.error));
 assert.deepEqual(second.state.boards[0], second.state.boards[1]);
 assert.equal(second.state.boards[0].moves, 1);
-assert.equal((await batch(0, 1, 15, [[5, hard]])).state.boards[0].moves, 1);
+assert.equal((await batch(0, 1, 60, [[5, hard]])).state.boards[0].moves, 1);
 const moved = await call(1, "takeover", { id, client: crypto.randomUUID() });
 assert.equal(moved.status, "paused", JSON.stringify(moved));
 assert.equal((await call(1, "read", { id })).controller, false);
@@ -171,7 +171,7 @@ await call(1, "takeover", { id });
 assert.equal((await ready(0)).status, "paused");
 second = await ready(1);
 assert.equal(second.status, "playing");
-assert.equal(second.state.tick, 15);
+assert.equal(second.state.tick, 60);
 assert.equal(second.sequence, 1);
 await db.query(
   "update workshop_private.block_versus_members set seen_at=clock_timestamp()-interval '36 seconds' where room_id=$1 and user_id=$2",
