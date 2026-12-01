@@ -11,6 +11,7 @@
     ["tests/browser/sixth-media.cjs"],
     ["tests/browser/game-hub.cjs"],
     ["tests/browser/block-drop-v2.cjs"],
+    ["tests/browser/block-drop-v3.cjs"],
     ["tests/browser/whiteboard-canvas.cjs"],
     ["tests/browser/navigation-recovery.cjs"],
     ["tests/browser/handoff-recovery.cjs"],

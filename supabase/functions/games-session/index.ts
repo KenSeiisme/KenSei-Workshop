@@ -119,7 +119,7 @@ export function makeHandler(
           );
         if (!isRanked(body.game))
           throw Error("This game supports Private play only.");
-        const upgradedDrop = body.game === "block-drop" && version === 2;
+        const upgradedDrop = body.game === "block-drop" && version >= 2;
         if (upgradedDrop && !rankedDrop(body.difficulty))
           throw Error("This mode supports Local play only.");
         const seed = crypto.getRandomValues(new Uint32Array(1))[0] || 1;

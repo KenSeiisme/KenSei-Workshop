@@ -181,6 +181,54 @@ assert.equal((await call(0, "read", { id })).status, "paused");
 const ended = await call(0, "read", { id });
 assert.equal(ended.status, "finished");
 assert.equal(ended.winner, 0);
+// V3 must carry its room version through the Edge's internal accept RPC too.
+await db.query("delete from workshop_private.block_versus_rooms where id=$1", [
+  id,
+]);
+const upgraded = await call(0, "create", { rules_version: 3 });
+assert.equal(upgraded.rules_version, 3);
+await call(1, "join", { code: upgraded.code, rules_version: 3 });
+await ready(0, { id: upgraded.id, rules_version: 3 });
+await ready(1, { id: upgraded.id, rules_version: 3 });
+await db.query(
+  "update workshop_private.block_versus_rooms set start_at=clock_timestamp()-interval '2 seconds' where id=$1",
+  [upgraded.id],
+);
+const v3batch = (user, events) =>
+  call(user, "batch", {
+    id: upgraded.id,
+    round: 1,
+    rules_version: 3,
+    sequence: 1,
+    through: 60,
+    events,
+  });
+assert.equal(
+  (
+    await v3batch(0, [
+      [5, hard],
+      [6, hard],
+    ])
+  ).queued,
+  true,
+);
+const v3result = await v3batch(1, []);
+assert.equal(v3result.state?.tick, 60, JSON.stringify(v3result));
+assert.equal(v3result.state.boards[0].version, 3);
+assert.equal(v3result.state.events.length, 2);
+assert.deepEqual(
+  v3result.state.events.map((event) => event.lock),
+  [1, 2],
+);
+assert.equal(
+  (
+    await v3batch(0, [
+      [5, hard],
+      [6, hard],
+    ])
+  ).state.boards[0].moves,
+  2,
+);
 await db.close();
 console.log(
   "PASS Block Drop friend rooms: Edge authentication, private topic, shared capacity, ready, idempotent input, tab control, resume and disconnect.",

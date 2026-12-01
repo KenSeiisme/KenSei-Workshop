@@ -4,6 +4,7 @@ import {
   ghost,
   clearInput,
 } from "./block-drop-engine.js";
+import { createDropFeedback } from "./block-drop-feedback.js";
 import { defaultKeys } from "./block-drop-settings.js";
 import { patchMarkup } from "./dom.js";
 import {
@@ -25,6 +26,8 @@ export function createDropUI(ctx) {
   let boardNode,
     canvasFailed = false,
     lastMoves = -1;
+  const fx = createDropFeedback(() => boardNode?.querySelector(".drop-well"));
+  let run = 0;
   const held = new Map();
   const playing = () => ctx.isRunning() && ctx.getState()?.status === "playing";
   function send(input) {
@@ -152,7 +155,7 @@ export function createDropUI(ctx) {
     }
     uiText(
       board.querySelector("#drop-hold-note"),
-      s.holdUsed ? uiMsg("Available after landing") : uiMsg("Once per piece"),
+      s.holdUsed ? uiMsg("Hold used") : uiMsg("Ready"),
     );
     uiText(board.querySelector("#drop-lines"), s.lines);
     uiText(board.querySelector("#drop-level"), s.level);
@@ -284,7 +287,11 @@ export function createDropUI(ctx) {
     handleClick: () => false,
     bind,
     stop,
+    feedback(event) {
+      fx.show(event, run + ":" + event.lock);
+    },
     reset() {
+      fx.reset(String(++run));
       stop();
       lastMoves = -1;
       canvasFailed = false;

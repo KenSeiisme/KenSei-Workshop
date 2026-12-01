@@ -77,7 +77,7 @@ export function mountPlayShell(root, { beforeCover = () => true } = {}) {
     root.dataset.focus = String(focus);
     document.body.classList.toggle("game-is-focused", focus);
     for (const button of root.querySelectorAll("[data-shell-focus]")) {
-      button.hidden = state === "ready";
+      button.hidden = state === "ready" && root.dataset.dropMode !== "friend";
       const label = focus ? uiMsg("Exit focus") : uiMsg("Focus");
       uiText(button.querySelector("[data-shell-focus-label]") || button, label);
       uiAttr(button, "aria-label", label);
@@ -319,7 +319,7 @@ export function mountPlayShell(root, { beforeCover = () => true } = {}) {
       setFocus(true);
     }
     for (const button of root.querySelectorAll("[data-shell-focus]"))
-      button.hidden = state === "ready";
+      button.hidden = state === "ready" && root.dataset.dropMode !== "friend";
     requestSize();
   }
   const observer = new ResizeObserver(requestSize);
@@ -356,6 +356,7 @@ export function mountPlayShell(root, { beforeCover = () => true } = {}) {
   requestSize();
   return {
     update,
+    setFocus,
     closeDialogs,
     requestSize,
     openSettings: () => openDialog(settings),

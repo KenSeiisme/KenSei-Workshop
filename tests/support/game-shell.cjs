@@ -72,6 +72,14 @@ async function gameSelect(page, selector, value) {
       .click();
     return [value];
   }
+  if (
+    selector === "#game-difficulty" &&
+    (await page.locator(".drop-modes").count())
+  ) {
+    await page.locator('[data-drop-mode="' + value + '"]').click();
+    if (value === "custom") await closePanels(page);
+    return [value];
+  }
   return page.selectOption(selector, value);
 }
 async function gameClick(page, selector) {

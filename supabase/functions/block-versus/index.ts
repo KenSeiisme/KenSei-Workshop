@@ -109,8 +109,17 @@ export function makeHandler(
           );
         return result;
       }
-      const { action, id, client, code, through, sequence, round, events } =
-        body;
+      const {
+        action,
+        id,
+        client,
+        code,
+        through,
+        sequence,
+        round,
+        events,
+        rules_version,
+      } = body;
       const requestData = {
         id,
         client,
@@ -119,6 +128,7 @@ export function makeHandler(
         sequence,
         round,
         events,
+        rules_version,
       };
       if (action === "ready")
         return roomResponse(
@@ -148,7 +158,9 @@ export function makeHandler(
           sequence <= state.sequence
         )
           return roomResponse(state);
-        const current = state.state ?? createRound(state.seed, state.handling);
+        const current =
+          state.state ??
+          createRound(state.seed, state.handling, state.rules_version || 2);
         if (state.released) releaseInputs(current);
         const nextTick = Math.min(ROUND_TICKS, current.tick + WINDOW);
         if (through !== nextTick || sequence !== state.sequence + 1)
@@ -173,6 +185,7 @@ export function makeHandler(
         const result = await rpc("accept", {
           id,
           client,
+          rules_version: state.rules_version || 2,
           round,
           through,
           sequence,
