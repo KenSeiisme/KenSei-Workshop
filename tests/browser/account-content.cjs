@@ -110,7 +110,7 @@ const base = process.env.TEST_BASE_URL || "http://127.0.0.1:8769";
       .click();
     assert.equal(
       await page.locator(".friend-game-card .content-game-art").count(),
-      4,
+      5,
     );
     await page.waitForFunction(() =>
       [...document.querySelectorAll(".friend-game-card img")].every(
