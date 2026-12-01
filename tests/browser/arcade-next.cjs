@@ -22,6 +22,7 @@ const base = process.env.TEST_BASE_URL || "http://127.0.0.1:8812";
     as,
     value,
   } = await gameDatabase();
+  await db.exec("select workshop_private.activate_block_drop_v2()");
   const C = "33333333-3333-4333-8333-333333333333",
     D = "44444444-4444-4444-4444-444444444444";
   for (const id of [C, D]) {
@@ -458,7 +459,7 @@ const base = process.env.TEST_BASE_URL || "http://127.0.0.1:8812";
       JSON.stringify({
         status: "PASS",
         coverage:
-          "Block Drop fixture Public finish/lost acknowledgment/achievement/13-game catalog; two independent browser Pong rooms, private topic checks, readiness, audio, controls, pause/resume, close and no production writes",
+          "Block Drop fixture Public finish/lost acknowledgment/achievement/15-game catalog; two independent browser Pong rooms, private topic checks, readiness, audio, controls, pause/resume, close and no production writes",
         twoRoomPublishPerSecond: emitted / 3.5,
         estimatedRealtimeEventsPerSecond: (emitted * 2) / 3.5,
       }),
