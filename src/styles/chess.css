@@ -312,7 +312,7 @@ body.game-is-focused:has([data-chess]) .chess-history {
 }
 .preview-chess {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template: repeat(4, minmax(0, 1fr)) / repeat(4, minmax(0, 1fr));
   width: min(112px, 100%);
   aspect-ratio: 1;
   margin: auto;
