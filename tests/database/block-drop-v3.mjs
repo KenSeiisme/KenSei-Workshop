@@ -75,6 +75,25 @@ const oldRoom = await room(a, "create", {
   rules_version: 2,
 });
 assert.equal(oldRoom.rules_version, 2);
+await room(b, "join", {
+  client: clients[1],
+  code: oldRoom.code,
+  rules_version: 2,
+});
+await room(a, "ready", {
+  client: clients[0],
+  id: oldRoom.id,
+  round: 1,
+  handling: handles,
+  rules_version: 2,
+});
+await room(b, "ready", {
+  client: clients[1],
+  id: oldRoom.id,
+  round: 1,
+  handling: handles,
+  rules_version: 2,
+});
 await db.exec("select workshop_private.activate_block_drop_v3()");
 assert.equal(
   await value(
@@ -111,9 +130,9 @@ assert.equal(
 );
 assert.equal(
   (
-    await room(b, "join", {
+    await room(b, "read", {
       client: clients[1],
-      code: oldRoom.code,
+      id: oldRoom.id,
       rules_version: 3,
     })
   ).rules_version,
@@ -149,6 +168,21 @@ for (const version of [2, 3]) {
   );
   assert.equal(verified.state.version, version);
 }
+await db.query(
+  "update workshop_private.block_versus_rooms set status='finished' where id=$1",
+  [oldRoom.id],
+);
+assert.equal(
+  (
+    await room(a, "rematch", {
+      client: clients[0],
+      id: oldRoom.id,
+      round: 1,
+      rules_version: 3,
+    })
+  ).code,
+  "RULES_UPDATE_REQUIRED",
+);
 const next = await call("start", {
   game: "block-drop",
   difficulty: "classic",
