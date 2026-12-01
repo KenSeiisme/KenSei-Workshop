@@ -37,6 +37,7 @@ export function mountDropVersus(root, { getOptions, cover, paint, mini }) {
     lastPaint = "",
     inputsForRound = defaultKeys;
   let busy = false,
+    completion = Promise.resolve(),
     pending = null,
     queued = [],
     clockOffset = 0,
@@ -261,10 +262,21 @@ export function mountDropVersus(root, { getOptions, cover, paint, mini }) {
     }
   }
   async function operation(action, args) {
-    if (busy || !ownerId() || !api.client) return;
+    if (!ownerId() || !api.client) return;
     const who = ownerId();
-    let failure;
+    if (busy) {
+      if (action === "read" || action === "batch") return;
+      const expectedRoom = room?.id;
+      await completion;
+      if (who !== ownerId() || expectedRoom !== room?.id) return;
+      return operation(action, args);
+    }
+    let failure, complete;
+    completion = new Promise((resolve) => {
+      complete = resolve;
+    });
     busy = true;
+    update();
     if (action === "ready" || action === "rematch")
       message(uiMsg("Confirming…"));
     try {
@@ -300,6 +312,7 @@ export function mountDropVersus(root, { getOptions, cover, paint, mini }) {
       failure = uiError(error);
     } finally {
       busy = false;
+      complete();
       if (who === ownerId() && dialog.open) update();
       if (failure && !failed) message(failure);
     }
