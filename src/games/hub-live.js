@@ -13,7 +13,7 @@ const statuses = {
   disputed: "Scoring dispute",
   paused: "Waiting to resume",
 };
-const games = new Set(["go", "chess", "xiangqi", "pong"]);
+const games = new Set(["go", "chess", "xiangqi", "pong", "block-drop"]);
 
 export function mountLiveGames(root, name) {
   const list = root.querySelector("[data-live-game-list]");
@@ -44,10 +44,9 @@ export function mountLiveGames(root, name) {
         .map((match) => {
           const { id, game, status, rule, size, clock, score, deadline } =
             match;
-          const detail =
-            game === "pong"
-              ? uiMsg("Score · {0}–{1}", score)
-              : modeLabel(game, game === "go" ? `${rule}:${size}` : clock);
+          const detail = ["pong", "block-drop"].includes(game)
+            ? uiMsg("Score · {0}–{1}", score)
+            : modeLabel(game, game === "go" ? `${rule}:${size}` : clock);
           return uiHtml`<article class="hub-live-match">
         <span class="hub-live-icon">${gameIcon(game)}</span>
         <div><strong>${name(game)}</strong><p class="small muted">${uiFrom(statuses[status])} · ${detail}

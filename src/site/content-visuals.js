@@ -21,7 +21,13 @@ export function contentIcon(name) {
   node.setAttribute("aria-hidden", "true");
   return node;
 }
-const games = { go: "Go", chess: "Chess", xiangqi: "Xiangqi", pong: "Pong" };
+const games = {
+  go: "Go",
+  chess: "Chess",
+  xiangqi: "Xiangqi",
+  pong: "Pong",
+  "block-drop": "Block Drop",
+};
 export function gameArtwork(game) {
   const node = document.createElement("span");
   node.className = "content-game-art";

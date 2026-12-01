@@ -1,6 +1,7 @@
 import * as puzzles from "./puzzle-engine.js";
 import * as arcade from "./arcade-engine.js";
 import * as boards from "./board-engine.js";
+import * as dropV2 from "./block-drop-v2.js";
 import * as drop from "./block-drop-engine.js";
 import * as brickV2 from "./brick-v2-engine.js";
 import { validateGoSave } from "./go-engine.js";
@@ -64,9 +65,10 @@ export const GAMES = {
   ...arcade.CONFIG,
   ...boards.CONFIG,
   ...drop.CONFIG,
+  "block-drop": { ...drop.CONFIG["block-drop"], modes: dropV2.MODES },
 };
 export const gameVersion = (game) =>
-  ({ "brick-breaker": 4, snake: 2 })[game] || 1;
+  ({ "brick-breaker": 4, snake: 2, "block-drop": 2 })[game] || 1;
 export const retiredArcade = (game) =>
   game === "snake" || game === "brick-breaker";
 export const supportsVersion = (game, version) =>
@@ -78,7 +80,9 @@ function extension(game, version = gameVersion(game)) {
   return game === "brick-breaker" && version >= 2
     ? brickV2
     : drop.CONFIG[game]
-      ? drop
+      ? version >= 2
+        ? dropV2
+        : drop
       : puzzles.CONFIG[game]
         ? puzzles
         : arcade.CONFIG[game]
@@ -95,7 +99,9 @@ export const needsWin = (game) =>
 export function advanceBrick(state, tick) {
   return (state.version >= 2 ? brickV2 : arcade).advanceBrick(state, tick);
 }
-export { advanceDrop } from "./block-drop-engine.js";
+export function advanceDrop(state, tick) {
+  return (state.version >= 2 ? dropV2 : drop).advanceDrop(state, tick);
+}
 export function rules(game, difficulty) {
   const mode = GAMES[game]?.modes[difficulty];
   if (!mode) throw Error("Unknown game or difficulty.");
@@ -121,13 +127,25 @@ function spawn(s) {
   if (empty.length)
     s.board[empty[random(s, empty.length)]] = random(s, 10) < 9 ? 2 : 4;
 }
-export function create(game, difficulty, seed, version = gameVersion(game)) {
+export function create(
+  game,
+  difficulty,
+  seed,
+  version = gameVersion(game),
+  options,
+) {
   const mode = rules(game, difficulty);
   if (!supportsVersion(game, version)) throw Error("Unsupported game rules.");
   if (!Number.isInteger(seed) || seed <= 0 || seed > 4294967295)
     throw Error("Invalid random seed.");
   if (extension(game, version))
-    return extension(game, version).create(game, difficulty, seed, version);
+    return extension(game, version).create(
+      game,
+      difficulty,
+      seed,
+      version,
+      options,
+    );
   const s = {
     game,
     difficulty,
@@ -418,17 +436,19 @@ export function replay(
   durationMs = 0,
   format = "legacy",
   version = gameVersion(game),
+  options,
 ) {
   if (!supportsVersion(game, version)) throw Error("Unsupported game rules.");
   if (!isRanked(game)) throw Error("This game supports Private play only.");
   if (game === "block-drop")
-    return drop.replayDrop(
+    return (version >= 2 ? dropV2 : drop).replayDrop(
       difficulty,
       seed,
       events,
       finalTick,
       durationMs,
       format,
+      options,
     );
   if (game === "brick-breaker")
     return (version >= 2 ? brickV2 : arcade).replayBrick(

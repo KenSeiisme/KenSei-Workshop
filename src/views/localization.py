@@ -407,6 +407,14 @@ def source_files(route):
                 "supabase/migrations/20261103102133_workshop_chess_matches.sql",
             ]
         )
+    if route == "games/block-drop":
+        files.update(
+            [
+                "supabase/functions/block-versus/index.ts",
+                "supabase/migrations/20261201093000_workshop_block_versus.sql",
+                "supabase/functions/games-session/index.ts",
+            ]
+        )
     while pending:
         name = pending.pop()
         file = ROOT / name

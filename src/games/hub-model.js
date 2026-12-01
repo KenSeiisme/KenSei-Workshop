@@ -146,10 +146,18 @@ export function modesFor(game) {
     );
   if (game === "pong") return { normal: { label: "Standard" } };
   if (game === "snake") return { normal: { label: "Standard" } };
-  return GAMES[game]?.modes || {};
+  const modes = GAMES[game]?.modes || {};
+  return game === "block-drop"
+    ? Object.fromEntries(
+        Object.entries(modes).filter(([mode]) =>
+          ["classic", "sprint", "score"].includes(mode),
+        ),
+      )
+    : modes;
 }
 export const localScoreKey = (game, mode, version = gameVersion(game)) =>
-  game === "brick-breaker" && version >= 4
+  (game === "brick-breaker" && version >= 4) ||
+  (game === "block-drop" && version >= 2)
     ? `${game}:${mode}:v${version}`
     : `${game}:${mode}`;
 export const timedBoard = (game, mode) =>

@@ -7,6 +7,14 @@ await build({
   target: "es2022",
   outfile: "_qa/games-session/index.ts",
 });
+await build({
+  entryPoints: ["supabase/functions/block-versus/index.ts"],
+  bundle: true,
+  format: "esm",
+  platform: "neutral",
+  target: "es2022",
+  outfile: "_qa/block-versus/index.ts",
+});
 console.log(
-  "Built _qa/games-session/index.ts with the canonical versioned game engine.",
+  "Built games-session and block-versus bundles with the canonical game engines.",
 );

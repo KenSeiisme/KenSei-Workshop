@@ -35,7 +35,9 @@ import { createExtraUI } from "./new-game-ui.js";
 import { createGamePresenter } from "./motion.js";
 import { patchMarkup } from "./dom.js";
 import { mountEffects, bindCardDemos } from "./effects.js";
-import { INPUTS as DROP_INPUTS } from "./block-drop-engine.js";
+import { INPUTS as DROP_INPUTS, rankedDrop } from "./block-drop-v2.js";
+import { mountDropVersus } from "./block-versus-ui.js";
+import { mountDropSettings } from "./block-drop-settings.js";
 import { mountAchievements } from "./achievements.js";
 import { mountPlayShell } from "./play-shell.js";
 import { mountLeaderboard } from "./leaderboard.js";
@@ -105,7 +107,10 @@ let running = false,
 const presenter = game ? createGamePresenter(root, game) : null;
 const milestones = mountAchievements(game);
 const rankedBoard = mountLeaderboard(root, game, displayResult);
-const newRunIsRanked = () => !!api.user && isRanked(game);
+const newRunIsRanked = () =>
+  !!api.user &&
+  isRanked(game) &&
+  (game !== "block-drop" || rankedDrop(difficulty()));
 const currentRunIsRanked = () =>
   !!publicSession || !!pending || submissionStatus === "verified";
 const eligibilityLabel = () => {
@@ -129,6 +134,9 @@ const ui = game
       redraw: draw,
       queueSave,
       announce: statusMessage,
+      dropKeys: () => dropKeys || dropSettings?.read().keys,
+      restart: () => start(),
+      pause: () => pause("The game was paused."),
       paintBrick: (canvas, state) => presenter.paintBrick(canvas, state),
     })
   : null;
@@ -210,6 +218,18 @@ const guard =
     }
   };
 const difficulty = () => $("#game-difficulty").value;
+const dropSettings =
+  game === "block-drop"
+    ? mountDropSettings($("#game-settings-title").parentElement, difficulty)
+    : null;
+let dropKeys = null;
+if (dropSettings)
+  mountDropVersus(root, {
+    getOptions: dropSettings.read,
+    cover: coverGame,
+    paint: ui.paint,
+    mini: ui.mini,
+  });
 function snapshot() {
   return validateSave({
     game,
@@ -697,7 +717,9 @@ async function finish() {
         ...(game === "brick-breaker"
           ? { events_format: `paddle-v${active.version}` }
           : {}),
-        ...(game === "block-drop" ? { events_format: "block-drop-v1" } : {}),
+        ...(game === "block-drop"
+          ? { events_format: `block-drop-v${active.version}` }
+          : {}),
       },
     };
     publicSession = null;
@@ -724,7 +746,10 @@ function frame(now) {
   if (game === "block-drop") {
     const tick = Math.floor((elapsed() * 60) / 1000);
     if (tick > active.ticks) {
+      const previous =
+        active.difficulty === "practice" ? structuredClone(active) : null;
       advanceDrop(active, tick);
+      if (previous && active.moves !== previous.moves) undo = previous;
       draw();
       queueSave();
     }
@@ -762,7 +787,11 @@ function frame(now) {
     uiText(
       $("#game-clock"),
       clock(
-        game === "brick-breaker" ? Math.max(0, 300000 - elapsed()) : elapsed(),
+        game === "brick-breaker"
+          ? Math.max(0, 300000 - elapsed())
+          : game === "block-drop" && active.config?.seconds
+            ? Math.max(0, active.config.seconds * 1000 - elapsed())
+            : elapsed(),
       ),
     );
     lastClock = now;
@@ -784,7 +813,10 @@ function action(event) {
     return false;
   const priorMax = game === "2048" ? Math.max(...active.board) : 0;
   const old =
-    undoable() && !publicSession && !event.computer
+    (undoable() ||
+      (game === "block-drop" && active.difficulty === "practice")) &&
+    !publicSession &&
+    !event.computer
       ? structuredClone(active)
       : null;
   const e = {
@@ -805,7 +837,11 @@ function action(event) {
   }
   if (game === "brick-breaker" && e.type === "launch")
     active.activityLaunched = true;
-  if (!event.computer) undo = old;
+  if (
+    !event.computer &&
+    (game !== "block-drop" || (old && active.moves !== old.moves))
+  )
+    undo = old;
   draw("action", e);
   queueSave();
 
@@ -864,6 +900,8 @@ async function start({ localOnly = false } = {}) {
   try {
     let seed = crypto.getRandomValues(new Uint32Array(1))[0] || 1,
       nextSession = null;
+    const dropOptions = dropSettings?.read();
+    if (dropOptions?.seed && diff === "custom") seed = Number(dropOptions.seed);
     if (mode === "public") {
       await ensureProfile();
       status(uiMsg("Starting a verified ranked session…"));
@@ -871,13 +909,15 @@ async function start({ localOnly = false } = {}) {
         game,
         difficulty: diff,
         rules_version: gameVersion(game),
+        ...(dropOptions ? { handling: dropOptions.handling } : {}),
       });
       if (nextSession.version !== gameVersion(game))
         throw Error("Game rules changed. Reload this page before starting.");
       seed = Number(nextSession.seed);
     }
     audioSnapshot = null;
-    active = create(game, diff, seed);
+    dropKeys = dropOptions?.keys ?? null;
+    active = create(game, diff, seed, gameVersion(game), dropOptions);
     active.activityId = crypto.randomUUID();
     if (isBoard()) active.humanSide = Number($("#game-human-side").value);
     publicSession = nextSession;
@@ -1012,7 +1052,9 @@ function saveMarkup(row, index, expanded) {
     syncing: uiMsg("Saved locally · Syncing"),
     failed: uiMsg("Saved locally · Sync failed"),
   }[store.recordSaveStatus(id)];
-  const legacy = retiredArcade(slug) && state.version < gameVersion(slug);
+  const legacy =
+    (retiredArcade(slug) || slug === "block-drop") &&
+    state.version < gameVersion(slug);
   const name =
     slug === "go"
       ? uiMsg("Go")
@@ -1334,6 +1376,7 @@ function bindGame() {
   const report = $("#game-result");
   if (report) $(".game-board-shell").append(report);
   $("#game-difficulty").onchange = () => {
+    dropSettings?.update();
     requestedSave = null;
     showMissingSave(root, false);
     localFallbackAvailable = false;
@@ -1352,6 +1395,13 @@ function bindGame() {
     $("#game-undo").onclick = () => {
       if (!undo || publicSession || !running) return;
       ui?.stop();
+      if (game === "block-drop") {
+        undo.ticks = active.ticks;
+        undo.grounded = null;
+        undo.held = { left: false, right: false, down: false };
+        undo.horizontal = 0;
+        undo.repeatAt = undo.ticks;
+      }
       active = undo;
       presenter.reset(active);
       undo = null;

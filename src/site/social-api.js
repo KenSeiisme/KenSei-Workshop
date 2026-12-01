@@ -11,6 +11,7 @@ export const SOCIAL_GAMES = {
   chess: "Chess",
   xiangqi: "Xiangqi",
   pong: "Pong",
+  "block-drop": "Block Drop",
 };
 
 export async function socialRPC(name, args = {}, owner = api.user?.id) {

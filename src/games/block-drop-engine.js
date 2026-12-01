@@ -285,11 +285,14 @@ function adjust(s, dx, rotation = s.piece.rotation) {
   }
   return true;
 }
+export function wallKicks(id, from, to) {
+  return (id === 0 ? IKICKS : JLSTZ)[`${from}${to}`];
+}
 function rotate(s, dir) {
   if (s.piece.id === 3) return true;
   const from = s.piece.rotation,
     to = (from + dir + 4) % 4;
-  for (const [dx, dy] of (s.piece.id === 0 ? IKICKS : JLSTZ)[`${from}${to}`]) {
+  for (const [dx, dy] of wallKicks(s.piece.id, from, to)) {
     const p = {
       ...s.piece,
       x: s.piece.x + dx,

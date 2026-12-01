@@ -5,6 +5,8 @@ import {
   isRanked,
 } from "../../../src/games/engine.js";
 
+import { handling, rankedDrop } from "../../../src/games/block-drop-v2.js";
+
 const ORIGINS = new Set(["https://kensei-workshop.vercel.app"]);
 const MAX_BYTES = 524288;
 const UUID =
@@ -117,12 +119,16 @@ export function makeHandler(
           );
         if (!isRanked(body.game))
           throw Error("This game supports Private play only.");
+        const upgradedDrop = body.game === "block-drop" && version === 2;
+        if (upgradedDrop && !rankedDrop(body.difficulty))
+          throw Error("This mode supports Local play only.");
         const seed = crypto.getRandomValues(new Uint32Array(1))[0] || 1;
         const started = await admin("start", {
           game: body.game,
           difficulty: body.difficulty,
           seed,
           rules_version: version,
+          ...(upgradedDrop ? { handling: handling(body.handling) } : {}),
         });
         return send(started, started.error ? 409 : 200);
       }
@@ -147,6 +153,7 @@ export function makeHandler(
         duration,
         body.events_format || "legacy",
         session.version,
+        session.handling,
       );
       const finished = await admin("finish", {
         session_id: session.id,

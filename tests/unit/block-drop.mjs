@@ -116,6 +116,7 @@ assert.deepEqual(
     s.ticks,
     (s.ticks / 60) * 1000,
     "block-drop-v1",
+    1,
   ).lines,
   s.lines,
 );

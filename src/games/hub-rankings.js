@@ -77,7 +77,7 @@ export async function readVerifiedBoard(game, mode) {
   if (error || !Array.isArray(data?.top))
     throw error || Error("Invalid leaderboard response.");
   if (
-    ["snake", "brick-breaker"].includes(game) &&
+    ["snake", "brick-breaker", "block-drop"].includes(game) &&
     data.version !== gameVersion(game)
   )
     return { top: [], me: null };
