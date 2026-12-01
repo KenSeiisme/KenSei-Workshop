@@ -11,14 +11,14 @@ from xiangqi_view import VIEW as XIANGQI_VIEW
 HELP = {
     "go": "Play Go with Chinese, Japanese 1989 or AGA rules. Local, introductory computer and authenticated online play; optional single-color memory training.",
     "block-drop": (
-        "Stack seven kinds of falling pieces on a 10 × 20 board. Left/right or "
-        "A/D move; Up/X rotates clockwise, Z counterclockwise, Down/S "
-        "soft-drops, Space hard-drops, C/Shift holds once per piece. SRS wall "
-        "kicks, seven-piece bags, a ghost and three-piece preview are included."
-        " Clear 1/2/3/4 lines for 100/300/500/800 × level; soft drop adds 1 per"
-        " cell and hard drop 2. Every 10 lines increases level. Classic ends "
-        "when the stack reaches the top. Sprint ranks completed 40-line runs by"
-        " server time. Paused and restored games are local only."
+        "Stack seven-piece bags on a 10 × 20 board with SRS rotations, Hold and five Next pieces. "
+        "Use arrows to move, Z/Ctrl to rotate left, X/Up right, A for 180°, Space to drop and C/Shift to hold. "
+        "Classic builds a high score; Sprint clears 40 lines; Score Attack lasts 120 seconds. "
+        "Practice and Custom are local only. Friend matches are best of three. "
+        "Combo rewards consecutive clearing placements; non-clears reset Combo. "
+        "Four-line and spin clears build B2B; ordinary clears break it, non-clears preserve it. "
+        "Attack cancels incoming lines first. At most eight pending lines rise after a placement without a clear. "
+        "Paused and restored solo games are local only."
     ),
     "pong": "Create an online invitation room. Both players sign in and press Ready. First to seven points wins.",
     "sudoku": (
@@ -537,13 +537,13 @@ def game_page(game):
         public_hidden="hidden" if private_only else "",
         milestones=milestones,
         board_info=board_info,
-        archive_hidden="" if slug == "block-drop" else "hidden",
+        archive_hidden="hidden",
         leaderboard=(
             ""
             if private_only
             else render_template(
                 "games/leaderboard.html",
-                archive_hidden="" if slug == "block-drop" else "hidden",
+                archive_hidden="hidden",
             )
         ),
         help_text=HELP[slug],

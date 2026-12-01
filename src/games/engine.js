@@ -2,6 +2,7 @@ import * as puzzles from "./puzzle-engine.js";
 import * as arcade from "./arcade-engine.js";
 import * as boards from "./board-engine.js";
 import * as dropV2 from "./block-drop-v2.js";
+import * as dropV3 from "./block-drop-v3.js";
 import * as drop from "./block-drop-engine.js";
 import * as brickV2 from "./brick-v2-engine.js";
 import { validateGoSave } from "./go-engine.js";
@@ -68,7 +69,7 @@ export const GAMES = {
   "block-drop": { ...drop.CONFIG["block-drop"], modes: dropV2.MODES },
 };
 export const gameVersion = (game) =>
-  ({ "brick-breaker": 4, snake: 2, "block-drop": 2 })[game] || 1;
+  ({ "brick-breaker": 4, snake: 2, "block-drop": 3 })[game] || 1;
 export const retiredArcade = (game) =>
   game === "snake" || game === "brick-breaker";
 export const supportsVersion = (game, version) =>
@@ -80,9 +81,11 @@ function extension(game, version = gameVersion(game)) {
   return game === "brick-breaker" && version >= 2
     ? brickV2
     : drop.CONFIG[game]
-      ? version >= 2
-        ? dropV2
-        : drop
+      ? version >= 3
+        ? dropV3
+        : version >= 2
+          ? dropV2
+          : drop
       : puzzles.CONFIG[game]
         ? puzzles
         : arcade.CONFIG[game]
@@ -99,8 +102,10 @@ export const needsWin = (game) =>
 export function advanceBrick(state, tick) {
   return (state.version >= 2 ? brickV2 : arcade).advanceBrick(state, tick);
 }
-export function advanceDrop(state, tick) {
-  return (state.version >= 2 ? dropV2 : drop).advanceDrop(state, tick);
+export function advanceDrop(state, tick, onLock) {
+  return (
+    state.version >= 3 ? dropV3 : state.version >= 2 ? dropV2 : drop
+  ).advanceDrop(state, tick, onLock);
 }
 export function rules(game, difficulty) {
   const mode = GAMES[game]?.modes[difficulty];
@@ -331,11 +336,11 @@ export function settleMemory(s, time) {
     s.holdUntil = 0;
   }
 }
-export function apply(s, e) {
+export function apply(s, e, onLock) {
   if (s.status !== "playing" || !e || typeof e !== "object") return false;
   const m = rules(s.game, s.difficulty);
   if (extension(s.game, s.version))
-    return extension(s.game, s.version).apply(s, e);
+    return extension(s.game, s.version).apply(s, e, onLock);
   if (s.game === "2048")
     return e.type === "move" && [0, 1, 2, 3].includes(e.dir)
       ? move2048(s, e.dir)
@@ -441,7 +446,7 @@ export function replay(
   if (!supportsVersion(game, version)) throw Error("Unsupported game rules.");
   if (!isRanked(game)) throw Error("This game supports Private play only.");
   if (game === "block-drop")
-    return (version >= 2 ? dropV2 : drop).replayDrop(
+    return (version >= 3 ? dropV3 : version >= 2 ? dropV2 : drop).replayDrop(
       difficulty,
       seed,
       events,

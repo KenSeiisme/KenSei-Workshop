@@ -16,6 +16,12 @@ import { uiDate, uiMsg, uiFrom, uiText, uiHtml } from "../site/ui.js";
 export function mountLeaderboard(root, game, formatResult) {
   const panel = root?.querySelector("#game-rank-panel");
   if (!panel || !isRanked(game)) return { refresh: async () => {} };
+  if (game === "block-drop") {
+    for (const option of panel.querySelectorAll(
+      '#game-board-version option:not([value="current"])',
+    ))
+      option.remove();
+  }
   const $ = (selector) => panel.querySelector(selector),
     destination = $("#game-leaderboard"),
     podium = $("[data-rank-podium]"),

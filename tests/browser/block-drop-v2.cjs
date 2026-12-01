@@ -52,7 +52,7 @@ const base = process.env.TEST_BASE_URL || "http://127.0.0.1:8769";
       () => Number(document.querySelector("#game-score")?.textContent) > 0,
     );
     await page.locator(".drop-versus-open").click();
-    const room = page.locator(".drop-versus-dialog");
+    const room = page.locator(".drop-versus-panel");
     assert(await room.isVisible());
     assert(await room.locator("#drop-versus-sign-in").isVisible());
     await room.locator("#drop-versus-close").click();
@@ -66,7 +66,7 @@ const base = process.env.TEST_BASE_URL || "http://127.0.0.1:8769";
       ),
     );
     await page.goto(base + "/zh-hant/games/block-drop/?code=4F12E0AA");
-    await page.locator(".drop-versus-dialog[open]").waitFor();
+    await page.locator(".drop-versus-panel:not([hidden])").waitFor();
     assert.equal(
       await page.locator("#drop-versus-code").inputValue(),
       "4F12E0AA",
@@ -133,7 +133,7 @@ const base = process.env.TEST_BASE_URL || "http://127.0.0.1:8769";
     });
     await page.locator(".drop-versus-open").click();
     await page.waitForFunction(() => window.__roomActions.includes("read"));
-    assert(await page.locator("#block-drop-create").isDisabled());
+    assert(await page.locator("#block-drop-create").isEnabled());
     await page.locator("#block-drop-create").click();
     await page.waitForFunction(() => window.__roomActions.includes("create"));
     assert.deepEqual(await page.evaluate(() => window.__roomActions), [

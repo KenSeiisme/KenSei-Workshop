@@ -7,7 +7,7 @@ import {
 } from "./block-drop-v2.js";
 
 const KEY = "kensei-workshop:block-drop:controls:v2";
-export const defaultKeys = Object.freeze({
+const oldKeys = {
   left: ["ArrowLeft", "KeyA"],
   right: ["ArrowRight", "KeyD"],
   down: ["ArrowDown", "KeyS"],
@@ -16,6 +16,18 @@ export const defaultKeys = Object.freeze({
   flip: ["KeyV"],
   hard: ["Space"],
   hold: ["KeyC", "ShiftLeft", "ShiftRight"],
+  pause: ["Escape"],
+  restart: ["KeyR"],
+};
+export const defaultKeys = Object.freeze({
+  left: ["ArrowLeft", "Numpad4"],
+  right: ["ArrowRight", "Numpad6"],
+  down: ["ArrowDown", "Numpad2"],
+  hard: ["Space", "Numpad8"],
+  ccw: ["KeyZ", "ControlLeft", "ControlRight", "Numpad3", "Numpad7"],
+  cw: ["KeyX", "ArrowUp", "Numpad1", "Numpad5", "Numpad9"],
+  flip: ["KeyA"],
+  hold: ["KeyC", "ShiftLeft", "ShiftRight", "Numpad0"],
   pause: ["Escape"],
   restart: ["KeyR"],
 });
@@ -36,6 +48,17 @@ function settings() {
   try {
     const data = JSON.parse(localStorage.getItem(KEY));
     if (!data) throw Error();
+    if (
+      Object.entries(oldKeys).every(
+        ([action, codes]) =>
+          JSON.stringify(data.keys?.[action]) === JSON.stringify(codes),
+      )
+    ) {
+      data.keys = structuredClone(defaultKeys);
+      try {
+        localStorage.setItem(KEY, JSON.stringify(data));
+      } catch {}
+    }
     const keys = {};
     const used = new Set();
     for (const [action, codes] of Object.entries(defaultKeys)) {
@@ -43,13 +66,14 @@ function settings() {
       if (
         !Array.isArray(saved) ||
         !saved.length ||
-        saved.length > 3 ||
+        saved.length > 8 ||
         saved.some(
           (code) =>
             typeof code !== "string" ||
             !code ||
             code.length > 32 ||
-            used.has(code),
+            used.has(code) ||
+            saved.indexOf(code) !== saved.lastIndexOf(code),
         )
       )
         throw Error();
@@ -220,7 +244,7 @@ export function mountDropSettings(root, mode) {
   const restore = document.createElement("button");
   restore.type = "button";
   restore.className = "button secondary";
-  uiText(restore, uiMsg("Restore default keys"));
+  uiText(restore, uiMsg("Apply Guideline keys"));
   restore.onclick = () => {
     saved.keys = { ...defaultKeys };
     commit();
@@ -236,7 +260,8 @@ export function mountDropSettings(root, mode) {
       const message = uiMsg("{0} · {1}", [uiMsg(label), keys]);
       uiText(button, message);
       uiAttr(button, "aria-label", message);
-      button.onclick = () => {
+      button.onclick = (click) => {
+        const replace = click.shiftKey;
         uiText(button, uiMsg("Press a new key"));
         button.onblur = () => {
           button.onkeydown = null;
@@ -253,7 +278,7 @@ export function mountDropSettings(root, mode) {
           if (
             !event.code ||
             event.code === "Tab" ||
-            event.ctrlKey ||
+            (event.ctrlKey && !event.code.startsWith("Control")) ||
             event.altKey ||
             event.metaKey
           )
@@ -267,7 +292,12 @@ export function mountDropSettings(root, mode) {
             uiText(button, uiMsg("Key already assigned. Press another."));
             return;
           }
-          saved.keys = { ...saved.keys, [action]: [event.code] };
+          saved.keys = {
+            ...saved.keys,
+            [action]: [
+              ...new Set([event.code, ...(replace ? [] : saved.keys[action])]),
+            ].slice(0, 8),
+          };
           commit();
           const index = [...bindings.children].indexOf(button);
           paint();
@@ -278,7 +308,59 @@ export function mountDropSettings(root, mode) {
     }
   }
   paint();
-  node.append(bindings, restore);
+  const keyHelp = document.createElement("p");
+  keyHelp.className = "muted small";
+  uiText(
+    keyHelp,
+    uiMsg(
+      "Select an action and press a key to add it. Shift-click an action to replace its bindings.",
+    ),
+  );
+  node.append(keyHelp, bindings, restore);
+  const rules = document.createElement("details");
+  const heading = document.createElement("summary");
+  uiText(heading, uiMsg("V3 scoring & attacks"));
+  rules.append(heading);
+  const table = document.createElement("table");
+  table.className = "drop-rules-table";
+  const rows = [
+    ["Clear", "Points × level", "Attack lines"],
+    [
+      "Single / Double / Triple / Four",
+      "100 / 300 / 500 / 800",
+      "0 / 1 / 2 / 4",
+    ],
+    [
+      "T-Spin · 0 / 1 / 2 / 3 lines",
+      "400 / 900 / 1400 / 2000",
+      "0 / 2 / 5 / 7",
+    ],
+    ["Mini · 0 / 1 / 2 lines", "100 / 250 / 500", "0 / 0 / 1"],
+    ["Perfect Clear · bonus", "2000", "8"],
+  ];
+  rows.forEach((row, index) => {
+    const tr = document.createElement("tr");
+    for (const text of row) {
+      const cell = document.createElement(index ? "td" : "th");
+      uiText(cell, uiMsg(text));
+      tr.append(cell);
+    }
+    table.append(tr);
+  });
+  rules.append(table);
+  for (const text of [
+    "Combo starts at 0. Each consecutive clear adds 100 × Combo × level; a placement without a clear resets it.",
+    "Combo attack: 1 → 1; 2–3 → 2; 4–5 → 3; 6–7 → 4; 8–9 → 5; 10–11 → 6; 12–13 → 7; 14+ → 8.",
+    "B2B: four-line and spin clears continue the chain. From the second, base points × 1.5. Attack bonus at chain 2 / 4 / 7: +1 / +2 / +3.",
+    "Example: a B2B T-Spin Double at level 2, Combo 1 earns 4,400 points and attacks for 7 lines. Three incoming lines block 3, leaving 4 sent.",
+    "Three occupied T corners after a rotation are required. Both front corners or the fifth 90° SRS kick make a full T-Spin; otherwise it is Mini. A three-line Mini becomes a full T-Spin.",
+    "Soft drop: 1 point per cell. Hard drop: 2 points per cell. Perfect Clear adds its bonus to the clear, Combo and B2B.",
+  ]) {
+    const p = document.createElement("p");
+    uiText(p, uiMsg(text));
+    rules.append(p);
+  }
+  node.append(rules);
   root.append(node);
   function update() {
     custom.hidden = mode() !== "custom";

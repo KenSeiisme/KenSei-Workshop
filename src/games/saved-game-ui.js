@@ -6,7 +6,8 @@ export function isUnfinishedSave(row, game = row?.data?.game) {
     !row.deleted &&
     row.data?.game === game &&
     row.data.state?.status === "playing" &&
-    !row.data.state.result
+    !row.data.state.result &&
+    !(game === "block-drop" && row.data.state.version === 1)
   );
 }
 

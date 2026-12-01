@@ -599,3 +599,299 @@ html[data-game-effects="reduced"] .game-card[data-demo="playing"] .mini-drop {
   margin-inline-start: auto;
   font-variant-numeric: tabular-nums;
 }
+
+/* Block Drop v3: mode selection, battle stage and transient event feedback. */
+.drop-modes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 8px 0 14px;
+}
+.drop-mode-card {
+  display: grid;
+  grid-template-columns: 58px 1fr;
+  position: relative;
+  text-align: left;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  transition:
+    border-color 150ms,
+    box-shadow 150ms;
+}
+.drop-mode-card[aria-checked="true"] {
+  border-color: var(--accent);
+  box-shadow:
+    inset 0 0 24px #d7b4f211,
+    0 0 0 1px #d7b4f244;
+}
+.drop-mode-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.drop-mode-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 10px;
+  background: linear-gradient(145deg, #d7b4f22b, #91d9f018);
+}
+.drop-mode-art svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.7;
+  z-index: 1;
+}
+.drop-mode-blocks {
+  position: absolute;
+  inset: 5px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  opacity: 0.2;
+  transform: rotate(-9deg);
+}
+.drop-mode-blocks .filled {
+  background: var(--accent);
+  border-radius: 2px;
+}
+.drop-mode-caption {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.drop-mode-caption strong {
+  font-size: 1rem;
+}
+.drop-mode-caption small {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+.drop-mode-badge {
+  grid-column: 2;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--game-accent);
+  font-weight: 700;
+}
+[data-game="block-drop"]:not([data-shell-state="ready"]):not(
+    [data-drop-mode="friend"]
+  )
+  .drop-modes {
+  display: none;
+}
+[data-drop-mode="friend"] > .game-layout {
+  display: none;
+}
+[data-drop-battle="playing"] .drop-modes {
+  display: none;
+}
+.drop-versus-panel {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  max-width: 900px;
+  margin: auto;
+}
+.drop-versus-panel[hidden] {
+  display: none;
+}
+.drop-versus-heading h2 {
+  font-size: 1.1rem;
+  margin: 0;
+}
+.drop-versus-own,
+.drop-versus-rival {
+  position: relative;
+  min-width: 0;
+}
+.drop-versus-stage canvas {
+  width: min(100%, 240px, 52dvh);
+}
+.drop-versus-stage {
+  outline-offset: 5px;
+}
+#drop-incoming {
+  width: 100%;
+  height: 12px;
+  accent-color: #f5a8c6;
+}
+.drop-feedback {
+  position: absolute;
+  inset: 15% 6% auto;
+  display: grid;
+  gap: 8px;
+  z-index: 3;
+  pointer-events: none;
+}
+.drop-event {
+  position: relative;
+  display: flex;
+  gap: 4px 8px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 9px;
+  border-radius: 10px;
+  border: 1px solid #91d9f066;
+  background: #171321eb;
+  box-shadow: 0 5px 24px #0004;
+  color: #f8efff;
+  text-align: center;
+  overflow: visible;
+  font-variant-numeric: tabular-nums;
+}
+.drop-event strong {
+  font-size: clamp(14px, 2vw, 21px);
+  color: #d7b4f2;
+  flex-basis: 100%;
+}
+.drop-event span {
+  color: #f9e3b5;
+  font-weight: 700;
+}
+.drop-event b {
+  font-size: 12px;
+  border-radius: 5px;
+  padding: 3px 6px;
+  background: #d7b4f226;
+}
+.drop-event .drop-b2b {
+  color: #91d9f0;
+}
+.drop-event small {
+  font-size: 12px;
+}
+.drop-event .drop-blocked {
+  color: #9ce7c5;
+}
+.drop-event .drop-sent {
+  color: #91d9f0;
+}
+.drop-event[data-perfect="true"] {
+  border-color: #f4df91;
+  box-shadow: 0 0 24px #f4df9144;
+}
+.drop-spin-ring {
+  position: absolute;
+  inset: -12px;
+  border: 2px solid #d7b4f2;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.drop-hold p {
+  font-size: 13px;
+}
+.drop-rules-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.drop-rules-table :is(th, td) {
+  padding: 7px;
+  text-align: start;
+  border-bottom: 1px solid var(--line);
+}
+@media (max-width: 640px) {
+  .drop-modes {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    padding: 3px 2px 10px;
+    gap: 8px;
+  }
+  .drop-mode-card {
+    flex: 0 0 225px;
+    scroll-snap-align: start;
+    grid-template-columns: 42px 1fr;
+    padding: 10px;
+  }
+  .drop-mode-caption strong {
+    font-size: 14px;
+  }
+  .drop-mode-caption small {
+    font-size: 12px;
+  }
+  .drop-versus-panel {
+    padding: 10px;
+  }
+  .drop-versus-stage:not([hidden]) {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+  .drop-versus-rival canvas {
+    width: 100%;
+    max-width: 135px;
+  }
+  .drop-versus-pieces {
+    grid-column: 1/-1;
+  }
+  .drop-event {
+    padding: 5px;
+    gap: 3px;
+    font-size: 12px;
+  }
+  .drop-stage {
+    gap: 7px;
+  }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  .drop-versus-stage canvas {
+    width: min(100%, 28dvh);
+  }
+  .drop-versus-stage:not([hidden]) {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+  .drop-versus-pieces {
+    grid-column: auto;
+  }
+}
+
+.drop-score-float {
+  position: absolute;
+  z-index: 4;
+  pointer-events: none;
+  color: #f4df91;
+  text-shadow: 0 2px 8px #000;
+  font-weight: 800;
+  font-size: 20px;
+}
+
+[data-game="block-drop"] .game-save-detail {
+  line-height: 1.35;
+}
+@media (max-width: 640px) {
+  .drop-mode-caption small {
+    display: none;
+  }
+  .drop-mode-card {
+    flex-basis: 180px;
+    gap: 6px;
+    padding: 8px;
+  }
+  .drop-mode-badge {
+    font-size: 10px;
+  }
+  [data-game="block-drop"] .game-entry-panel {
+    padding: 12px;
+    gap: 7px;
+  }
+  [data-game="block-drop"] #game-save-detail {
+    font-size: 12px;
+    margin: 0;
+  }
+  [data-game="block-drop"] #game-mode-summary {
+    font-size: 13px;
+  }
+}

@@ -1,4 +1,6 @@
 // The server advances two boards only when both input windows are complete.
+import * as v3 from "./block-drop-v3.js";
+import * as v2 from "./block-drop-v2.js";
 import {
   create,
   advanceDrop,
@@ -28,14 +30,18 @@ export function attack(award) {
     (perfect ? 6 : 0)
   );
 }
-export function createRound(seed, handles) {
+export function createRound(seed, handles, version = 2) {
+  if (![2, 3].includes(version)) throw Error("Invalid room rules.");
+  const rules = version === 3 ? v3 : v2;
   return {
     seed,
     rng: (seed ^ 0xb9ae1031) >>> 0 || 1,
     tick: 0,
     winner: null,
     boards: handles.map((value) =>
-      create("block-drop", "classic", seed, 2, { handling: handling(value) }),
+      rules.create("block-drop", "classic", seed, version, {
+        handling: handling(value),
+      }),
     ),
     incoming: [[], []],
   };
@@ -82,24 +88,51 @@ export function resolveWindow(round, batches, through) {
     round.winner !== null
   )
     throw Error("Invalid round window.");
+  const version = round.boards[0].version;
+  if (
+    !round.boards.every((board) => board.version === version) ||
+    ![2, 3].includes(version)
+  )
+    throw Error("Invalid room rules.");
+  const rules = version === 3 ? v3 : v2;
+  if (version === 3) round.events = [];
   const pointers = [0, 0];
   for (const batch of batches) validBatch(batch, round.tick, through);
   for (let tick = round.tick + 1; tick <= through; tick++) {
     const output = [0, 0];
     function landed(board, side, previous) {
-      if (board.moves === previous || board.status !== "playing") return;
-      let sent = attack(board.lastAward);
+      if (
+        board.moves === previous ||
+        (version === 2 && board.status !== "playing") ||
+        board.lastLock.every(([, y]) => y < 0)
+      )
+        return;
+      let sent = (version === 3 ? v3.attack : attack)(board.lastAward);
+      const amount = sent;
       const pending = round.incoming[side];
       const cancelled = Math.min(sent, pending.length);
       pending.splice(0, cancelled);
       sent -= cancelled;
       output[side] += sent;
+      if (version === 3)
+        round.events.push({
+          ...board.lastAward,
+          tick,
+          side,
+          lock: board.moves,
+          gain: board.lastGain,
+          cells: board.lastLock.map((cell) => [...cell]),
+          rows: [...board.lastClear],
+          attack: amount,
+          blocked: cancelled,
+          sent,
+        });
       if (!board.lastClear.length && pending.length)
         insertGarbage(board, pending.splice(0, 8));
     }
     for (const [side, board] of round.boards.entries()) {
       const before = board.moves;
-      advanceDrop(board, tick);
+      rules.advanceDrop(board, tick);
       landed(board, side, before);
       while (
         pointers[side] < batches[side].length &&
@@ -107,7 +140,7 @@ export function resolveWindow(round, batches, through) {
       ) {
         const [, action] = batches[side][pointers[side]++];
         const before = board.moves;
-        apply(board, { type: "drop-input", tick, input: INPUTS[action] });
+        rules.apply(board, { type: "drop-input", tick, input: INPUTS[action] });
         landed(board, side, before);
       }
     }

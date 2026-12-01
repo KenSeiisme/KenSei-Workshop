@@ -37,6 +37,7 @@ import { patchMarkup } from "./dom.js";
 import { mountEffects, bindCardDemos } from "./effects.js";
 import { INPUTS as DROP_INPUTS, rankedDrop } from "./block-drop-v2.js";
 import { mountDropVersus } from "./block-versus-ui.js";
+import { mountDropModes } from "./block-drop-modes.js";
 import { mountDropSettings } from "./block-drop-settings.js";
 import { mountAchievements } from "./achievements.js";
 import { mountPlayShell } from "./play-shell.js";
@@ -156,7 +157,12 @@ function coverGame() {
   return true;
 }
 function syncShell() {
-  if (!game || !$("#game-difficulty").value) return;
+  if (
+    !game ||
+    !$("#game-difficulty").value ||
+    root.dataset.dropMode === "friend"
+  )
+    return;
   const saved =
     !active &&
     store.rows().find((row) => row.id === $("#game-restore").dataset.id);
@@ -175,7 +181,11 @@ function syncShell() {
           : "complete",
     label: uiMsg("{0} · {1}", [
       uiFrom(eligibilityLabel()),
-      uiFrom(rules(game, active?.difficulty || difficulty()).label),
+      game === "block-drop" && active?.version === 2
+        ? uiMsg("{0} · Previous rules", [
+            uiFrom(rules(game, active.difficulty).label),
+          ])
+        : uiFrom(rules(game, active?.difficulty || difficulty()).label),
     ]),
     startFailed,
     metric:
@@ -223,12 +233,22 @@ const dropSettings =
     ? mountDropSettings($("#game-settings-title").parentElement, difficulty)
     : null;
 let dropKeys = null;
+let dropVersus;
 if (dropSettings)
-  mountDropVersus(root, {
+  dropVersus = mountDropVersus(root, {
     getOptions: dropSettings.read,
     cover: coverGame,
     paint: ui.paint,
     mini: ui.mini,
+    focus: () => {
+      shell?.setFocus(true);
+      for (const b of root.querySelectorAll("[data-shell-focus]"))
+        b.hidden = false;
+    },
+    onClose: () => {
+      if (!active) shell?.setFocus(false);
+      syncShell();
+    },
   });
 function snapshot() {
   return validateSave({
@@ -748,7 +768,7 @@ function frame(now) {
     if (tick > active.ticks) {
       const previous =
         active.difficulty === "practice" ? structuredClone(active) : null;
-      advanceDrop(active, tick);
+      advanceDrop(active, tick, (event) => ui?.feedback?.(event));
       if (previous && active.moves !== previous.moves) undo = previous;
       draw();
       queueSave();
@@ -824,7 +844,7 @@ function action(event) {
     t: Math.floor(elapsed()),
     ...(game === "snake" ? { tick: active.ticks } : {}),
   };
-  if (!apply(active, e)) return false;
+  if (!apply(active, e, (event) => ui?.feedback?.(event))) return false;
   if (publicSession) {
     events.push(
       game === "block-drop"
@@ -1067,7 +1087,7 @@ function saveMarkup(row, index, expanded) {
     dateStyle: "medium",
     timeStyle: "short",
   });
-  return uiHtml`<div class="saved-game-row" ${index >= 3 ? "data-save-extra" : ""} ${index >= 3 && !expanded ? "hidden" : ""}><div class="hub-save-title"><span class="hub-save-icon" data-game-theme="${esc(slug)}">${gameIcon(slug)}</span><div><strong>${name}${row.conflict ? uiMsg(" · conflict copy") : ""}</strong><small>${summary} · ${savedAt}</small><small><span>${uiMsg("Unranked")}</span>${legacy ? uiMsg(" · Legacy rules · v{0}", [state.version]) : ""}${sync ? uiJoin([" · ", sync]) : ""}</small></div></div><div><a class="button secondary" href="${localizedPath("/games/" + encodeURIComponent(slug) + "/")}?save=${encodeURIComponent(id)}">Continue</a><button class="text-link" data-delete-save="${esc(id)}">Delete</button></div></div>`;
+  return uiHtml`<div class="saved-game-row" ${index >= 3 ? "data-save-extra" : ""} ${index >= 3 && !expanded ? "hidden" : ""}><div class="hub-save-title"><span class="hub-save-icon" data-game-theme="${esc(slug)}">${gameIcon(slug)}</span><div><strong>${name}${row.conflict ? uiMsg(" · conflict copy") : ""}</strong><small>${summary} · ${savedAt}</small><small><span>${uiMsg("Unranked")}</span>${legacy ? uiMsg(" · Legacy rules · v{0}", [state.version]) : ""}${sync ? uiJoin([" · ", sync]) : ""}</small></div></div><div>${slug === "block-drop" && state.version === 1 ? uiHtml`<button class="button secondary" data-export-save="${esc(id)}">Export save</button>` : uiHtml`<a class="button secondary" href="${localizedPath("/games/" + encodeURIComponent(slug) + "/")}?save=${encodeURIComponent(id)}">Continue</a>`}<button class="text-link" data-delete-save="${esc(id)}">Delete</button></div></div>`;
 }
 
 async function renderSaves() {
@@ -1077,7 +1097,13 @@ async function renderSaves() {
     node.closest("[data-saves-expanded]").dataset.savesExpanded === "true";
   const rows = store
     .rows()
-    .filter((row) => isUnfinishedSave(row))
+    .filter(
+      (row) =>
+        isUnfinishedSave(row) ||
+        (expanded &&
+          row.data?.game === "block-drop" &&
+          row.data.state.version === 1),
+    )
     .sort((a, b) =>
       (b.updated_at || b.created_at).localeCompare(
         a.updated_at || a.created_at,
@@ -1226,6 +1252,7 @@ async function initDirectory() {
     manageSaves.closest("[data-saves-expanded]").dataset.savesExpanded =
       String(expanded);
     $("#game-save-management").hidden = !expanded;
+    renderSaves();
     $("#game-saves")
       .querySelectorAll("[data-save-extra]")
       .forEach((row) => (row.hidden = !expanded));
@@ -1253,6 +1280,23 @@ async function initDirectory() {
     renderSaves();
   });
   $("#game-saves").onclick = guard(async (e) => {
+    const exportButton = e.target.closest("[data-export-save]");
+    if (exportButton) {
+      const row = await store.get(exportButton.dataset.exportSave);
+      if (row) {
+        const url = URL.createObjectURL(
+          new Blob([JSON.stringify(row.data, null, 2)], {
+            type: "application/json",
+          }),
+        );
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "block-drop-v1-save.json";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+      return;
+    }
     const b = e.target.closest("[data-delete-save]");
     if (b && uiConfirm(uiMsg("Delete this private game save?"))) {
       await store.remove(b.dataset.deleteSave);
@@ -1304,6 +1348,12 @@ function bindGame() {
     )
     .join("");
   $("#game-difficulty").value = GAMES[game].default;
+  if (dropVersus)
+    mountDropModes(root, {
+      select: $("#game-difficulty"),
+      versus: dropVersus,
+      settings: () => shell?.openSettings(),
+    });
   $("#game-best").parentElement.hidden = isBoard();
   if ($("#game-hint")) $("#game-hint").onclick = () => ui?.hint();
   $("#game-start").onclick = () => start();
@@ -1451,7 +1501,13 @@ function bindGame() {
     }
   };
   board.onkeydown = (e) => {
-    if (e.isComposing || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (
+      e.isComposing ||
+      (e.ctrlKey && game !== "block-drop") ||
+      e.metaKey ||
+      e.altKey
+    )
+      return;
     if (ui?.handleKey(e)) return;
     if (e.key === "Escape" && running) {
       e.preventDefault();

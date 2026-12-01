@@ -14,7 +14,10 @@ import { copyRoomInvite } from "./room-lobby.js";
 import { patchMarkup } from "./dom.js";
 import { requestedMatch, MATCH_ID } from "./match-link.js";
 import { defaultKeys } from "./block-drop-settings.js";
-import { apply, advanceDrop, INPUTS } from "./block-drop-v2.js";
+import { INPUTS } from "./block-drop-v2.js";
+import { apply, advanceDrop } from "./engine.js";
+import { createDropFeedback } from "./block-drop-feedback.js";
+import { unlockAudio, setAudioState, playCue } from "./audio.js";
 import {
   createRound,
   releaseInputs,
@@ -23,7 +26,10 @@ import {
 } from "./block-versus-engine.js";
 
 const ownerId = () => api.user?.id || null;
-export function mountDropVersus(root, { getOptions, cover, paint, mini }) {
+export function mountDropVersus(
+  root,
+  { getOptions, cover, paint, mini, focus, onClose },
+) {
   const client = crypto.randomUUID();
   const link = new URL(location.href);
   const expected = requestedMatch();
@@ -37,14 +43,19 @@ export function mountDropVersus(root, { getOptions, cover, paint, mini }) {
     lastPaint = "",
     inputsForRound = defaultKeys;
   let busy = false,
+    busyAction = "",
     completion = Promise.resolve(),
     pending = null,
     queued = [],
     clockOffset = 0,
     held = new Map(),
     failed = false;
-  const dialog = document.createElement("dialog");
-  dialog.className = "drop-versus-dialog";
+  let visible = false,
+    effectRound = "",
+    lastEventTick = -1;
+  const dialog = document.createElement("section");
+  dialog.hidden = true;
+  dialog.className = "drop-versus-panel";
   dialog.setAttribute("aria-labelledby", "block-versus-title");
   patchMarkup(
     dialog,
@@ -56,12 +67,12 @@ export function mountDropVersus(root, { getOptions, cover, paint, mini }) {
       <button id="drop-versus-join" class="button secondary">Join room</button>
     </div>
     <div id="drop-versus-room" hidden><p id="drop-versus-code-display"></p>
-      <div class="action-row"><button id="drop-versus-copy" class="button secondary">Copy invitation link</button><button id="drop-versus-ready" class="button primary">Ready</button><button id="drop-versus-takeover" class="button secondary">Take over here</button><button id="drop-versus-retry" class="button secondary">Retry connection</button><button id="drop-versus-leave" class="button secondary">Leave room</button></div>
+      <div class="action-row"><button id="drop-versus-copy" class="button secondary">Copy invitation link</button><button id="drop-versus-ready" class="button primary">Ready</button><button id="drop-versus-pause" class="button primary" hidden>Pause</button><button id="drop-versus-takeover" class="button secondary">Take over here</button><button id="drop-versus-retry" class="button secondary">Retry connection</button><button id="drop-versus-leave" class="button secondary">Leave room</button></div>
       <div id="block-drop-invite"></div>
     </div>
     <div class="drop-versus-stage" id="drop-versus-stage" tabindex="0" role="group" aria-label="Block Drop controls" hidden>
-      <div><p id="drop-versus-you"></p><canvas width="240" height="480" data-drop-side="you" aria-label="Your board"></canvas></div>
-      <div><p id="drop-versus-other"></p><canvas width="240" height="480" data-drop-side="other" aria-label="Opponent board"></canvas></div>
+      <div class="drop-versus-own"><p id="drop-versus-you"></p><strong id="drop-versus-your-score"></strong><meter id="drop-incoming" min="0" max="24" value="0" aria-label="Incoming garbage lines"></meter><canvas width="240" height="480" data-drop-side="you" aria-label="Your board"></canvas></div>
+      <div class="drop-versus-rival"><p id="drop-versus-other"></p><strong id="drop-versus-rival-score"></strong><canvas width="240" height="480" data-drop-side="other" aria-label="Opponent board"></canvas></div>
       <div class="drop-versus-pieces"><div><span>Hold</span><div id="versus-hold"></div></div><div><span>Next</span><div id="versus-next"></div></div><strong id="versus-time"></strong></div>
       <div class="drop-touch" id="drop-versus-touch">${[
         ["left", "←", "Move piece left"],
@@ -80,7 +91,8 @@ export function mountDropVersus(root, { getOptions, cover, paint, mini }) {
         .join("")}</div>
     </div>`,
   );
-  root.append(dialog);
+  root.querySelector(".game-layout").after(dialog);
+  const fx = createDropFeedback(() => dialog.querySelector(".drop-versus-own"));
   const $ = (selector) => dialog.querySelector(selector);
   const status = $("#drop-versus-status");
   const codeInput = $("#drop-versus-code");
@@ -134,16 +146,19 @@ export function mountDropVersus(root, { getOptions, cover, paint, mini }) {
         uiMsg("Waiting for a player"),
     );
   function update() {
+    root.dataset.dropBattle = room?.status || "waiting";
     $("#drop-versus-entry").hidden = !!room;
     $("#drop-versus-sign-in").hidden = !!owner;
-    $("#block-drop-create").disabled = busy;
-    $("#drop-versus-join").disabled = busy;
+    const writing = busy && !["read", "batch"].includes(busyAction);
+    $("#block-drop-create").disabled = writing;
+    $("#drop-versus-join").disabled = writing;
     $("#drop-versus-room").hidden = !room;
     stage.hidden =
       !room ||
       !["playing", "paused", "between", "finished"].includes(room.status);
     for (const b of stage.querySelectorAll("[data-versus-input]"))
       b.disabled = !isLive() || failed;
+    $("#drop-versus-pause").hidden = !isLive() || failed;
     if (!room) return;
     const names = labels();
     uiText(
@@ -179,7 +194,7 @@ export function mountDropVersus(root, { getOptions, cover, paint, mini }) {
     const ready = $("#drop-versus-ready");
     ready.hidden = !canReady;
     ready.disabled =
-      busy ||
+      writing ||
       room.members.length !== 2 ||
       room.members.find((member) => member.side === room.side)?.ready;
     uiText(
@@ -238,7 +253,29 @@ export function mountDropVersus(root, { getOptions, cover, paint, mini }) {
       inputsForRound = keyMap();
     if (next.sequence >= pending?.sequence) pending = null;
     queued = queued.filter((event) => event[0] > (next.state?.tick || 0));
+    const eventScope = next.id + ":" + next.round + ":" + next.side;
+    if (effectRound !== eventScope) {
+      effectRound = eventScope;
+      lastEventTick = next.state?.tick || 0;
+      fx.reset(eventScope);
+    } else {
+      for (const event of next.state?.events || []) {
+        if (event.side !== next.side || event.tick <= lastEventTick) continue;
+        if (fx.show(event, eventScope + ":" + event.lock))
+          playCue(event.lines ? "clear" : "place");
+      }
+      lastEventTick = Math.max(lastEventTick, next.state?.tick || 0);
+    }
     room = next;
+    $("#drop-incoming").value = Math.min(
+      24,
+      next.state?.incoming[next.side]?.length || 0,
+    );
+    setAudioState({
+      game: "block-drop",
+      phase: next.status === "playing" ? "playing" : "paused",
+      runId: eventScope,
+    });
     if (next.server_now) clockOffset = Date.parse(next.server_now) - Date.now();
     update();
     if (enteringRound && next.controller) stage.focus({ preventScroll: true });
@@ -252,7 +289,7 @@ export function mountDropVersus(root, { getOptions, cover, paint, mini }) {
           if (
             room &&
             payload.revision > room.revision &&
-            dialog.open &&
+            visible &&
             !busy &&
             (!isLive() || room.queued || failed)
           )
@@ -276,22 +313,30 @@ export function mountDropVersus(root, { getOptions, cover, paint, mini }) {
       complete = resolve;
     });
     busy = true;
+    busyAction = action;
     update();
     if (action === "ready" || action === "rematch")
       message(uiMsg("Confirming…"));
     try {
       if (action === "create" || action === "join") await ensureProfile();
       const request = api.client.functions.invoke("block-versus", {
-        body: { action, client, id: room?.id, round: room?.round, ...args },
+        body: {
+          action,
+          client,
+          rules_version: 3,
+          id: room?.id,
+          round: room?.round,
+          ...args,
+        },
         signal: AbortSignal.timeout(6500),
       });
       const { data, error } = await request;
-      if (who !== ownerId() || !dialog.open) return;
+      if (who !== ownerId() || !visible) return;
       if (error) {
         const reason = error.context
           ? await error.context.json().catch(() => null)
           : null;
-        if (who !== ownerId() || !dialog.open) return;
+        if (who !== ownerId() || !visible) return;
         if (reason?.id) accept(reason);
         throw Error(reason?.error || error.message);
       }
@@ -303,17 +348,19 @@ export function mountDropVersus(root, { getOptions, cover, paint, mini }) {
         ["closed", "interrupted"].includes(room?.status)
       )
         reset();
+      if ((action === "create" || action === "join") && room) focus?.();
       if (action === "create" && room) paintInvites.created();
       if (action === "ready" && room?.status === "playing") stage.focus();
       return data;
     } catch (error) {
-      if (who !== ownerId() || !dialog.open) return;
+      if (who !== ownerId() || !visible) return;
       failed = Boolean(room) && ["read", "batch"].includes(action);
       failure = uiError(error);
     } finally {
       busy = false;
+      busyAction = "";
       complete();
-      if (who === ownerId() && dialog.open) update();
+      if (who === ownerId() && visible) update();
       if (failure && !failed) message(failure);
     }
   }
@@ -334,7 +381,7 @@ export function mountDropVersus(root, { getOptions, cover, paint, mini }) {
     update();
   }
   function redraw() {
-    if (!dialog.open) return;
+    if (!visible) return;
     if (room && !stage.hidden) {
       const signature = [
         room.id,
@@ -348,7 +395,9 @@ export function mountDropVersus(root, { getOptions, cover, paint, mini }) {
         return;
       }
       lastPaint = signature;
-      const confirmed = room.state ?? createRound(room.seed, room.handling);
+      const confirmed =
+        room.state ??
+        createRound(room.seed, room.handling, room.rules_version || 2);
       const local = structuredClone(confirmed);
       if (room.released) releaseInputs(local);
       const board = local.boards[room.side],
@@ -361,6 +410,19 @@ export function mountDropVersus(root, { getOptions, cover, paint, mini }) {
         }
         if (through > board.ticks) advanceDrop(board, through);
         if (through > rival.ticks) advanceDrop(rival, through);
+      }
+      for (const [selector, current] of [
+        ["#drop-versus-your-score", board],
+        ["#drop-versus-rival-score", rival],
+      ]) {
+        uiText(
+          $(selector),
+          uiMsg("Score {0} · {1} lines · {2} PPS", [
+            current.score,
+            current.lines,
+            ((current.moves * 60) / Math.max(60, current.ticks)).toFixed(2),
+          ]),
+        );
       }
       paint($('[data-drop-side="you"]'), board);
       paint($('[data-drop-side="other"]'), rival);
@@ -395,7 +457,7 @@ export function mountDropVersus(root, { getOptions, cover, paint, mini }) {
     frame = requestAnimationFrame(redraw);
   }
   function pulse() {
-    if (!room || !dialog.open || document.hidden || busy) return;
+    if (!room || !visible || document.hidden || busy) return;
     if (!isLive() || failed || room.queued) {
       if (Date.now() - lastReadAt > (room.queued ? 250 : 1000)) read();
       return;
@@ -452,8 +514,12 @@ export function mountDropVersus(root, { getOptions, cover, paint, mini }) {
   }
 
   stage.addEventListener("keydown", (event) => {
-    if (event.isComposing || event.ctrlKey || event.altKey || event.metaKey)
+    if (event.isComposing || event.altKey || event.metaKey) return;
+    if (event.code === "Escape") {
+      event.preventDefault();
+      if (isLive()) operation("pause");
       return;
+    }
     const keys = inputsForRound;
     const input = Object.keys(keys).find((key) =>
       keys[key].includes(event.code),
@@ -491,13 +557,13 @@ export function mountDropVersus(root, { getOptions, cover, paint, mini }) {
       release(source);
   });
   document.addEventListener("visibilitychange", () => {
-    if (!dialog.open) return;
+    if (!visible) return;
     if (document.hidden && isLive()) operation("pause");
     if (!document.hidden && room) read();
   });
   window.addEventListener("auth-identity-change", () => {
     if (owner !== ownerId()) {
-      const firstSignIn = !owner && ownerId() && dialog.open && !room;
+      const firstSignIn = !owner && ownerId() && visible && !room;
       owner = ownerId();
       if (firstSignIn) {
         update();
@@ -505,19 +571,25 @@ export function mountDropVersus(root, { getOptions, cover, paint, mini }) {
         return;
       }
       reset();
-      dialog.close();
+      close();
     }
   });
   const open = async () => {
-    if (dialog.open || !cover()) return;
+    if (visible) return true;
+    if (!cover()) return false;
+    unlockAudio();
     owner = ownerId();
     update();
-    dialog.showModal();
+    visible = true;
+    dialog.hidden = false;
+    root.dataset.dropMode = "friend";
+    root.dispatchEvent(new Event("drop-mode-change"));
     drawTitle();
     if (owner) await read();
-    if (!dialog.open) return;
+    if (!visible) return;
     timer = setInterval(pulse, 120);
     frame = requestAnimationFrame(redraw);
+    return true;
   };
   const drawTitle = () =>
     message(
@@ -526,42 +598,45 @@ export function mountDropVersus(root, { getOptions, cover, paint, mini }) {
         : uiMsg("Invite a friend to play a casual best-of-three match."),
     );
   window.addEventListener("pagehide", () => {
-    if (dialog.open) {
+    if (visible) {
       clearInterval(timer);
       cancelAnimationFrame(frame);
       disconnect();
     }
   });
   window.addEventListener("pageshow", (event) => {
-    if (event.persisted && dialog.open) {
+    if (event.persisted && visible) {
       read();
       timer = setInterval(pulse, 120);
       frame = requestAnimationFrame(redraw);
     }
   });
   trigger.onclick = open;
-  $("#drop-versus-close").onclick = () => {
+  async function close() {
+    if (!visible) return true;
     if (
       isLive() &&
       !uiConfirm(uiMsg("Pause the match and close the room panel?"))
     )
-      return;
-    if (isLive()) operation("pause");
-    dialog.close();
-  };
-  dialog.addEventListener("cancel", (event) => {
-    event.preventDefault();
-    $("#drop-versus-close").click();
-  });
-  dialog.addEventListener("close", () => {
+      return false;
+    if (isLive()) await operation("pause");
+    visible = false;
+    dialog.hidden = true;
+    delete root.dataset.dropMode;
+    delete root.dataset.dropBattle;
     clearInterval(timer);
     cancelAnimationFrame(frame);
     disconnect();
+    fx.reset();
+    root.dispatchEvent(new Event("drop-mode-change"));
+    onClose?.();
     trigger.focus();
-  });
+    return true;
+  }
+  $("#drop-versus-close").onclick = close;
   $("#block-drop-create").onclick = () =>
     ownerId()
-      ? operation("create")
+      ? operation("create", { rules_version: 3 })
       : api.openAuth(location.pathname + location.search);
   $("#drop-versus-join").onclick = () =>
     ownerId()
@@ -577,6 +652,7 @@ export function mountDropVersus(root, { getOptions, cover, paint, mini }) {
     operation(room.status === "finished" ? "rematch" : "ready", {
       handling: getOptions()?.handling,
     });
+  $("#drop-versus-pause").onclick = () => operation("pause");
   $("#drop-versus-takeover").onclick = () => operation("takeover");
   $("#drop-versus-retry").onclick = read;
   $("#drop-versus-leave").onclick = () => {
@@ -591,4 +667,5 @@ export function mountDropVersus(root, { getOptions, cover, paint, mini }) {
     link.searchParams.has("friend")
   )
     queueMicrotask(open);
+  return { open, close };
 }
