@@ -43,6 +43,12 @@ const base = process.env.TEST_BASE_URL || "http://127.0.0.1:8769";
     assert(await canvas.evaluate((n) => n.isConnected));
     await page.evaluate(() => window.KenseiI18n.setLocale("en"));
     await page.screenshot({ path: "_qa/block-v3-stage.png" });
+    await page.goto(base + "/games/block-drop/");
+    await page.locator('[data-drop-mode="score"]').click();
+    await page.locator("#game-start").click();
+    await page.locator(".drop-canvas").waitFor();
+    await page.locator("#game-board").press("Space");
+    assert.match(await page.locator("#game-clock").textContent(), /^0[12]:/);
     const id = await page.evaluate(async () => {
       const { createRecordStore } =
         await import("/tool-scripts/record-store.js");

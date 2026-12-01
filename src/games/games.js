@@ -579,7 +579,11 @@ function draw(reason = "view", event = null) {
   uiText(
     $("#game-clock"),
     clock(
-      game === "brick-breaker" ? Math.max(0, 300000 - elapsed()) : elapsed(),
+      game === "brick-breaker"
+        ? Math.max(0, 300000 - elapsed())
+        : game === "block-drop" && active.config?.seconds
+          ? Math.max(0, active.config.seconds * 1000 - elapsed())
+          : elapsed(),
     ),
   );
   $("#game-pause").disabled = !running;
@@ -592,8 +596,13 @@ function draw(reason = "view", event = null) {
   $("#game-start").classList.toggle("primary", active.status !== "playing");
   $("#game-start").classList.toggle("secondary", active.status === "playing");
   $("#game-run-label").dataset.rulesVersion = String(active.version);
-  if (game === "brick-breaker")
-    uiText($("#game-clock").previousElementSibling, uiMsg("Time left"));
+  if (game === "brick-breaker" || game === "block-drop")
+    uiText(
+      $("#game-clock").previousElementSibling,
+      game === "brick-breaker" || active.config?.seconds
+        ? uiMsg("Time left")
+        : uiMsg("Time"),
+    );
   $("#game-settings-change").hidden = false;
   $("#game-settings-change").disabled = !!pending || busy;
   $("#game-difficulty").disabled = active.status === "playing";
