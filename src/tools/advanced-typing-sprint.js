@@ -11,6 +11,12 @@ export function init() {
       ],
       "60",
     ),
+    style = select([
+      ["mixed", "Mixed topics"],
+      ["story", "Story"],
+      ["dialogue", "Dialogue"],
+      ["expository", "Expository"],
+    ]),
     text = el("textarea", "", {
       rows: 3,
       maxLength: 15000,
@@ -32,11 +38,16 @@ export function init() {
   let lastErrors = "",
     lastLanguage = "en";
   error.hidden = true;
-  wrap.append(summary, row(field("Practice duration", duration)), text);
+  wrap.append(
+    summary,
+    row(field("Practice duration", duration), field("Passage style", style)),
+    text,
+  );
   $("#typing-setup").append(wrap);
   $("#typing-practice-history").before(error, trend);
-  window.KenseiPractice = { duration: 60, text: "" };
+  window.KenseiPractice = { duration: 60, text: "", style: "mixed" };
   duration.onchange = () => (window.KenseiPractice.duration = +duration.value);
+  style.onchange = () => (window.KenseiPractice.style = style.value);
   text.oninput = () => (window.KenseiPractice.text = text.value);
   function plot() {
     trend.replaceChildren();
@@ -77,8 +88,10 @@ export function init() {
   function setup() {
     const practice = $("#typing-mode").value === "practice";
     wrap.hidden = !practice;
-    duration.disabled = text.disabled =
-      $("[data-tool]").dataset.typingState === "running";
+    duration.disabled =
+      style.disabled =
+      text.disabled =
+        $("[data-tool]").dataset.typingState === "running";
   }
   $("#typing-mode").addEventListener("change", setup);
   new MutationObserver(setup).observe($("[data-tool]"), {

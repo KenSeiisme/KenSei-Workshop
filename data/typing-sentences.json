@@ -1,968 +1,5048 @@
 {
-  "revision": 1,
+  "revision": 2,
   "languages": {
     "en": [
       {
         "id": "en-001",
-        "text": "Morning light reaches the kitchen table while a warm cup of tea waits beside an open notebook."
+        "text": "Morning light reaches the kitchen table while a warm cup of tea waits beside an open notebook.",
+        "theme": "daily",
+        "style": "expository",
+        "form": "legacy-0"
       },
       {
         "id": "en-002",
-        "text": "A quiet walk before breakfast gives us time to notice the trees and think about the day ahead."
+        "text": "A quiet walk before breakfast gives us time to notice the trees and think about the day ahead.",
+        "theme": "daily",
+        "style": "expository",
+        "form": "legacy-1"
       },
       {
         "id": "en-003",
-        "text": "We put our keys in the same small bowl so leaving the house feels simple and calm each morning."
+        "text": "We put our keys in the same small bowl so leaving the house feels simple and calm each morning.",
+        "theme": "daily",
+        "style": "story",
+        "form": "legacy-2"
       },
       {
         "id": "en-004",
-        "text": "The first task on the list is small enough to finish before the rest of the house wakes up."
+        "text": "The first task on the list is small enough to finish before the rest of the house wakes up.",
+        "theme": "daily",
+        "style": "expository",
+        "form": "legacy-3"
       },
       {
         "id": "en-005",
-        "text": "Fresh towels hang near the window where the soft morning breeze can reach every corner."
+        "text": "Fresh towels hang near the window where the soft morning breeze can reach every corner.",
+        "theme": "daily",
+        "style": "expository",
+        "form": "legacy-4"
       },
       {
         "id": "en-006",
-        "text": "A clean desk and a little space by the lamp make it easier to begin a thoughtful piece of work."
+        "text": "A clean desk and a little space by the lamp make it easier to begin a thoughtful piece of work.",
+        "theme": "daily",
+        "style": "story",
+        "form": "legacy-5"
       },
       {
         "id": "en-007",
-        "text": "Our neighbor opens the garden gate and waves as the street slowly fills with familiar sounds."
+        "text": "Our neighbor opens the garden gate and waves as the street slowly fills with familiar sounds.",
+        "theme": "daily",
+        "style": "expository",
+        "form": "legacy-6"
       },
       {
         "id": "en-008",
-        "text": "The smell of toast drifts through the room while someone sets a plate beside the fruit bowl."
+        "text": "The smell of toast drifts through the room while someone sets a plate beside the fruit bowl.",
+        "theme": "daily",
+        "style": "expository",
+        "form": "legacy-7"
       },
       {
         "id": "en-009",
-        "text": "We check the weather before choosing a jacket and leave an umbrella near the front door."
+        "text": "We check the weather before choosing a jacket and leave an umbrella near the front door.",
+        "theme": "daily",
+        "style": "story",
+        "form": "legacy-8"
       },
       {
         "id": "en-010",
-        "text": "A favorite song plays softly as we water the plants and clear the dishes from the table."
+        "text": "A favorite song plays softly as we water the plants and clear the dishes from the table.",
+        "theme": "daily",
+        "style": "expository",
+        "form": "legacy-9"
       },
       {
         "id": "en-011",
-        "text": "The bus stop is close enough for a short walk that helps us settle into the rhythm of the day."
+        "text": "The bus stop is close enough for a short walk that helps us settle into the rhythm of the day.",
+        "theme": "daily",
+        "style": "expository",
+        "form": "legacy-0"
       },
       {
         "id": "en-012",
-        "text": "Before we leave home, we pause to make sure the windows are closed and the plants have water."
+        "text": "Before we leave home, we pause to make sure the windows are closed and the plants have water.",
+        "theme": "daily",
+        "style": "story",
+        "form": "legacy-1"
       },
       {
         "id": "en-013",
-        "text": "A simple plan helps the team agree on the next step without turning every question into a meeting."
+        "text": "A simple plan helps the team agree on the next step without turning every question into a meeting.",
+        "theme": "study",
+        "style": "expository",
+        "form": "legacy-2"
       },
       {
         "id": "en-014",
-        "text": "We leave clear notes beside the draft so the next person can understand what still needs attention."
+        "text": "We leave clear notes beside the draft so the next person can understand what still needs attention.",
+        "theme": "study",
+        "style": "expository",
+        "form": "legacy-3"
       },
       {
         "id": "en-015",
-        "text": "The best part of a shared project is watching a small idea become useful through patient work."
+        "text": "The best part of a shared project is watching a small idea become useful through patient work.",
+        "theme": "study",
+        "style": "story",
+        "form": "legacy-4"
       },
       {
         "id": "en-016",
-        "text": "A short break by the window gives tired eyes a rest and often brings a fresh thought to mind."
+        "text": "A short break by the window gives tired eyes a rest and often brings a fresh thought to mind.",
+        "theme": "study",
+        "style": "expository",
+        "form": "legacy-5"
       },
       {
         "id": "en-017",
-        "text": "We read the whole message before writing a reply that answers the question in a friendly way."
+        "text": "We read the whole message before writing a reply that answers the question in a friendly way.",
+        "theme": "study",
+        "style": "expository",
+        "form": "legacy-6"
       },
       {
         "id": "en-018",
-        "text": "An empty corner of the notebook becomes a good place to sketch the shape of a possible solution."
+        "text": "An empty corner of the notebook becomes a good place to sketch the shape of a possible solution.",
+        "theme": "study",
+        "style": "story",
+        "form": "legacy-7"
       },
       {
         "id": "en-019",
-        "text": "The team keeps a short list of open questions so useful details do not disappear between tasks."
+        "text": "The team keeps a short list of open questions so useful details do not disappear between tasks.",
+        "theme": "study",
+        "style": "expository",
+        "form": "legacy-8"
       },
       {
         "id": "en-020",
-        "text": "We save a clean copy of the file before trying a change that might lead in a new direction."
+        "text": "We save a clean copy of the file before trying a change that might lead in a new direction.",
+        "theme": "study",
+        "style": "expository",
+        "form": "legacy-9"
       },
       {
         "id": "en-021",
-        "text": "A clear name on each folder helps everyone find the right document without asking around."
+        "text": "A clear name on each folder helps everyone find the right document without asking around.",
+        "theme": "study",
+        "style": "story",
+        "form": "legacy-0"
       },
       {
         "id": "en-022",
-        "text": "The afternoon feels easier when we finish a difficult task before opening a new set of messages."
+        "text": "The afternoon feels easier when we finish a difficult task before opening a new set of messages.",
+        "theme": "study",
+        "style": "expository",
+        "form": "legacy-1"
       },
       {
         "id": "en-023",
-        "text": "We compare the finished work with the original request and check that the important details match."
+        "text": "We compare the finished work with the original request and check that the important details match.",
+        "theme": "study",
+        "style": "expository",
+        "form": "legacy-2"
       },
       {
         "id": "en-024",
-        "text": "A thoughtful question can reveal a small problem while there is still plenty of time to fix it."
+        "text": "A thoughtful question can reveal a small problem while there is still plenty of time to fix it.",
+        "theme": "study",
+        "style": "story",
+        "form": "legacy-3"
       },
       {
         "id": "en-025",
-        "text": "The library has a quiet table near the shelves where we can read without rushing through a chapter."
+        "text": "The library has a quiet table near the shelves where we can read without rushing through a chapter.",
+        "theme": "travel",
+        "style": "expository",
+        "form": "legacy-4"
       },
       {
         "id": "en-026",
-        "text": "We close the book for a moment and explain the main idea in our own words to see what we understand."
+        "text": "We close the book for a moment and explain the main idea in our own words to see what we understand.",
+        "theme": "travel",
+        "style": "expository",
+        "form": "legacy-5"
       },
       {
         "id": "en-027",
-        "text": "A new subject feels less distant when we connect it with something familiar from everyday life."
+        "text": "A new subject feels less distant when we connect it with something familiar from everyday life.",
+        "theme": "travel",
+        "style": "story",
+        "form": "legacy-6"
       },
       {
         "id": "en-028",
-        "text": "The teacher gives a simple example that turns a difficult idea into a clear picture in our minds."
+        "text": "The teacher gives a simple example that turns a difficult idea into a clear picture in our minds.",
+        "theme": "travel",
+        "style": "expository",
+        "form": "legacy-7"
       },
       {
         "id": "en-029",
-        "text": "We write a short question beside each section and return to it after reading the chapter again."
+        "text": "We write a short question beside each section and return to it after reading the chapter again.",
+        "theme": "travel",
+        "style": "expository",
+        "form": "legacy-8"
       },
       {
         "id": "en-030",
-        "text": "A study group works well when everyone has time to speak and explain a different point of view."
+        "text": "A study group works well when everyone has time to speak and explain a different point of view.",
+        "theme": "travel",
+        "style": "story",
+        "form": "legacy-9"
       },
       {
         "id": "en-031",
-        "text": "The notes look clearer after we remove repeated words and keep a useful example beside each idea."
+        "text": "The notes look clearer after we remove repeated words and keep a useful example beside each idea.",
+        "theme": "travel",
+        "style": "expository",
+        "form": "legacy-0"
       },
       {
         "id": "en-032",
-        "text": "We choose a steady place to study and leave the phone in a bag until the short session is over."
+        "text": "We choose a steady place to study and leave the phone in a bag until the short session is over.",
+        "theme": "travel",
+        "style": "expository",
+        "form": "legacy-1"
       },
       {
         "id": "en-033",
-        "text": "Learning a little each day gives us a stronger foundation than trying to remember everything at once."
+        "text": "Learning a little each day gives us a stronger foundation than trying to remember everything at once.",
+        "theme": "travel",
+        "style": "story",
+        "form": "legacy-2"
       },
       {
         "id": "en-034",
-        "text": "A careful look at an old mistake can teach us more than quickly moving on to the next exercise."
+        "text": "A careful look at an old mistake can teach us more than quickly moving on to the next exercise.",
+        "theme": "travel",
+        "style": "expository",
+        "form": "legacy-3"
       },
       {
         "id": "en-035",
-        "text": "We gather the papers for tomorrow before putting the books away and taking a proper evening break."
+        "text": "We gather the papers for tomorrow before putting the books away and taking a proper evening break.",
+        "theme": "travel",
+        "style": "expository",
+        "form": "legacy-4"
       },
       {
         "id": "en-036",
-        "text": "The last page of the notebook holds a list of ideas that we would like to explore when there is time."
+        "text": "The last page of the notebook holds a list of ideas that we would like to explore when there is time.",
+        "theme": "travel",
+        "style": "story",
+        "form": "legacy-5"
       },
       {
         "id": "en-037",
-        "text": "The path beside the river stays cool under the trees even when the afternoon sun grows bright."
+        "text": "The path beside the river stays cool under the trees even when the afternoon sun grows bright.",
+        "theme": "nature",
+        "style": "expository",
+        "form": "legacy-6"
       },
       {
         "id": "en-038",
-        "text": "A small bird lands on the fence and waits quietly while the leaves move in the breeze behind it."
+        "text": "A small bird lands on the fence and waits quietly while the leaves move in the breeze behind it.",
+        "theme": "nature",
+        "style": "expository",
+        "form": "legacy-7"
       },
       {
         "id": "en-039",
-        "text": "We follow the walking trail until the sound of traffic gives way to the softer sound of running water."
+        "text": "We follow the walking trail until the sound of traffic gives way to the softer sound of running water.",
+        "theme": "nature",
+        "style": "story",
+        "form": "legacy-8"
       },
       {
         "id": "en-040",
-        "text": "Clouds gather over the hills and leave wide patches of shade across the fields below the road."
+        "text": "Clouds gather over the hills and leave wide patches of shade across the fields below the road.",
+        "theme": "nature",
+        "style": "expository",
+        "form": "legacy-9"
       },
       {
         "id": "en-041",
-        "text": "After the rain, the garden smells fresh and tiny drops of water rest along the edges of the leaves."
+        "text": "After the rain, the garden smells fresh and tiny drops of water rest along the edges of the leaves.",
+        "theme": "nature",
+        "style": "expository",
+        "form": "legacy-0"
       },
       {
         "id": "en-042",
-        "text": "A narrow bridge crosses the stream where smooth stones can still be seen beneath the clear water."
+        "text": "A narrow bridge crosses the stream where smooth stones can still be seen beneath the clear water.",
+        "theme": "nature",
+        "style": "story",
+        "form": "legacy-1"
       },
       {
         "id": "en-043",
-        "text": "The beach is quiet in the early morning, with only a few walkers leaving soft marks in the sand."
+        "text": "The beach is quiet in the early morning, with only a few walkers leaving soft marks in the sand.",
+        "theme": "nature",
+        "style": "expository",
+        "form": "legacy-2"
       },
       {
         "id": "en-044",
-        "text": "We sit under a wide tree and watch the light change as the wind moves the branches above us."
+        "text": "We sit under a wide tree and watch the light change as the wind moves the branches above us.",
+        "theme": "nature",
+        "style": "expository",
+        "form": "legacy-3"
       },
       {
         "id": "en-045",
-        "text": "The flowers near the gate open slowly as the morning becomes warm and the garden fills with color."
+        "text": "The flowers near the gate open slowly as the morning becomes warm and the garden fills with color.",
+        "theme": "nature",
+        "style": "story",
+        "form": "legacy-4"
       },
       {
         "id": "en-046",
-        "text": "A cool breeze reaches the hilltop and carries the distant sound of a bell from the town below."
+        "text": "A cool breeze reaches the hilltop and carries the distant sound of a bell from the town below.",
+        "theme": "nature",
+        "style": "expository",
+        "form": "legacy-5"
       },
       {
         "id": "en-047",
-        "text": "The trail turns gently through the woods before opening onto a field full of light and tall grass."
+        "text": "The trail turns gently through the woods before opening onto a field full of light and tall grass.",
+        "theme": "nature",
+        "style": "expository",
+        "form": "legacy-6"
       },
       {
         "id": "en-048",
-        "text": "Even a small patch of green beside a busy road can offer a peaceful place to rest for a moment."
+        "text": "Even a small patch of green beside a busy road can offer a peaceful place to rest for a moment.",
+        "theme": "nature",
+        "style": "story",
+        "form": "legacy-7"
       },
       {
         "id": "en-049",
-        "text": "The market opens early, and the first shoppers stop to choose fresh vegetables for the evening meal."
+        "text": "The market opens early, and the first shoppers stop to choose fresh vegetables for the evening meal.",
+        "theme": "technology",
+        "style": "expository",
+        "form": "legacy-8"
       },
       {
         "id": "en-050",
-        "text": "We taste the soup before adding more salt and give the gentle flavors enough time to come together."
+        "text": "We taste the soup before adding more salt and give the gentle flavors enough time to come together.",
+        "theme": "technology",
+        "style": "expository",
+        "form": "legacy-9"
       },
       {
         "id": "en-051",
-        "text": "A basket of bread sits in the middle of the table so everyone can reach a piece during lunch."
+        "text": "A basket of bread sits in the middle of the table so everyone can reach a piece during lunch.",
+        "theme": "technology",
+        "style": "story",
+        "form": "legacy-0"
       },
       {
         "id": "en-052",
-        "text": "Cooking becomes easier when the ingredients are ready and the counter has enough clear space."
+        "text": "Cooking becomes easier when the ingredients are ready and the counter has enough clear space.",
+        "theme": "technology",
+        "style": "expository",
+        "form": "legacy-1"
       },
       {
         "id": "en-053",
-        "text": "The recipe leaves room for small changes, so we use the vegetables that are already in the kitchen."
+        "text": "The recipe leaves room for small changes, so we use the vegetables that are already in the kitchen.",
+        "theme": "technology",
+        "style": "expository",
+        "form": "legacy-2"
       },
       {
         "id": "en-054",
-        "text": "We wash the fruit and place it in a bright bowl where it is easy to choose a healthy afternoon snack."
+        "text": "We wash the fruit and place it in a bright bowl where it is easy to choose a healthy afternoon snack.",
+        "theme": "technology",
+        "style": "story",
+        "form": "legacy-3"
       },
       {
         "id": "en-055",
-        "text": "A warm meal shared at the end of the day gives everyone a chance to talk about what happened."
+        "text": "A warm meal shared at the end of the day gives everyone a chance to talk about what happened.",
+        "theme": "technology",
+        "style": "expository",
+        "form": "legacy-4"
       },
       {
         "id": "en-056",
-        "text": "The smell of fresh bread brings people toward the kitchen long before the tray is ready to serve."
+        "text": "The smell of fresh bread brings people toward the kitchen long before the tray is ready to serve.",
+        "theme": "technology",
+        "style": "expository",
+        "form": "legacy-5"
       },
       {
         "id": "en-057",
-        "text": "We keep the meal simple so there is more time to enjoy the company and less time spent washing dishes."
+        "text": "We keep the meal simple so there is more time to enjoy the company and less time spent washing dishes.",
+        "theme": "technology",
+        "style": "story",
+        "form": "legacy-6"
       },
       {
         "id": "en-058",
-        "text": "A little lemon gives the cool drink a fresh taste that feels welcome after a walk in warm weather."
+        "text": "A little lemon gives the cool drink a fresh taste that feels welcome after a walk in warm weather.",
+        "theme": "technology",
+        "style": "expository",
+        "form": "legacy-7"
       },
       {
         "id": "en-059",
-        "text": "The family takes turns choosing dinner so each week includes a few old favorites and something new."
+        "text": "The family takes turns choosing dinner so each week includes a few old favorites and something new.",
+        "theme": "technology",
+        "style": "expository",
+        "form": "legacy-8"
       },
       {
         "id": "en-060",
-        "text": "We fold the cloth after lunch and leave the table ready for a quiet cup of tea later in the day."
+        "text": "We fold the cloth after lunch and leave the table ready for a quiet cup of tea later in the day.",
+        "theme": "technology",
+        "style": "story",
+        "form": "legacy-9"
       },
       {
         "id": "en-061",
-        "text": "The train arrives while the sky is still pale, and a few passengers carry breakfast in paper bags."
+        "text": "The train arrives while the sky is still pale, and a few passengers carry breakfast in paper bags.",
+        "theme": "fiction",
+        "style": "expository",
+        "form": "legacy-0"
       },
       {
         "id": "en-062",
-        "text": "We choose a seat by the window and watch the houses slowly give way to open fields beyond the town."
+        "text": "We choose a seat by the window and watch the houses slowly give way to open fields beyond the town.",
+        "theme": "fiction",
+        "style": "expository",
+        "form": "legacy-1"
       },
       {
         "id": "en-063",
-        "text": "A clear map near the station entrance helps visitors choose the right path before leaving the platform."
+        "text": "A clear map near the station entrance helps visitors choose the right path before leaving the platform.",
+        "theme": "fiction",
+        "style": "story",
+        "form": "legacy-2"
       },
       {
         "id": "en-064",
-        "text": "The driver waits until every passenger is seated before closing the door and returning to the road."
+        "text": "The driver waits until every passenger is seated before closing the door and returning to the road.",
+        "theme": "fiction",
+        "style": "expository",
+        "form": "legacy-3"
       },
       {
         "id": "en-065",
-        "text": "We leave a little extra time for the journey so a busy crossing does not turn the whole morning into a rush."
+        "text": "We leave a little extra time for the journey so a busy crossing does not turn the whole morning into a rush.",
+        "theme": "fiction",
+        "style": "expository",
+        "form": "legacy-4"
       },
       {
         "id": "en-066",
-        "text": "A small cafe beside the station gives early travelers a warm place to wait before the next train."
+        "text": "A small cafe beside the station gives early travelers a warm place to wait before the next train.",
+        "theme": "fiction",
+        "style": "story",
+        "form": "legacy-5"
       },
       {
         "id": "en-067",
-        "text": "The street signs become familiar after a few walks, and the neighborhood starts to feel like home."
+        "text": "The street signs become familiar after a few walks, and the neighborhood starts to feel like home.",
+        "theme": "fiction",
+        "style": "expository",
+        "form": "legacy-6"
       },
       {
         "id": "en-068",
-        "text": "We step aside to let people leave the train before moving through the open doors with our bags."
+        "text": "We step aside to let people leave the train before moving through the open doors with our bags.",
+        "theme": "fiction",
+        "style": "expository",
+        "form": "legacy-7"
       },
       {
         "id": "en-069",
-        "text": "A friendly shop owner points toward the park and suggests a quieter route through the old streets."
+        "text": "A friendly shop owner points toward the park and suggests a quieter route through the old streets.",
+        "theme": "fiction",
+        "style": "story",
+        "form": "legacy-8"
       },
       {
         "id": "en-070",
-        "text": "The bus turns past the school as children gather near the gate and parents wave from the sidewalk."
+        "text": "The bus turns past the school as children gather near the gate and parents wave from the sidewalk.",
+        "theme": "fiction",
+        "style": "expository",
+        "form": "legacy-9"
       },
       {
         "id": "en-071",
-        "text": "We keep the return ticket in an easy place to find and enjoy the rest of the journey without worry."
+        "text": "We keep the return ticket in an easy place to find and enjoy the rest of the journey without worry.",
+        "theme": "fiction",
+        "style": "expository",
+        "form": "legacy-0"
       },
       {
         "id": "en-072",
-        "text": "A short trip to a nearby town can feel like an adventure when we take time to notice something new."
+        "text": "A short trip to a nearby town can feel like an adventure when we take time to notice something new.",
+        "theme": "fiction",
+        "style": "story",
+        "form": "legacy-1"
       },
       {
         "id": "en-073",
-        "text": "The little shop has a shelf of handmade cups that look different from every side of the room."
+        "text": "The little shop has a shelf of handmade cups that look different from every side of the room.",
+        "theme": "daily",
+        "style": "expository",
+        "form": "legacy-2"
       },
       {
         "id": "en-074",
-        "text": "We choose a soft color for the background so the small details can stand out without feeling busy."
+        "text": "We choose a soft color for the background so the small details can stand out without feeling busy.",
+        "theme": "daily",
+        "style": "expository",
+        "form": "legacy-3"
       },
       {
         "id": "en-075",
-        "text": "A rough sketch helps us explore an idea before we spend too much time polishing the final version."
+        "text": "A rough sketch helps us explore an idea before we spend too much time polishing the final version.",
+        "theme": "daily",
+        "style": "story",
+        "form": "legacy-4"
       },
       {
         "id": "en-076",
-        "text": "The first attempt does not have to be perfect, because each careful change teaches us what works."
+        "text": "The first attempt does not have to be perfect, because each careful change teaches us what works.",
+        "theme": "daily",
+        "style": "expository",
+        "form": "legacy-5"
       },
       {
         "id": "en-077",
-        "text": "We arrange the pieces on the floor and move them around until the whole pattern feels balanced."
+        "text": "We arrange the pieces on the floor and move them around until the whole pattern feels balanced.",
+        "theme": "daily",
+        "style": "expository",
+        "form": "legacy-6"
       },
       {
         "id": "en-078",
-        "text": "An old box becomes a useful place to keep brushes, spare paper, and a collection of bright pencils."
+        "text": "An old box becomes a useful place to keep brushes, spare paper, and a collection of bright pencils.",
+        "theme": "daily",
+        "style": "story",
+        "form": "legacy-7"
       },
       {
         "id": "en-079",
-        "text": "The camera stays in the bag for a moment while we look at how the light falls across the scene."
+        "text": "The camera stays in the bag for a moment while we look at how the light falls across the scene.",
+        "theme": "daily",
+        "style": "expository",
+        "form": "legacy-8"
       },
       {
         "id": "en-080",
-        "text": "We try a simpler shape when the original design begins to hide the idea that matters most."
+        "text": "We try a simpler shape when the original design begins to hide the idea that matters most.",
+        "theme": "daily",
+        "style": "expository",
+        "form": "legacy-9"
       },
       {
         "id": "en-081",
-        "text": "A familiar tune sounds different when a friend plays it slowly on a quiet evening at home."
+        "text": "A familiar tune sounds different when a friend plays it slowly on a quiet evening at home.",
+        "theme": "daily",
+        "style": "story",
+        "form": "legacy-0"
       },
       {
         "id": "en-082",
-        "text": "The wall beside the desk holds small sketches that remind us of projects we would like to finish."
+        "text": "The wall beside the desk holds small sketches that remind us of projects we would like to finish.",
+        "theme": "daily",
+        "style": "expository",
+        "form": "legacy-1"
       },
       {
         "id": "en-083",
-        "text": "We set the work aside for a night and return with fresh eyes before making the final choice."
+        "text": "We set the work aside for a night and return with fresh eyes before making the final choice.",
+        "theme": "daily",
+        "style": "expository",
+        "form": "legacy-2"
       },
       {
         "id": "en-084",
-        "text": "A handmade gift carries the quiet care of the person who chose the colors and put each part together."
+        "text": "A handmade gift carries the quiet care of the person who chose the colors and put each part together.",
+        "theme": "daily",
+        "style": "story",
+        "form": "legacy-3"
       },
       {
         "id": "en-085",
-        "text": "The phone stays on the shelf during dinner so we can listen carefully to the stories around the table."
+        "text": "The phone stays on the shelf during dinner so we can listen carefully to the stories around the table.",
+        "theme": "study",
+        "style": "expository",
+        "form": "legacy-4"
       },
       {
         "id": "en-086",
-        "text": "We check a message before sending it and make sure the tone matches what we really want to say."
+        "text": "We check a message before sending it and make sure the tone matches what we really want to say.",
+        "theme": "study",
+        "style": "expository",
+        "form": "legacy-5"
       },
       {
         "id": "en-087",
-        "text": "A clear screen and a comfortable chair make a long writing session easier on both the eyes and the back."
+        "text": "A clear screen and a comfortable chair make a long writing session easier on both the eyes and the back.",
+        "theme": "study",
+        "style": "story",
+        "form": "legacy-6"
       },
       {
         "id": "en-088",
-        "text": "The simple tool does one useful job well and leaves the rest of the page calm and easy to understand."
+        "text": "The simple tool does one useful job well and leaves the rest of the page calm and easy to understand.",
+        "theme": "study",
+        "style": "expository",
+        "form": "legacy-7"
       },
       {
         "id": "en-089",
-        "text": "We keep a spare copy of important notes so a broken device does not take away the work we care about."
+        "text": "We keep a spare copy of important notes so a broken device does not take away the work we care about.",
+        "theme": "study",
+        "style": "expository",
+        "form": "legacy-8"
       },
       {
         "id": "en-090",
-        "text": "A helpful reminder appears at the right time and gives us a gentle chance to return to a planned task."
+        "text": "A helpful reminder appears at the right time and gives us a gentle chance to return to a planned task.",
+        "theme": "study",
+        "style": "story",
+        "form": "legacy-9"
       },
       {
         "id": "en-091",
-        "text": "The new button is easier to find after we give it a clear label and enough space around its edges."
+        "text": "The new button is easier to find after we give it a clear label and enough space around its edges.",
+        "theme": "study",
+        "style": "expository",
+        "form": "legacy-0"
       },
       {
         "id": "en-092",
-        "text": "We turn down the screen light as the evening grows darker and choose a quieter task before bed."
+        "text": "We turn down the screen light as the evening grows darker and choose a quieter task before bed.",
+        "theme": "study",
+        "style": "expository",
+        "form": "legacy-1"
       },
       {
         "id": "en-093",
-        "text": "A short guide with clear steps can help a new visitor feel confident before trying an unfamiliar tool."
+        "text": "A short guide with clear steps can help a new visitor feel confident before trying an unfamiliar tool.",
+        "theme": "study",
+        "style": "story",
+        "form": "legacy-2"
       },
       {
         "id": "en-094",
-        "text": "The file opens in the same place where we left it, making it simple to continue without searching."
+        "text": "The file opens in the same place where we left it, making it simple to continue without searching.",
+        "theme": "study",
+        "style": "expository",
+        "form": "legacy-3"
       },
       {
         "id": "en-095",
-        "text": "We close the extra tabs once the research is finished and leave only the page needed for the next step."
+        "text": "We close the extra tabs once the research is finished and leave only the page needed for the next step.",
+        "theme": "study",
+        "style": "expository",
+        "form": "legacy-4"
       },
       {
         "id": "en-096",
-        "text": "A careful review of the settings helps us choose what to share and what should stay on this device."
+        "text": "A careful review of the settings helps us choose what to share and what should stay on this device.",
+        "theme": "study",
+        "style": "story",
+        "form": "legacy-5"
       },
       {
         "id": "en-097",
-        "text": "A friend arrives with fresh fruit and stays long enough to help us prepare a simple meal together."
+        "text": "A friend arrives with fresh fruit and stays long enough to help us prepare a simple meal together.",
+        "theme": "travel",
+        "style": "expository",
+        "form": "legacy-6"
       },
       {
         "id": "en-098",
-        "text": "We listen to the whole story before offering advice, because sometimes being heard is enough."
+        "text": "We listen to the whole story before offering advice, because sometimes being heard is enough.",
+        "theme": "travel",
+        "style": "expository",
+        "form": "legacy-7"
       },
       {
         "id": "en-099",
-        "text": "The group chooses a quiet table where everyone can join the conversation without raising their voice."
+        "text": "The group chooses a quiet table where everyone can join the conversation without raising their voice.",
+        "theme": "travel",
+        "style": "story",
+        "form": "legacy-8"
       },
       {
         "id": "en-100",
-        "text": "A kind message sent after a difficult day can help someone feel remembered and a little less alone."
+        "text": "A kind message sent after a difficult day can help someone feel remembered and a little less alone.",
+        "theme": "travel",
+        "style": "expository",
+        "form": "legacy-9"
       },
       {
         "id": "en-101",
-        "text": "We share the work fairly and leave time for a final check that includes every member of the group."
+        "text": "We share the work fairly and leave time for a final check that includes every member of the group.",
+        "theme": "travel",
+        "style": "expository",
+        "form": "legacy-0"
       },
       {
         "id": "en-102",
-        "text": "The game ends with laughter as we put the pieces back in the box and make room for another round."
+        "text": "The game ends with laughter as we put the pieces back in the box and make room for another round.",
+        "theme": "travel",
+        "style": "story",
+        "form": "legacy-1"
       },
       {
         "id": "en-103",
-        "text": "A familiar face at the corner shop makes an ordinary walk through the neighborhood feel welcoming."
+        "text": "A familiar face at the corner shop makes an ordinary walk through the neighborhood feel welcoming.",
+        "theme": "travel",
+        "style": "expository",
+        "form": "legacy-2"
       },
       {
         "id": "en-104",
-        "text": "We ask what would be helpful instead of guessing, and the answer often turns out to be quite simple."
+        "text": "We ask what would be helpful instead of guessing, and the answer often turns out to be quite simple.",
+        "theme": "travel",
+        "style": "expository",
+        "form": "legacy-3"
       },
       {
         "id": "en-105",
-        "text": "The best conversations leave enough space for a pause and a chance to think before the next reply."
+        "text": "The best conversations leave enough space for a pause and a chance to think before the next reply.",
+        "theme": "travel",
+        "style": "story",
+        "form": "legacy-4"
       },
       {
         "id": "en-106",
-        "text": "A small act of care can turn a shared room into a place where people feel comfortable and respected."
+        "text": "A small act of care can turn a shared room into a place where people feel comfortable and respected.",
+        "theme": "travel",
+        "style": "expository",
+        "form": "legacy-5"
       },
       {
         "id": "en-107",
-        "text": "We make a plan that leaves room for different needs so everyone can enjoy the afternoon together."
+        "text": "We make a plan that leaves room for different needs so everyone can enjoy the afternoon together.",
+        "theme": "travel",
+        "style": "expository",
+        "form": "legacy-6"
       },
       {
         "id": "en-108",
-        "text": "The evening passes gently while old friends talk about recent changes and remember a few happy moments."
+        "text": "The evening passes gently while old friends talk about recent changes and remember a few happy moments.",
+        "theme": "travel",
+        "style": "story",
+        "form": "legacy-7"
       },
       {
         "id": "en-109",
-        "text": "The house grows quiet after dinner, and we take a few minutes to put the kitchen back in order."
+        "text": "The house grows quiet after dinner, and we take a few minutes to put the kitchen back in order.",
+        "theme": "nature",
+        "style": "expository",
+        "form": "legacy-8"
       },
       {
         "id": "en-110",
-        "text": "We leave a glass of water beside the bed and place the clothes for tomorrow on the chair near the door."
+        "text": "We leave a glass of water beside the bed and place the clothes for tomorrow on the chair near the door.",
+        "theme": "nature",
+        "style": "expository",
+        "form": "legacy-9"
       },
       {
         "id": "en-111",
-        "text": "The evening walk is short, but the cooler air helps us leave the busy parts of the day behind."
+        "text": "The evening walk is short, but the cooler air helps us leave the busy parts of the day behind.",
+        "theme": "nature",
+        "style": "story",
+        "form": "legacy-0"
       },
       {
         "id": "en-112",
-        "text": "A soft lamp gives enough light for reading while the rest of the room begins to settle into darkness."
+        "text": "A soft lamp gives enough light for reading while the rest of the room begins to settle into darkness.",
+        "theme": "nature",
+        "style": "expository",
+        "form": "legacy-1"
       },
       {
         "id": "en-113",
-        "text": "We look back at what went well and choose a small thing that could make tomorrow feel easier."
+        "text": "We look back at what went well and choose a small thing that could make tomorrow feel easier.",
+        "theme": "nature",
+        "style": "expository",
+        "form": "legacy-2"
       },
       {
         "id": "en-114",
-        "text": "The final task can wait until morning when a clear mind will make it easier to finish with care."
+        "text": "The final task can wait until morning when a clear mind will make it easier to finish with care.",
+        "theme": "nature",
+        "style": "story",
+        "form": "legacy-3"
       },
       {
         "id": "en-115",
-        "text": "A quiet hour without a screen gives us time to read, stretch, or simply listen to the rain outside."
+        "text": "A quiet hour without a screen gives us time to read, stretch, or simply listen to the rain outside.",
+        "theme": "nature",
+        "style": "expository",
+        "form": "legacy-4"
       },
       {
         "id": "en-116",
-        "text": "We close the curtains after the last light fades and let the room become a restful place again."
+        "text": "We close the curtains after the last light fades and let the room become a restful place again.",
+        "theme": "nature",
+        "style": "expository",
+        "form": "legacy-5"
       },
       {
         "id": "en-117",
-        "text": "The book stays open beside the chair as we pause to enjoy the steady sound of the evening rain."
+        "text": "The book stays open beside the chair as we pause to enjoy the steady sound of the evening rain.",
+        "theme": "nature",
+        "style": "story",
+        "form": "legacy-6"
       },
       {
         "id": "en-118",
-        "text": "A simple routine at the end of the day helps us rest without carrying every unfinished thought to bed."
+        "text": "A simple routine at the end of the day helps us rest without carrying every unfinished thought to bed.",
+        "theme": "nature",
+        "style": "expository",
+        "form": "legacy-7"
       },
       {
         "id": "en-119",
-        "text": "We thank each other for the small things that made the day easier and leave the next plan for tomorrow."
+        "text": "We thank each other for the small things that made the day easier and leave the next plan for tomorrow.",
+        "theme": "nature",
+        "style": "expository",
+        "form": "legacy-8"
       },
       {
         "id": "en-120",
-        "text": "The street becomes still as the lights in nearby windows go out and a cool breeze moves through the trees."
+        "text": "The street becomes still as the lights in nearby windows go out and a cool breeze moves through the trees.",
+        "theme": "nature",
+        "style": "story",
+        "form": "legacy-9"
+      },
+      {
+        "id": "en-121",
+        "text": "At the morning market, we noticed vendors carrying baskets of fresh herbs before the first shoppers could hear the knives on the chopping boards.",
+        "theme": "daily",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "en-122",
+        "text": "A stall opened before sunrise. By then, the first shoppers could hear the knives on the chopping boards.",
+        "theme": "daily",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "en-123",
+        "text": "\"Did you see vendors carrying baskets of fresh herbs?\" I asked as we returned to the morning market.",
+        "theme": "daily",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "en-124",
+        "text": "The first shoppers could hear the knives on the chopping boards. Take a moment to look for vendors carrying baskets of fresh herbs.",
+        "theme": "daily",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "en-125",
+        "text": "At the little bakery, we noticed a line that reached the corner before the smell of bread followed us halfway down the street.",
+        "theme": "daily",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "en-126",
+        "text": "The baker brought out a second tray. By then, the smell of bread followed us halfway down the street.",
+        "theme": "daily",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "en-127",
+        "text": "\"Did you see a line that reached the corner?\" I asked as we returned to the little bakery.",
+        "theme": "daily",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "en-128",
+        "text": "The smell of bread followed us halfway down the street. Take a moment to look for a line that reached the corner.",
+        "theme": "daily",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "en-129",
+        "text": "At the apartment balcony, we noticed three pots tilted toward the sun before we could see the rain moving over the rooftops.",
+        "theme": "daily",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "en-130",
+        "text": "The smallest plant grew a new leaf. By then, we could see the rain moving over the rooftops.",
+        "theme": "daily",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "en-131",
+        "text": "\"Did you see three pots tilted toward the sun?\" I asked as we returned to the apartment balcony.",
+        "theme": "daily",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "en-132",
+        "text": "We could see the rain moving over the rooftops. Take a moment to look for three pots tilted toward the sun.",
+        "theme": "daily",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "en-133",
+        "text": "At the corner grocery, we noticed neatly stacked fruit near the door before our shopping bag was heavier than we expected.",
+        "theme": "daily",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "en-134",
+        "text": "The cashier found the missing receipt. By then, our shopping bag was heavier than we expected.",
+        "theme": "daily",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "en-135",
+        "text": "\"Did you see neatly stacked fruit near the door?\" I asked as we returned to the corner grocery.",
+        "theme": "daily",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "en-136",
+        "text": "Our shopping bag was heavier than we expected. Take a moment to look for neatly stacked fruit near the door.",
+        "theme": "daily",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "en-137",
+        "text": "At the shared kitchen, we noticed a handwritten recipe above the sink before there was just enough soup for the last guest.",
+        "theme": "daily",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "en-138",
+        "text": "Somebody left a fresh pot of tea. By then, there was just enough soup for the last guest.",
+        "theme": "daily",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "en-139",
+        "text": "\"Did you see a handwritten recipe above the sink?\" I asked as we returned to the shared kitchen.",
+        "theme": "daily",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "en-140",
+        "text": "There was just enough soup for the last guest. Take a moment to look for a handwritten recipe above the sink.",
+        "theme": "daily",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "en-141",
+        "text": "At the evening bus stop, we noticed a row of umbrellas along the curb before the sky turned gold between the apartment blocks.",
+        "theme": "daily",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "en-142",
+        "text": "The driver waited for one more passenger. By then, the sky turned gold between the apartment blocks.",
+        "theme": "daily",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "en-143",
+        "text": "\"Did you see a row of umbrellas along the curb?\" I asked as we returned to the evening bus stop.",
+        "theme": "daily",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "en-144",
+        "text": "The sky turned gold between the apartment blocks. Take a moment to look for a row of umbrellas along the curb.",
+        "theme": "daily",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "en-145",
+        "text": "At the repair shop, we noticed a shelf full of ticking clocks before we could finally read the time on the old watch.",
+        "theme": "daily",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "en-146",
+        "text": "The owner tightened a loose screw. By then, we could finally read the time on the old watch.",
+        "theme": "daily",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "en-147",
+        "text": "\"Did you see a shelf full of ticking clocks?\" I asked as we returned to the repair shop.",
+        "theme": "daily",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "en-148",
+        "text": "We could finally read the time on the old watch. Take a moment to look for a shelf full of ticking clocks.",
+        "theme": "daily",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "en-149",
+        "text": "At the neighborhood courtyard, we noticed little chalk arrows on the pavement before the children followed the trail all the way home.",
+        "theme": "daily",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "en-150",
+        "text": "Someone watered the trees after dinner. By then, the children followed the trail all the way home.",
+        "theme": "daily",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "en-151",
+        "text": "\"Did you see little chalk arrows on the pavement?\" I asked as we returned to the neighborhood courtyard.",
+        "theme": "daily",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "en-152",
+        "text": "The children followed the trail all the way home. Take a moment to look for little chalk arrows on the pavement.",
+        "theme": "daily",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "en-153",
+        "text": "At the breakfast table, we noticed a strip of sunlight across the plates before we had a few minutes before it was time to leave.",
+        "theme": "daily",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "en-154",
+        "text": "My sister peeled the last orange. By then, we had a few minutes before it was time to leave.",
+        "theme": "daily",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "en-155",
+        "text": "\"Did you see a strip of sunlight across the plates?\" I asked as we returned to the breakfast table.",
+        "theme": "daily",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "en-156",
+        "text": "We had a few minutes before it was time to leave. Take a moment to look for a strip of sunlight across the plates.",
+        "theme": "daily",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "en-157",
+        "text": "At the stationery store, we noticed shelves of paper sorted by shade before the pencil marks were easy to erase.",
+        "theme": "daily",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "en-158",
+        "text": "The clerk wrapped the notebook in brown paper. By then, the pencil marks were easy to erase.",
+        "theme": "daily",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "en-159",
+        "text": "\"Did you see shelves of paper sorted by shade?\" I asked as we returned to the stationery store.",
+        "theme": "daily",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "en-160",
+        "text": "The pencil marks were easy to erase. Take a moment to look for shelves of paper sorted by shade.",
+        "theme": "daily",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "en-161",
+        "text": "At the science classroom, we noticed a row of jars with handwritten labels before the color changed slowly as the water cooled.",
+        "theme": "study",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "en-162",
+        "text": "The teacher compared two samples under a lamp. By then, the color changed slowly as the water cooled.",
+        "theme": "study",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "en-163",
+        "text": "\"Did you see a row of jars with handwritten labels?\" I asked as we returned to the science classroom.",
+        "theme": "study",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "en-164",
+        "text": "The color changed slowly as the water cooled. Take a moment to look for a row of jars with handwritten labels.",
+        "theme": "study",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "en-165",
+        "text": "At the library study room, we noticed a large calendar pinned to the wall before each person had time to explain one useful idea.",
+        "theme": "study",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "en-166",
+        "text": "Our group divided the reading into short sections. By then, each person had time to explain one useful idea.",
+        "theme": "study",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "en-167",
+        "text": "\"Did you see a large calendar pinned to the wall?\" I asked as we returned to the library study room.",
+        "theme": "study",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "en-168",
+        "text": "Each person had time to explain one useful idea. Take a moment to look for a large calendar pinned to the wall.",
+        "theme": "study",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "en-169",
+        "text": "At the school workshop, we noticed a drawing that marked every measured edge before the finished pieces sat neatly side by side.",
+        "theme": "study",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "en-170",
+        "text": "The instructor checked the first cut. By then, the finished pieces sat neatly side by side.",
+        "theme": "study",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "en-171",
+        "text": "\"Did you see a drawing that marked every measured edge?\" I asked as we returned to the school workshop.",
+        "theme": "study",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "en-172",
+        "text": "The finished pieces sat neatly side by side. Take a moment to look for a drawing that marked every measured edge.",
+        "theme": "study",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "en-173",
+        "text": "At the history lesson, we noticed pictures of streets taken several decades apart before the old maps made the changes easier to follow.",
+        "theme": "study",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "en-174",
+        "text": "One student found a familiar building. By then, the old maps made the changes easier to follow.",
+        "theme": "study",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "en-175",
+        "text": "\"Did you see pictures of streets taken several decades apart?\" I asked as we returned to the history lesson.",
+        "theme": "study",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "en-176",
+        "text": "The old maps made the changes easier to follow. Take a moment to look for pictures of streets taken several decades apart.",
+        "theme": "study",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "en-177",
+        "text": "At the rehearsal room, we noticed chairs turned toward a low platform before the quieter voices reached the back of the room.",
+        "theme": "study",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "en-178",
+        "text": "The reader stopped at the end of each paragraph. By then, the quieter voices reached the back of the room.",
+        "theme": "study",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "en-179",
+        "text": "\"Did you see chairs turned toward a low platform?\" I asked as we returned to the rehearsal room.",
+        "theme": "study",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "en-180",
+        "text": "The quieter voices reached the back of the room. Take a moment to look for chairs turned toward a low platform.",
+        "theme": "study",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "en-181",
+        "text": "At the language club, we noticed a stack of cards with questions on both sides before the second answer sounded more natural.",
+        "theme": "study",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "en-182",
+        "text": "We traded places before starting the next round. By then, the second answer sounded more natural.",
+        "theme": "study",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "en-183",
+        "text": "\"Did you see a stack of cards with questions on both sides?\" I asked as we returned to the language club.",
+        "theme": "study",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "en-184",
+        "text": "The second answer sounded more natural. Take a moment to look for a stack of cards with questions on both sides.",
+        "theme": "study",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "en-185",
+        "text": "At the math study group, we noticed several ways of drawing the same triangle before the proof fit in the margin of the notebook.",
+        "theme": "study",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "en-186",
+        "text": "Our tutor marked the equal sides in blue. By then, the proof fit in the margin of the notebook.",
+        "theme": "study",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "en-187",
+        "text": "\"Did you see several ways of drawing the same triangle?\" I asked as we returned to the math study group.",
+        "theme": "study",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "en-188",
+        "text": "The proof fit in the margin of the notebook. Take a moment to look for several ways of drawing the same triangle.",
+        "theme": "study",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "en-189",
+        "text": "At the reading corner, we noticed a shelf reserved for books in translation before we compared the opening lines after class.",
+        "theme": "study",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "en-190",
+        "text": "The librarian pointed out a short story. By then, we compared the opening lines after class.",
+        "theme": "study",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "en-191",
+        "text": "\"Did you see a shelf reserved for books in translation?\" I asked as we returned to the reading corner.",
+        "theme": "study",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "en-192",
+        "text": "We compared the opening lines after class. Take a moment to look for a shelf reserved for books in translation.",
+        "theme": "study",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "en-193",
+        "text": "At the campus garden, we noticed a ruler beside each seedling before the plants by the wall grew a little faster.",
+        "theme": "study",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "en-194",
+        "text": "Our class recorded the heights before lunch. By then, the plants by the wall grew a little faster.",
+        "theme": "study",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "en-195",
+        "text": "\"Did you see a ruler beside each seedling?\" I asked as we returned to the campus garden.",
+        "theme": "study",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "en-196",
+        "text": "The plants by the wall grew a little faster. Take a moment to look for a ruler beside each seedling.",
+        "theme": "study",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "en-197",
+        "text": "At the music lesson, we noticed a page of notes marked with colored pencil before the uneven rhythm became easier to hear.",
+        "theme": "study",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "en-198",
+        "text": "We played the same phrase at half speed. By then, the uneven rhythm became easier to hear.",
+        "theme": "study",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "en-199",
+        "text": "\"Did you see a page of notes marked with colored pencil?\" I asked as we returned to the music lesson.",
+        "theme": "study",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "en-200",
+        "text": "The uneven rhythm became easier to hear. Take a moment to look for a page of notes marked with colored pencil.",
+        "theme": "study",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "en-201",
+        "text": "At the hill station, we noticed a narrow platform above a wooded valley before the houses below were almost hidden in mist.",
+        "theme": "travel",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "en-202",
+        "text": "The train took one last bend. By then, the houses below were almost hidden in mist.",
+        "theme": "travel",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "en-203",
+        "text": "\"Did you see a narrow platform above a wooded valley?\" I asked as we returned to the hill station.",
+        "theme": "travel",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "en-204",
+        "text": "The houses below were almost hidden in mist. Take a moment to look for a narrow platform above a wooded valley.",
+        "theme": "travel",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "en-205",
+        "text": "At the ferry terminal, we noticed a timetable drawn on a wooden board before the tide had covered the lowest step.",
+        "theme": "travel",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "en-206",
+        "text": "The crew tied the boat to the pier. By then, the tide had covered the lowest step.",
+        "theme": "travel",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "en-207",
+        "text": "\"Did you see a timetable drawn on a wooden board?\" I asked as we returned to the ferry terminal.",
+        "theme": "travel",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "en-208",
+        "text": "The tide had covered the lowest step. Take a moment to look for a timetable drawn on a wooden board.",
+        "theme": "travel",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "en-209",
+        "text": "At the hostel courtyard, we noticed a lantern hanging above the gate before the upstairs room overlooked a busy street.",
+        "theme": "travel",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "en-210",
+        "text": "The caretaker handed us a spare key. By then, the upstairs room overlooked a busy street.",
+        "theme": "travel",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "en-211",
+        "text": "\"Did you see a lantern hanging above the gate?\" I asked as we returned to the hostel courtyard.",
+        "theme": "travel",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "en-212",
+        "text": "The upstairs room overlooked a busy street. Take a moment to look for a lantern hanging above the gate.",
+        "theme": "travel",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "en-213",
+        "text": "At the bus terminal, we noticed a series of small signs above the doors before the morning service was nearly full.",
+        "theme": "travel",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "en-214",
+        "text": "The driver called out the name of the town. By then, the morning service was nearly full.",
+        "theme": "travel",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "en-215",
+        "text": "\"Did you see a series of small signs above the doors?\" I asked as we returned to the bus terminal.",
+        "theme": "travel",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "en-216",
+        "text": "The morning service was nearly full. Take a moment to look for a series of small signs above the doors.",
+        "theme": "travel",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "en-217",
+        "text": "At the riverside town, we noticed a walkway built around an old mill before the far bank was already in the shade.",
+        "theme": "travel",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "en-218",
+        "text": "A guide pointed toward the stone bridge. By then, the far bank was already in the shade.",
+        "theme": "travel",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "en-219",
+        "text": "\"Did you see a walkway built around an old mill?\" I asked as we returned to the riverside town.",
+        "theme": "travel",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "en-220",
+        "text": "The far bank was already in the shade. Take a moment to look for a walkway built around an old mill.",
+        "theme": "travel",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "en-221",
+        "text": "At the mountain trailhead, we noticed a map covered by a clear sheet before the walk ended beside a shallow stream.",
+        "theme": "travel",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "en-222",
+        "text": "Someone marked the shorter path in green. By then, the walk ended beside a shallow stream.",
+        "theme": "travel",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "en-223",
+        "text": "\"Did you see a map covered by a clear sheet?\" I asked as we returned to the mountain trailhead.",
+        "theme": "travel",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "en-224",
+        "text": "The walk ended beside a shallow stream. Take a moment to look for a map covered by a clear sheet.",
+        "theme": "travel",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "en-225",
+        "text": "At the night train, we noticed a small shelf beside every seat before the lights disappeared behind a long tunnel.",
+        "theme": "travel",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "en-226",
+        "text": "Our neighbor folded a blanket by the window. By then, the lights disappeared behind a long tunnel.",
+        "theme": "travel",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "en-227",
+        "text": "\"Did you see a small shelf beside every seat?\" I asked as we returned to the night train.",
+        "theme": "travel",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "en-228",
+        "text": "The lights disappeared behind a long tunnel. Take a moment to look for a small shelf beside every seat.",
+        "theme": "travel",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "en-229",
+        "text": "At the village crossroads, we noticed a water jug resting on a wooden bench before we reached the inn before the rain began.",
+        "theme": "travel",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "en-230",
+        "text": "An old cyclist stopped to give directions. By then, we reached the inn before the rain began.",
+        "theme": "travel",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "en-231",
+        "text": "\"Did you see a water jug resting on a wooden bench?\" I asked as we returned to the village crossroads.",
+        "theme": "travel",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "en-232",
+        "text": "We reached the inn before the rain began. Take a moment to look for a water jug resting on a wooden bench.",
+        "theme": "travel",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "en-233",
+        "text": "At the city museum, we noticed a map printed on the back of each ticket before the figures on the old tiles were still clear.",
+        "theme": "travel",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "en-234",
+        "text": "The guide opened a smaller gallery. By then, the figures on the old tiles were still clear.",
+        "theme": "travel",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "en-235",
+        "text": "\"Did you see a map printed on the back of each ticket?\" I asked as we returned to the city museum.",
+        "theme": "travel",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "en-236",
+        "text": "The figures on the old tiles were still clear. Take a moment to look for a map printed on the back of each ticket.",
+        "theme": "travel",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "en-237",
+        "text": "At the coastal road, we noticed a series of turns marked by low white posts before the island looked closer after the clouds cleared.",
+        "theme": "travel",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "en-238",
+        "text": "Our bus slowed near the edge of a cliff. By then, the island looked closer after the clouds cleared.",
+        "theme": "travel",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "en-239",
+        "text": "\"Did you see a series of turns marked by low white posts?\" I asked as we returned to the coastal road.",
+        "theme": "travel",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "en-240",
+        "text": "The island looked closer after the clouds cleared. Take a moment to look for a series of turns marked by low white posts.",
+        "theme": "travel",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "en-241",
+        "text": "At the marsh, we noticed a thin channel between tall reeds before the water reflected a patch of blue sky.",
+        "theme": "nature",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "en-242",
+        "text": "A heron landed without a sound. By then, the water reflected a patch of blue sky.",
+        "theme": "nature",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "en-243",
+        "text": "\"Did you see a thin channel between tall reeds?\" I asked as we returned to the marsh.",
+        "theme": "nature",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "en-244",
+        "text": "The water reflected a patch of blue sky. Take a moment to look for a thin channel between tall reeds.",
+        "theme": "nature",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "en-245",
+        "text": "At the forest path, we noticed moss spread across the fallen branches before the ground felt soft under our shoes.",
+        "theme": "nature",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "en-246",
+        "text": "The wind shook a few drops from the leaves. By then, the ground felt soft under our shoes.",
+        "theme": "nature",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "en-247",
+        "text": "\"Did you see moss spread across the fallen branches?\" I asked as we returned to the forest path.",
+        "theme": "nature",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "en-248",
+        "text": "The ground felt soft under our shoes. Take a moment to look for moss spread across the fallen branches.",
+        "theme": "nature",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "en-249",
+        "text": "At the rocky shore, we noticed pools of seawater between the stones before tiny fish moved through the clear water.",
+        "theme": "nature",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "en-250",
+        "text": "The waves reached the foot of the steps. By then, tiny fish moved through the clear water.",
+        "theme": "nature",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "en-251",
+        "text": "\"Did you see pools of seawater between the stones?\" I asked as we returned to the rocky shore.",
+        "theme": "nature",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "en-252",
+        "text": "Tiny fish moved through the clear water. Take a moment to look for pools of seawater between the stones.",
+        "theme": "nature",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "en-253",
+        "text": "At the orchard, we noticed rows of trees bending under ripe fruit before the smell of sweet fruit lingered in the shade.",
+        "theme": "nature",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "en-254",
+        "text": "A bird pecked at one of the fallen plums. By then, the smell of sweet fruit lingered in the shade.",
+        "theme": "nature",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "en-255",
+        "text": "\"Did you see rows of trees bending under ripe fruit?\" I asked as we returned to the orchard.",
+        "theme": "nature",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "en-256",
+        "text": "The smell of sweet fruit lingered in the shade. Take a moment to look for rows of trees bending under ripe fruit.",
+        "theme": "nature",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "en-257",
+        "text": "At the pond, we noticed green shoots rising through the shallow water before small circles spread across the surface.",
+        "theme": "nature",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "en-258",
+        "text": "A frog jumped from a warm stone. By then, small circles spread across the surface.",
+        "theme": "nature",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "en-259",
+        "text": "\"Did you see green shoots rising through the shallow water?\" I asked as we returned to the pond.",
+        "theme": "nature",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "en-260",
+        "text": "Small circles spread across the surface. Take a moment to look for green shoots rising through the shallow water.",
+        "theme": "nature",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "en-261",
+        "text": "At the hillside, we noticed paths that crossed one another between the trees before fresh grass covered the ground after the rain.",
+        "theme": "nature",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "en-262",
+        "text": "Low clouds moved past the summit. By then, fresh grass covered the ground after the rain.",
+        "theme": "nature",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "en-263",
+        "text": "\"Did you see paths that crossed one another between the trees?\" I asked as we returned to the hillside.",
+        "theme": "nature",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "en-264",
+        "text": "Fresh grass covered the ground after the rain. Take a moment to look for paths that crossed one another between the trees.",
+        "theme": "nature",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "en-265",
+        "text": "At the sand dunes, we noticed curved lines left by last night's wind before the first stars were visible above the water.",
+        "theme": "nature",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "en-266",
+        "text": "A crab ran into a dark opening. By then, the first stars were visible above the water.",
+        "theme": "nature",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "en-267",
+        "text": "\"Did you see curved lines left by last night's wind?\" I asked as we returned to the sand dunes.",
+        "theme": "nature",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "en-268",
+        "text": "The first stars were visible above the water. Take a moment to look for curved lines left by last night's wind.",
+        "theme": "nature",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "en-269",
+        "text": "At the community park, we noticed shadows stretching across the path before the sharp smell of rain drifted from the grass.",
+        "theme": "nature",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "en-270",
+        "text": "Two ducks turned toward the warm bank. By then, the sharp smell of rain drifted from the grass.",
+        "theme": "nature",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "en-271",
+        "text": "\"Did you see shadows stretching across the path?\" I asked as we returned to the community park.",
+        "theme": "nature",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "en-272",
+        "text": "The sharp smell of rain drifted from the grass. Take a moment to look for shadows stretching across the path.",
+        "theme": "nature",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "en-273",
+        "text": "At the cliff trail, we noticed small white flowers growing beside the railing before the ocean rose and fell below us.",
+        "theme": "nature",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "en-274",
+        "text": "A strong gust swept over the ridge. By then, the ocean rose and fell below us.",
+        "theme": "nature",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "en-275",
+        "text": "\"Did you see small white flowers growing beside the railing?\" I asked as we returned to the cliff trail.",
+        "theme": "nature",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "en-276",
+        "text": "The ocean rose and fell below us. Take a moment to look for small white flowers growing beside the railing.",
+        "theme": "nature",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "en-277",
+        "text": "At the open field, we noticed long rows of grass bending in the same direction before the light changed as the sun passed behind a cloud.",
+        "theme": "nature",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "en-278",
+        "text": "The last swallow turned sharply over the fence. By then, the light changed as the sun passed behind a cloud.",
+        "theme": "nature",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "en-279",
+        "text": "\"Did you see long rows of grass bending in the same direction?\" I asked as we returned to the open field.",
+        "theme": "nature",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "en-280",
+        "text": "The light changed as the sun passed behind a cloud. Take a moment to look for long rows of grass bending in the same direction.",
+        "theme": "nature",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "en-281",
+        "text": "At the computer lab, we noticed a shelf of spare cables labeled by length before the picture came back after we changed the cable.",
+        "theme": "technology",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "en-282",
+        "text": "We tested the connection on a second screen. By then, the picture came back after we changed the cable.",
+        "theme": "technology",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "en-283",
+        "text": "\"Did you see a shelf of spare cables labeled by length?\" I asked as we returned to the computer lab.",
+        "theme": "technology",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "en-284",
+        "text": "The picture came back after we changed the cable. Take a moment to look for a shelf of spare cables labeled by length.",
+        "theme": "technology",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "en-285",
+        "text": "At the photography desk, we noticed an image with a bright mark in one corner before the colors were easier to judge side by side.",
+        "theme": "technology",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "en-286",
+        "text": "The editor opened the original next to the copy. By then, the colors were easier to judge side by side.",
+        "theme": "technology",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "en-287",
+        "text": "\"Did you see an image with a bright mark in one corner?\" I asked as we returned to the photography desk.",
+        "theme": "technology",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "en-288",
+        "text": "The colors were easier to judge side by side. Take a moment to look for an image with a bright mark in one corner.",
+        "theme": "technology",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "en-289",
+        "text": "At the recording room, we noticed a soft cloth under the microphone stand before the new recording sounded clearer and less sharp.",
+        "theme": "technology",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "en-290",
+        "text": "The speaker moved a little farther from the desk. By then, the new recording sounded clearer and less sharp.",
+        "theme": "technology",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "en-291",
+        "text": "\"Did you see a soft cloth under the microphone stand?\" I asked as we returned to the recording room.",
+        "theme": "technology",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "en-292",
+        "text": "The new recording sounded clearer and less sharp. Take a moment to look for a soft cloth under the microphone stand.",
+        "theme": "technology",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "en-293",
+        "text": "At the assembly table, we noticed parts laid out in the order shown in the guide before the small lamp lit up on the first try.",
+        "theme": "technology",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "en-294",
+        "text": "We tested the button before closing the case. By then, the small lamp lit up on the first try.",
+        "theme": "technology",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "en-295",
+        "text": "\"Did you see parts laid out in the order shown in the guide?\" I asked as we returned to the assembly table.",
+        "theme": "technology",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "en-296",
+        "text": "The small lamp lit up on the first try. Take a moment to look for parts laid out in the order shown in the guide.",
+        "theme": "technology",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "en-297",
+        "text": "At the community radio desk, we noticed a set of sliders marked with colored tape before the voices were easier to hear in the next segment.",
+        "theme": "technology",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "en-298",
+        "text": "The host lowered the music under the interview. By then, the voices were easier to hear in the next segment.",
+        "theme": "technology",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "en-299",
+        "text": "\"Did you see a set of sliders marked with colored tape?\" I asked as we returned to the community radio desk.",
+        "theme": "technology",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "en-300",
+        "text": "The voices were easier to hear in the next segment. Take a moment to look for a set of sliders marked with colored tape.",
+        "theme": "technology",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "en-301",
+        "text": "At the map editor, we noticed a grid with an arrow pointing north before the route was easier to follow after the labels moved.",
+        "theme": "technology",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "en-302",
+        "text": "The designer traced the path from the gate. By then, the route was easier to follow after the labels moved.",
+        "theme": "technology",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "en-303",
+        "text": "\"Did you see a grid with an arrow pointing north?\" I asked as we returned to the map editor.",
+        "theme": "technology",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "en-304",
+        "text": "The route was easier to follow after the labels moved. Take a moment to look for a grid with an arrow pointing north.",
+        "theme": "technology",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "en-305",
+        "text": "At the packing station, we noticed a short list beside each open box before the label matched the number written on the card.",
+        "theme": "technology",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "en-306",
+        "text": "The scanner counted the items in a new order. By then, the label matched the number written on the card.",
+        "theme": "technology",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "en-307",
+        "text": "\"Did you see a short list beside each open box?\" I asked as we returned to the packing station.",
+        "theme": "technology",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "en-308",
+        "text": "The label matched the number written on the card. Take a moment to look for a short list beside each open box.",
+        "theme": "technology",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "en-309",
+        "text": "At the project screen, we noticed a timeline split into several colored sections before the subtitles followed the change without drifting.",
+        "theme": "technology",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "en-310",
+        "text": "We moved the final clip closer to the opening. By then, the subtitles followed the change without drifting.",
+        "theme": "technology",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "en-311",
+        "text": "\"Did you see a timeline split into several colored sections?\" I asked as we returned to the project screen.",
+        "theme": "technology",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "en-312",
+        "text": "The subtitles followed the change without drifting. Take a moment to look for a timeline split into several colored sections.",
+        "theme": "technology",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "en-313",
+        "text": "At the workbench, we noticed a pair of connectors with different shapes before the test light stayed on until we disconnected it.",
+        "theme": "technology",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "en-314",
+        "text": "My partner turned the plug around before inserting it. By then, the test light stayed on until we disconnected it.",
+        "theme": "technology",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "en-315",
+        "text": "\"Did you see a pair of connectors with different shapes?\" I asked as we returned to the workbench.",
+        "theme": "technology",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "en-316",
+        "text": "The test light stayed on until we disconnected it. Take a moment to look for a pair of connectors with different shapes.",
+        "theme": "technology",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "en-317",
+        "text": "At the shared presentation, we noticed a simple drawing on the opening slide before the smaller labels were clear from the last row.",
+        "theme": "technology",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "en-318",
+        "text": "The speaker enlarged the chart before the meeting. By then, the smaller labels were clear from the last row.",
+        "theme": "technology",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "en-319",
+        "text": "\"Did you see a simple drawing on the opening slide?\" I asked as we returned to the shared presentation.",
+        "theme": "technology",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "en-320",
+        "text": "The smaller labels were clear from the last row. Take a moment to look for a simple drawing on the opening slide.",
+        "theme": "technology",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "en-321",
+        "text": "At the old theater, we noticed a red scarf folded on an empty seat before there was a single light burning in the hallway.",
+        "theme": "fiction",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "en-322",
+        "text": "The stagehand opened a door behind the curtain. By then, there was a single light burning in the hallway.",
+        "theme": "fiction",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "en-323",
+        "text": "\"Did you see a red scarf folded on an empty seat?\" I asked as we returned to the old theater.",
+        "theme": "fiction",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "en-324",
+        "text": "There was a single light burning in the hallway. Take a moment to look for a red scarf folded on an empty seat.",
+        "theme": "fiction",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "en-325",
+        "text": "At the watchtower, we noticed a sealed envelope under a chipped cup before the paper felt warm despite the cold night.",
+        "theme": "fiction",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "en-326",
+        "text": "Mira carried the note down the stairs. By then, the paper felt warm despite the cold night.",
+        "theme": "fiction",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "en-327",
+        "text": "\"Did you see a sealed envelope under a chipped cup?\" I asked as we returned to the watchtower.",
+        "theme": "fiction",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "en-328",
+        "text": "The paper felt warm despite the cold night. Take a moment to look for a sealed envelope under a chipped cup.",
+        "theme": "fiction",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "en-329",
+        "text": "At the covered bridge, we noticed a single footprint beside the railing before the bells from the village stopped all at once.",
+        "theme": "fiction",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "en-330",
+        "text": "A stranger slipped a coin into his pocket. By then, the bells from the village stopped all at once.",
+        "theme": "fiction",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "en-331",
+        "text": "\"Did you see a single footprint beside the railing?\" I asked as we returned to the covered bridge.",
+        "theme": "fiction",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "en-332",
+        "text": "The bells from the village stopped all at once. Take a moment to look for a single footprint beside the railing.",
+        "theme": "fiction",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "en-333",
+        "text": "At the tower library, we noticed a desk covered with half drawn maps before there was a narrow stairway in the space below.",
+        "theme": "fiction",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "en-334",
+        "text": "The apprentice lifted a loose floorboard. By then, there was a narrow stairway in the space below.",
+        "theme": "fiction",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "en-335",
+        "text": "\"Did you see a desk covered with half drawn maps?\" I asked as we returned to the tower library.",
+        "theme": "fiction",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "en-336",
+        "text": "There was a narrow stairway in the space below. Take a moment to look for a desk covered with half drawn maps.",
+        "theme": "fiction",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "en-337",
+        "text": "At the empty station, we noticed a timetable with one line crossed out before the train appeared just beyond the bend.",
+        "theme": "fiction",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "en-338",
+        "text": "The attendant looked down the unlit track. By then, the train appeared just beyond the bend.",
+        "theme": "fiction",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "en-339",
+        "text": "\"Did you see a timetable with one line crossed out?\" I asked as we returned to the empty station.",
+        "theme": "fiction",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "en-340",
+        "text": "The train appeared just beyond the bend. Take a moment to look for a timetable with one line crossed out.",
+        "theme": "fiction",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "en-341",
+        "text": "At the photographer's attic, we noticed a portrait tucked behind an unused frame before the name on the back matched the note in her pocket.",
+        "theme": "fiction",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "en-342",
+        "text": "The visitor leaned closer to read the date. By then, the name on the back matched the note in her pocket.",
+        "theme": "fiction",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "en-343",
+        "text": "\"Did you see a portrait tucked behind an unused frame?\" I asked as we returned to the photographer's attic.",
+        "theme": "fiction",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "en-344",
+        "text": "The name on the back matched the note in her pocket. Take a moment to look for a portrait tucked behind an unused frame.",
+        "theme": "fiction",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "en-345",
+        "text": "At the harbor office, we noticed a rubber stamp next to a locked drawer before the tide would turn before dawn.",
+        "theme": "fiction",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "en-346",
+        "text": "The clerk stepped outside to look for a key. By then, the tide would turn before dawn.",
+        "theme": "fiction",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "en-347",
+        "text": "\"Did you see a rubber stamp next to a locked drawer?\" I asked as we returned to the harbor office.",
+        "theme": "fiction",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "en-348",
+        "text": "The tide would turn before dawn. Take a moment to look for a rubber stamp next to a locked drawer.",
+        "theme": "fiction",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "en-349",
+        "text": "At the upstairs room, we noticed a clock with its hands missing before the door had been open for hours.",
+        "theme": "fiction",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "en-350",
+        "text": "Aya put the folded map beside the lamp. By then, the door had been open for hours.",
+        "theme": "fiction",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "en-351",
+        "text": "\"Did you see a clock with its hands missing?\" I asked as we returned to the upstairs room.",
+        "theme": "fiction",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "en-352",
+        "text": "The door had been open for hours. Take a moment to look for a clock with its hands missing.",
+        "theme": "fiction",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "en-353",
+        "text": "At the covered porch, we noticed a letter weighed down by a smooth stone before the last line had been written in pencil.",
+        "theme": "fiction",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "en-354",
+        "text": "A dog followed the messenger up the steps. By then, the last line had been written in pencil.",
+        "theme": "fiction",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "en-355",
+        "text": "\"Did you see a letter weighed down by a smooth stone?\" I asked as we returned to the covered porch.",
+        "theme": "fiction",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "en-356",
+        "text": "The last line had been written in pencil. Take a moment to look for a letter weighed down by a smooth stone.",
+        "theme": "fiction",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "en-357",
+        "text": "At the boarded shop, we noticed faded letters above the main entrance before somebody had swept the floor that morning.",
+        "theme": "fiction",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "en-358",
+        "text": "Leo pushed a key through a gap in the wood. By then, somebody had swept the floor that morning.",
+        "theme": "fiction",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "en-359",
+        "text": "\"Did you see faded letters above the main entrance?\" I asked as we returned to the boarded shop.",
+        "theme": "fiction",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "en-360",
+        "text": "Somebody had swept the floor that morning. Take a moment to look for faded letters above the main entrance.",
+        "theme": "fiction",
+        "style": "expository",
+        "form": "scene-3"
       }
     ],
     "zh": [
       {
         "id": "zh-001",
-        "text": "清晨的阳光从窗帘旁照进房间，我们打开窗户，让新鲜的空气陪着今天的计划慢慢开始。"
+        "text": "清晨的阳光从窗帘旁照进房间，我们打开窗户，让新鲜的空气陪着今天的计划慢慢开始。",
+        "theme": "daily",
+        "style": "expository",
+        "form": "legacy-0"
       },
       {
         "id": "zh-002",
-        "text": "早餐的热气在桌边轻轻升起，一家人坐下来分享食物，也聊起各自今天需要完成的小事。"
+        "text": "早餐的热气在桌边轻轻升起，一家人坐下来分享食物，也聊起各自今天需要完成的小事。",
+        "theme": "daily",
+        "style": "expository",
+        "form": "legacy-1"
       },
       {
         "id": "zh-003",
-        "text": "出门之前把钥匙放进常用的口袋，再检查一次门窗，就能带着轻松的心情走向熟悉的街道。"
+        "text": "出门之前把钥匙放进常用的口袋，再检查一次门窗，就能带着轻松的心情走向熟悉的街道。",
+        "theme": "daily",
+        "style": "story",
+        "form": "legacy-2"
       },
       {
         "id": "zh-004",
-        "text": "桌上的笔记本还留着昨天的想法，我们先选一件容易完成的小事，为新的一天找到节奏。"
+        "text": "桌上的笔记本还留着昨天的想法，我们先选一件容易完成的小事，为新的一天找到节奏。",
+        "theme": "daily",
+        "style": "expository",
+        "form": "legacy-3"
       },
       {
         "id": "zh-005",
-        "text": "窗边的植物长出柔软的新叶，每天花一点时间照顾它们，也让忙碌的生活多了一份安静。"
+        "text": "窗边的植物长出柔软的新叶，每天花一点时间照顾它们，也让忙碌的生活多了一份安静。",
+        "theme": "daily",
+        "style": "expository",
+        "form": "legacy-4"
       },
       {
         "id": "zh-006",
-        "text": "房间收拾整齐以后，书本和杯子都回到原来的位置，寻找东西也不再需要花费太多时间。"
+        "text": "房间收拾整齐以后，书本和杯子都回到原来的位置，寻找东西也不再需要花费太多时间。",
+        "theme": "daily",
+        "style": "story",
+        "form": "legacy-5"
       },
       {
         "id": "zh-007",
-        "text": "楼下传来早餐店开门的声音，附近的居民陆续走来，让原本安静的街口渐渐有了热闹的气息。"
+        "text": "楼下传来早餐店开门的声音，附近的居民陆续走来，让原本安静的街口渐渐有了热闹的气息。",
+        "theme": "daily",
+        "style": "expository",
+        "form": "legacy-6"
       },
       {
         "id": "zh-008",
-        "text": "雨伞放在门口容易拿到的地方，就算天气突然改变，我们也能从容安排接下来的行程。"
+        "text": "雨伞放在门口容易拿到的地方，就算天气突然改变，我们也能从容安排接下来的行程。",
+        "theme": "daily",
+        "style": "expository",
+        "form": "legacy-7"
       },
       {
         "id": "zh-009",
-        "text": "一杯温水和片刻安静让身体慢慢醒来，不必急着处理消息，也能好好开始今天的生活。"
+        "text": "一杯温水和片刻安静让身体慢慢醒来，不必急着处理消息，也能好好开始今天的生活。",
+        "theme": "daily",
+        "style": "story",
+        "form": "legacy-8"
       },
       {
         "id": "zh-010",
-        "text": "整理衣柜时留下常穿又舒服的衣服，让每天早上的选择简单一点，也给房间多留一些空间。"
+        "text": "整理衣柜时留下常穿又舒服的衣服，让每天早上的选择简单一点，也给房间多留一些空间。",
+        "theme": "daily",
+        "style": "expository",
+        "form": "legacy-9"
       },
       {
         "id": "zh-011",
-        "text": "上班路上的树荫随着风轻轻摇动，我们放慢脚步，听见远处传来清楚而熟悉的鸟叫声。"
+        "text": "上班路上的树荫随着风轻轻摇动，我们放慢脚步，听见远处传来清楚而熟悉的鸟叫声。",
+        "theme": "daily",
+        "style": "expository",
+        "form": "legacy-0"
       },
       {
         "id": "zh-012",
-        "text": "把午餐和需要的资料一起放进包里，再向家人道声再见，普通的早晨也可以过得很踏实。"
+        "text": "把午餐和需要的资料一起放进包里，再向家人道声再见，普通的早晨也可以过得很踏实。",
+        "theme": "daily",
+        "style": "story",
+        "form": "legacy-1"
       },
       {
         "id": "zh-013",
-        "text": "开始工作前先确认任务的重点，把需要讨论的问题写下来，团队就能用更清楚的方式合作。"
+        "text": "开始工作前先确认任务的重点，把需要讨论的问题写下来，团队就能用更清楚的方式合作。",
+        "theme": "study",
+        "style": "expository",
+        "form": "legacy-2"
       },
       {
         "id": "zh-014",
-        "text": "同事在草稿旁留下简短的说明，让接手的人不用反复询问，也能理解这份工作的下一步。"
+        "text": "同事在草稿旁留下简短的说明，让接手的人不用反复询问，也能理解这份工作的下一步。",
+        "theme": "study",
+        "style": "expository",
+        "form": "legacy-3"
       },
       {
         "id": "zh-015",
-        "text": "遇到难题时暂时离开座位走一走，有时换一个角度看待问题，就能发现原本没有注意的线索。"
+        "text": "遇到难题时暂时离开座位走一走，有时换一个角度看待问题，就能发现原本没有注意的线索。",
+        "theme": "study",
+        "style": "story",
+        "form": "legacy-4"
       },
       {
         "id": "zh-016",
-        "text": "我们把复杂的计划拆成几件小事，依照轻重缓急慢慢完成，让进度在每天的努力中向前移动。"
+        "text": "我们把复杂的计划拆成几件小事，依照轻重缓急慢慢完成，让进度在每天的努力中向前移动。",
+        "theme": "study",
+        "style": "expository",
+        "form": "legacy-5"
       },
       {
         "id": "zh-017",
-        "text": "发送消息之前认真读一遍内容，确认意思表达清楚，也给收到的人留下友善而直接的印象。"
+        "text": "发送消息之前认真读一遍内容，确认意思表达清楚，也给收到的人留下友善而直接的印象。",
+        "theme": "study",
+        "style": "expository",
+        "form": "legacy-6"
       },
       {
         "id": "zh-018",
-        "text": "会议结束后及时整理共同决定的事情，再把负责的人和期限写清楚，后续合作会更加顺畅。"
+        "text": "会议结束后及时整理共同决定的事情，再把负责的人和期限写清楚，后续合作会更加顺畅。",
+        "theme": "study",
+        "style": "story",
+        "form": "legacy-7"
       },
       {
         "id": "zh-019",
-        "text": "把文件放进名称明确的文件夹，不只方便自己寻找，也能帮助团队减少重复确认的时间。"
+        "text": "把文件放进名称明确的文件夹，不只方便自己寻找，也能帮助团队减少重复确认的时间。",
+        "theme": "study",
+        "style": "expository",
+        "form": "legacy-8"
       },
       {
         "id": "zh-020",
-        "text": "工作进行到一半时检查最初的目标，可以及时调整方向，避免花很多力气却偏离真正的需求。"
+        "text": "工作进行到一半时检查最初的目标，可以及时调整方向，避免花很多力气却偏离真正的需求。",
+        "theme": "study",
+        "style": "expository",
+        "form": "legacy-9"
       },
       {
         "id": "zh-021",
-        "text": "桌面留下一块足够写字的空间，常用的用品摆在伸手可及的地方，处理事情就会顺手许多。"
+        "text": "桌面留下一块足够写字的空间，常用的用品摆在伸手可及的地方，处理事情就会顺手许多。",
+        "theme": "study",
+        "style": "story",
+        "form": "legacy-0"
       },
       {
         "id": "zh-022",
-        "text": "认真听完别人的意见再提出想法，能够减少不必要的误会，也让讨论有机会找到新的方向。"
+        "text": "认真听完别人的意见再提出想法，能够减少不必要的误会，也让讨论有机会找到新的方向。",
+        "theme": "study",
+        "style": "expository",
+        "form": "legacy-1"
       },
       {
         "id": "zh-023",
-        "text": "完成一份报告以后先休息片刻，再用读者的角度检查内容，往往能发现需要补充的小细节。"
+        "text": "完成一份报告以后先休息片刻，再用读者的角度检查内容，往往能发现需要补充的小细节。",
+        "theme": "study",
+        "style": "expository",
+        "form": "legacy-2"
       },
       {
         "id": "zh-024",
-        "text": "忙碌的时候也记得喝水和伸展身体，短暂的休息不是浪费时间，而是为了更稳定地继续工作。"
+        "text": "忙碌的时候也记得喝水和伸展身体，短暂的休息不是浪费时间，而是为了更稳定地继续工作。",
+        "theme": "study",
+        "style": "story",
+        "form": "legacy-3"
       },
       {
         "id": "zh-025",
-        "text": "图书馆靠窗的位置有柔和的光线，我们把书本摊开，给自己留一段不被打扰的学习时间。"
+        "text": "图书馆靠窗的位置有柔和的光线，我们把书本摊开，给自己留一段不被打扰的学习时间。",
+        "theme": "travel",
+        "style": "expository",
+        "form": "legacy-4"
       },
       {
         "id": "zh-026",
-        "text": "读完一个章节以后先合上书，用自己的话说出重点，就能知道哪些内容还需要再次理解。"
+        "text": "读完一个章节以后先合上书，用自己的话说出重点，就能知道哪些内容还需要再次理解。",
+        "theme": "travel",
+        "style": "expository",
+        "form": "legacy-5"
       },
       {
         "id": "zh-027",
-        "text": "新知识如果能连到生活里的例子，原本抽象的概念就会变得具体，也更容易在以后想起来。"
+        "text": "新知识如果能连到生活里的例子，原本抽象的概念就会变得具体，也更容易在以后想起来。",
+        "theme": "travel",
+        "style": "story",
+        "form": "legacy-6"
       },
       {
         "id": "zh-028",
-        "text": "老师用简单的故事说明复杂的问题，让同学从熟悉的情境出发，一步一步找到其中的道理。"
+        "text": "老师用简单的故事说明复杂的问题，让同学从熟悉的情境出发，一步一步找到其中的道理。",
+        "theme": "travel",
+        "style": "expository",
+        "form": "legacy-7"
       },
       {
         "id": "zh-029",
-        "text": "学习笔记不必写得很多，把关键想法和一个清楚的例子放在一起，就能帮助之后的复习。"
+        "text": "学习笔记不必写得很多，把关键想法和一个清楚的例子放在一起，就能帮助之后的复习。",
+        "theme": "travel",
+        "style": "expository",
+        "form": "legacy-8"
       },
       {
         "id": "zh-030",
-        "text": "讨论作业时让每个人都有表达的机会，不同的想法放在一起，常常比独自思考得到更多线索。"
+        "text": "讨论作业时让每个人都有表达的机会，不同的想法放在一起，常常比独自思考得到更多线索。",
+        "theme": "travel",
+        "style": "story",
+        "form": "legacy-9"
       },
       {
         "id": "zh-031",
-        "text": "遇到不会的问题先标记下来，等到整理完整个章节以后，再回头寻找它与其他内容之间的关系。"
+        "text": "遇到不会的问题先标记下来，等到整理完整个章节以后，再回头寻找它与其他内容之间的关系。",
+        "theme": "travel",
+        "style": "expository",
+        "form": "legacy-0"
       },
       {
         "id": "zh-032",
-        "text": "每天固定读一点书比临时赶进度轻松，稳定的积累会让陌生的知识慢慢变成可以使用的能力。"
+        "text": "每天固定读一点书比临时赶进度轻松，稳定的积累会让陌生的知识慢慢变成可以使用的能力。",
+        "theme": "travel",
+        "style": "expository",
+        "form": "legacy-1"
       },
       {
         "id": "zh-033",
-        "text": "把过去做错的题目重新想一遍，理解当时遗漏的条件，下一次面对类似问题就会更有把握。"
+        "text": "把过去做错的题目重新想一遍，理解当时遗漏的条件，下一次面对类似问题就会更有把握。",
+        "theme": "travel",
+        "style": "story",
+        "form": "legacy-2"
       },
       {
         "id": "zh-034",
-        "text": "学习累了就看看窗外的远处，让眼睛得到休息，再带着比较清醒的思路回到眼前的内容。"
+        "text": "学习累了就看看窗外的远处，让眼睛得到休息，再带着比较清醒的思路回到眼前的内容。",
+        "theme": "travel",
+        "style": "expository",
+        "form": "legacy-3"
       },
       {
         "id": "zh-035",
-        "text": "准备明天的课程时先整理需要的资料，也简单看一遍标题，让上课时能够更容易抓住重点。"
+        "text": "准备明天的课程时先整理需要的资料，也简单看一遍标题，让上课时能够更容易抓住重点。",
+        "theme": "travel",
+        "style": "expository",
+        "form": "legacy-4"
       },
       {
         "id": "zh-036",
-        "text": "一本笔记最后留下空白的几页，用来记录想继续探索的问题，也为之后的学习保留一点期待。"
+        "text": "一本笔记最后留下空白的几页，用来记录想继续探索的问题，也为之后的学习保留一点期待。",
+        "theme": "travel",
+        "style": "story",
+        "form": "legacy-5"
       },
       {
         "id": "zh-037",
-        "text": "河边的小路被高大的树木遮住阳光，即使到了下午，走在这里仍然能感受到舒服的凉意。"
+        "text": "河边的小路被高大的树木遮住阳光，即使到了下午，走在这里仍然能感受到舒服的凉意。",
+        "theme": "nature",
+        "style": "expository",
+        "form": "legacy-6"
       },
       {
         "id": "zh-038",
-        "text": "一只小鸟落在花园的围栏上，安静地看着四周，身后的叶子随着微风轻轻摆动。"
+        "text": "一只小鸟落在花园的围栏上，安静地看着四周，身后的叶子随着微风轻轻摆动。",
+        "theme": "nature",
+        "style": "expository",
+        "form": "legacy-7"
       },
       {
         "id": "zh-039",
-        "text": "沿着步道往前走，街上的车声逐渐变远，取而代之的是流水穿过石头时清楚而平稳的声音。"
+        "text": "沿着步道往前走，街上的车声逐渐变远，取而代之的是流水穿过石头时清楚而平稳的声音。",
+        "theme": "nature",
+        "style": "story",
+        "form": "legacy-8"
       },
       {
         "id": "zh-040",
-        "text": "山边的云慢慢聚在一起，把大片柔和的影子留在田野，也让午后的景色多了一些变化。"
+        "text": "山边的云慢慢聚在一起，把大片柔和的影子留在田野，也让午后的景色多了一些变化。",
+        "theme": "nature",
+        "style": "expository",
+        "form": "legacy-9"
       },
       {
         "id": "zh-041",
-        "text": "雨后的泥土带着清新的味道，叶片边缘还挂着细小水珠，在阳光下映出一点明亮的光。"
+        "text": "雨后的泥土带着清新的味道，叶片边缘还挂着细小水珠，在阳光下映出一点明亮的光。",
+        "theme": "nature",
+        "style": "expository",
+        "form": "legacy-0"
       },
       {
         "id": "zh-042",
-        "text": "木桥下的溪水十分清澈，可以看见水底圆滑的石头，也能听见水流经过桥边的轻声回响。"
+        "text": "木桥下的溪水十分清澈，可以看见水底圆滑的石头，也能听见水流经过桥边的轻声回响。",
+        "theme": "nature",
+        "style": "story",
+        "form": "legacy-1"
       },
       {
         "id": "zh-043",
-        "text": "清晨的海边只有零散的行人，大家沿着潮水留下的痕迹慢慢走，把新的脚印留在柔软沙地。"
+        "text": "清晨的海边只有零散的行人，大家沿着潮水留下的痕迹慢慢走，把新的脚印留在柔软沙地。",
+        "theme": "nature",
+        "style": "expository",
+        "form": "legacy-2"
       },
       {
         "id": "zh-044",
-        "text": "我们坐在树下休息，看着枝叶之间的光影不断变化，忽然觉得安静的片刻也能让人满足。"
+        "text": "我们坐在树下休息，看着枝叶之间的光影不断变化，忽然觉得安静的片刻也能让人满足。",
+        "theme": "nature",
+        "style": "expository",
+        "form": "legacy-3"
       },
       {
         "id": "zh-045",
-        "text": "门口的花朵随着天气变暖渐渐开放，为原本普通的墙角带来鲜明颜色，也吸引了经过的目光。"
+        "text": "门口的花朵随着天气变暖渐渐开放，为原本普通的墙角带来鲜明颜色，也吸引了经过的目光。",
+        "theme": "nature",
+        "style": "story",
+        "form": "legacy-4"
       },
       {
         "id": "zh-046",
-        "text": "走到山坡上以后停下来吹一会儿风，远处的小镇安静地铺展开来，熟悉的烦恼也暂时变远。"
+        "text": "走到山坡上以后停下来吹一会儿风，远处的小镇安静地铺展开来，熟悉的烦恼也暂时变远。",
+        "theme": "nature",
+        "style": "expository",
+        "form": "legacy-5"
       },
       {
         "id": "zh-047",
-        "text": "树林里的道路缓缓转弯，穿过一段阴凉之后，眼前忽然出现被阳光照亮的草地和开阔天空。"
+        "text": "树林里的道路缓缓转弯，穿过一段阴凉之后，眼前忽然出现被阳光照亮的草地和开阔天空。",
+        "theme": "nature",
+        "style": "expository",
+        "form": "legacy-6"
       },
       {
         "id": "zh-048",
-        "text": "城市里小小的公园也能成为休息的地方，只要放慢脚步，就能发现日常之间藏着自然的气息。"
+        "text": "城市里小小的公园也能成为休息的地方，只要放慢脚步，就能发现日常之间藏着自然的气息。",
+        "theme": "nature",
+        "style": "story",
+        "form": "legacy-7"
       },
       {
         "id": "zh-049",
-        "text": "市场刚开门的时候特别清爽，摊主把蔬菜整齐摆好，等待早起的人们来挑选今晚餐桌上的食材。"
+        "text": "市场刚开门的时候特别清爽，摊主把蔬菜整齐摆好，等待早起的人们来挑选今晚餐桌上的食材。",
+        "theme": "technology",
+        "style": "expository",
+        "form": "legacy-8"
       },
       {
         "id": "zh-050",
-        "text": "汤煮好以后先尝一口，再决定是否需要调味，让每一种食材原来的味道都有机会被认真品尝。"
+        "text": "汤煮好以后先尝一口，再决定是否需要调味，让每一种食材原来的味道都有机会被认真品尝。",
+        "theme": "technology",
+        "style": "expository",
+        "form": "legacy-9"
       },
       {
         "id": "zh-051",
-        "text": "新鲜的面包放在桌子中央，大家边吃边聊，简单的午餐也因为有人陪伴而变得温暖起来。"
+        "text": "新鲜的面包放在桌子中央，大家边吃边聊，简单的午餐也因为有人陪伴而变得温暖起来。",
+        "theme": "technology",
+        "style": "story",
+        "form": "legacy-0"
       },
       {
         "id": "zh-052",
-        "text": "做饭之前先把食材洗净切好，清出足够使用的台面，接下来的步骤就不会显得手忙脚乱。"
+        "text": "做饭之前先把食材洗净切好，清出足够使用的台面，接下来的步骤就不会显得手忙脚乱。",
+        "theme": "technology",
+        "style": "expository",
+        "form": "legacy-1"
       },
       {
         "id": "zh-053",
-        "text": "食谱可以提供方向，也可以依照家里现有的材料调整，让每一顿饭都带着一点自己的想法。"
+        "text": "食谱可以提供方向，也可以依照家里现有的材料调整，让每一顿饭都带着一点自己的想法。",
+        "theme": "technology",
+        "style": "expository",
+        "form": "legacy-2"
       },
       {
         "id": "zh-054",
-        "text": "洗好的水果放进明亮的碗里，摆在容易看见的位置，下午休息时就能随手选择清爽的小点心。"
+        "text": "洗好的水果放进明亮的碗里，摆在容易看见的位置，下午休息时就能随手选择清爽的小点心。",
+        "theme": "technology",
+        "style": "story",
+        "form": "legacy-3"
       },
       {
         "id": "zh-055",
-        "text": "忙完一天以后坐下来吃顿热饭，听听家人今天发生的事情，让平常的晚上多了一份踏实。"
+        "text": "忙完一天以后坐下来吃顿热饭，听听家人今天发生的事情，让平常的晚上多了一份踏实。",
+        "theme": "technology",
+        "style": "expository",
+        "form": "legacy-4"
       },
       {
         "id": "zh-056",
-        "text": "烤箱里传出面包的香味，大家还没有看见托盘，就已经顺着气味走到厨房旁边等待。"
+        "text": "烤箱里传出面包的香味，大家还没有看见托盘，就已经顺着气味走到厨房旁边等待。",
+        "theme": "technology",
+        "style": "expository",
+        "form": "legacy-5"
       },
       {
         "id": "zh-057",
-        "text": "聚餐不一定需要准备复杂的菜肴，把食物安排得简单一些，就能把更多时间留给聊天和陪伴。"
+        "text": "聚餐不一定需要准备复杂的菜肴，把食物安排得简单一些，就能把更多时间留给聊天和陪伴。",
+        "theme": "technology",
+        "style": "story",
+        "form": "legacy-6"
       },
       {
         "id": "zh-058",
-        "text": "温水里放上一片新鲜柠檬，淡淡的清香随着热气散开，走了一段路以后喝起来格外舒服。"
+        "text": "温水里放上一片新鲜柠檬，淡淡的清香随着热气散开，走了一段路以后喝起来格外舒服。",
+        "theme": "technology",
+        "style": "expository",
+        "form": "legacy-7"
       },
       {
         "id": "zh-059",
-        "text": "家人轮流决定晚餐的内容，让每个人熟悉的味道都有机会出现在餐桌，也偶尔尝试新的搭配。"
+        "text": "家人轮流决定晚餐的内容，让每个人熟悉的味道都有机会出现在餐桌，也偶尔尝试新的搭配。",
+        "theme": "technology",
+        "style": "expository",
+        "form": "legacy-8"
       },
       {
         "id": "zh-060",
-        "text": "午饭以后把桌布叠好放回柜子，让干净的桌面静静等待傍晚的茶杯和接下来轻松的谈话。"
+        "text": "午饭以后把桌布叠好放回柜子，让干净的桌面静静等待傍晚的茶杯和接下来轻松的谈话。",
+        "theme": "technology",
+        "style": "story",
+        "form": "legacy-9"
       },
       {
         "id": "zh-061",
-        "text": "清晨的列车进站时天空还很明亮，乘客带着简单的早餐，安静地寻找能够坐下休息的位置。"
+        "text": "清晨的列车进站时天空还很明亮，乘客带着简单的早餐，安静地寻找能够坐下休息的位置。",
+        "theme": "fiction",
+        "style": "expository",
+        "form": "legacy-0"
       },
       {
         "id": "zh-062",
-        "text": "坐在靠窗的座位上看风景，密集的房屋逐渐变成开阔田野，旅途也在缓慢变化的画面中展开。"
+        "text": "坐在靠窗的座位上看风景，密集的房屋逐渐变成开阔田野，旅途也在缓慢变化的画面中展开。",
+        "theme": "fiction",
+        "style": "expository",
+        "form": "legacy-1"
       },
       {
         "id": "zh-063",
-        "text": "车站入口的地图标得清楚，第一次来到这里的人，也能先看明白方向再从容走向要去的地方。"
+        "text": "车站入口的地图标得清楚，第一次来到这里的人，也能先看明白方向再从容走向要去的地方。",
+        "theme": "fiction",
+        "style": "story",
+        "form": "legacy-2"
       },
       {
         "id": "zh-064",
-        "text": "司机等乘客坐稳以后才关上车门，车辆平稳地回到道路，让短短的一段行程也多了一份安心。"
+        "text": "司机等乘客坐稳以后才关上车门，车辆平稳地回到道路，让短短的一段行程也多了一份安心。",
+        "theme": "fiction",
+        "style": "expository",
+        "form": "legacy-3"
       },
       {
         "id": "zh-065",
-        "text": "出发时多留一点时间，就算遇到人多的路口也不用着急，可以按照自己的步调继续往前走。"
+        "text": "出发时多留一点时间，就算遇到人多的路口也不用着急，可以按照自己的步调继续往前走。",
+        "theme": "fiction",
+        "style": "expository",
+        "form": "legacy-4"
       },
       {
         "id": "zh-066",
-        "text": "车站旁的小店早早亮起灯，为等车的人提供热茶，也让清冷的早晨有了一个温暖的落脚处。"
+        "text": "车站旁的小店早早亮起灯，为等车的人提供热茶，也让清冷的早晨有了一个温暖的落脚处。",
+        "theme": "fiction",
+        "style": "story",
+        "form": "legacy-5"
       },
       {
         "id": "zh-067",
-        "text": "在同一片街区多走几次，道路和店面就会慢慢变得熟悉，原本陌生的地方也开始有了家的感觉。"
+        "text": "在同一片街区多走几次，道路和店面就会慢慢变得熟悉，原本陌生的地方也开始有了家的感觉。",
+        "theme": "fiction",
+        "style": "expository",
+        "form": "legacy-6"
       },
       {
         "id": "zh-068",
-        "text": "等车上的人先走下来，再跟着队伍从容上车，一个简单的习惯就能让大家的通行更加顺畅。"
+        "text": "等车上的人先走下来，再跟着队伍从容上车，一个简单的习惯就能让大家的通行更加顺畅。",
+        "theme": "fiction",
+        "style": "expository",
+        "form": "legacy-7"
       },
       {
         "id": "zh-069",
-        "text": "问路时遇到热心的店主，他指向前面的公园，也提醒我们可以沿着安静的小巷绕开拥挤的人群。"
+        "text": "问路时遇到热心的店主，他指向前面的公园，也提醒我们可以沿着安静的小巷绕开拥挤的人群。",
+        "theme": "fiction",
+        "style": "story",
+        "form": "legacy-8"
       },
       {
         "id": "zh-070",
-        "text": "公交车经过学校门口，孩子们背着书包走向校园，路边的家长轻轻挥手，开始各自一天的安排。"
+        "text": "公交车经过学校门口，孩子们背着书包走向校园，路边的家长轻轻挥手，开始各自一天的安排。",
+        "theme": "fiction",
+        "style": "expository",
+        "form": "legacy-9"
       },
       {
         "id": "zh-071",
-        "text": "把回程需要的车票放在容易找到的地方，就可以暂时放下担心，安心欣赏一路经过的风景。"
+        "text": "把回程需要的车票放在容易找到的地方，就可以暂时放下担心，安心欣赏一路经过的风景。",
+        "theme": "fiction",
+        "style": "expository",
+        "form": "legacy-0"
       },
       {
         "id": "zh-072",
-        "text": "不必走到很远的地方，周末去附近的小镇看看，只要愿意留心，也能发现平常生活以外的新鲜。"
+        "text": "不必走到很远的地方，周末去附近的小镇看看，只要愿意留心，也能发现平常生活以外的新鲜。",
+        "theme": "fiction",
+        "style": "story",
+        "form": "legacy-1"
       },
       {
         "id": "zh-073",
-        "text": "小店的木架上摆着手工做的杯子，每一只的颜色都略有不同，让人想捧起来慢慢观察细节。"
+        "text": "小店的木架上摆着手工做的杯子，每一只的颜色都略有不同，让人想捧起来慢慢观察细节。",
+        "theme": "daily",
+        "style": "expository",
+        "form": "legacy-2"
       },
       {
         "id": "zh-074",
-        "text": "画面背景选择柔和一点的颜色，就能让重要的内容自然被看见，不必用太多装饰吸引注意。"
+        "text": "画面背景选择柔和一点的颜色，就能让重要的内容自然被看见，不必用太多装饰吸引注意。",
+        "theme": "daily",
+        "style": "expository",
+        "form": "legacy-3"
       },
       {
         "id": "zh-075",
-        "text": "正式制作之前先画一张简单的草图，把大致想法放在纸上，后面的修改就会更有方向。"
+        "text": "正式制作之前先画一张简单的草图，把大致想法放在纸上，后面的修改就会更有方向。",
+        "theme": "daily",
+        "style": "story",
+        "form": "legacy-4"
       },
       {
         "id": "zh-076",
-        "text": "第一次尝试不必追求完美，保留愿意调整的心情，每一次认真修改都会帮助作品变得更清楚。"
+        "text": "第一次尝试不必追求完美，保留愿意调整的心情，每一次认真修改都会帮助作品变得更清楚。",
+        "theme": "daily",
+        "style": "expository",
+        "form": "legacy-5"
       },
       {
         "id": "zh-077",
-        "text": "把不同的图案摆在地上反复比较，移动几次以后，原本零散的部分慢慢找到舒服而平衡的位置。"
+        "text": "把不同的图案摆在地上反复比较，移动几次以后，原本零散的部分慢慢找到舒服而平衡的位置。",
+        "theme": "daily",
+        "style": "expository",
+        "form": "legacy-6"
       },
       {
         "id": "zh-078",
-        "text": "旧盒子整理一下就能装画笔和纸张，把常用的材料收在一起，下次想动手时就不需要到处寻找。"
+        "text": "旧盒子整理一下就能装画笔和纸张，把常用的材料收在一起，下次想动手时就不需要到处寻找。",
+        "theme": "daily",
+        "style": "story",
+        "form": "legacy-7"
       },
       {
         "id": "zh-079",
-        "text": "拿起相机之前先看看周围的光线，感受明暗落在景物上的方式，再决定怎样留下眼前的画面。"
+        "text": "拿起相机之前先看看周围的光线，感受明暗落在景物上的方式，再决定怎样留下眼前的画面。",
+        "theme": "daily",
+        "style": "expository",
+        "form": "legacy-8"
       },
       {
         "id": "zh-080",
-        "text": "如果复杂的形状遮住了最初的想法，可以试着删去一些细节，让真正重要的部分重新变得明显。"
+        "text": "如果复杂的形状遮住了最初的想法，可以试着删去一些细节，让真正重要的部分重新变得明显。",
+        "theme": "daily",
+        "style": "expository",
+        "form": "legacy-9"
       },
       {
         "id": "zh-081",
-        "text": "朋友在安静的晚上轻轻弹奏熟悉的旋律，同一首曲子因为速度不同，也带来与平常不一样的感觉。"
+        "text": "朋友在安静的晚上轻轻弹奏熟悉的旋律，同一首曲子因为速度不同，也带来与平常不一样的感觉。",
+        "theme": "daily",
+        "style": "story",
+        "form": "legacy-0"
       },
       {
         "id": "zh-082",
-        "text": "书桌旁贴着几张还没有完成的小草图，提醒我们曾经喜欢的想法，也等待以后有空慢慢继续。"
+        "text": "书桌旁贴着几张还没有完成的小草图，提醒我们曾经喜欢的想法，也等待以后有空慢慢继续。",
+        "theme": "daily",
+        "style": "expository",
+        "form": "legacy-1"
       },
       {
         "id": "zh-083",
-        "text": "作品完成以后先放到一旁，隔天再用新的目光看一遍，往往更容易决定最后应该保留什么。"
+        "text": "作品完成以后先放到一旁，隔天再用新的目光看一遍，往往更容易决定最后应该保留什么。",
+        "theme": "daily",
+        "style": "expository",
+        "form": "legacy-2"
       },
       {
         "id": "zh-084",
-        "text": "亲手准备的礼物不一定贵重，从颜色到包装都藏着用心，让收到的人感受到被认真记住的温暖。"
+        "text": "亲手准备的礼物不一定贵重，从颜色到包装都藏着用心，让收到的人感受到被认真记住的温暖。",
+        "theme": "daily",
+        "style": "story",
+        "form": "legacy-3"
       },
       {
         "id": "zh-085",
-        "text": "吃饭时把手机放到旁边的架子上，就能专心听清桌边的谈话，也更容易注意到身边人的心情。"
+        "text": "吃饭时把手机放到旁边的架子上，就能专心听清桌边的谈话，也更容易注意到身边人的心情。",
+        "theme": "study",
+        "style": "expository",
+        "form": "legacy-4"
       },
       {
         "id": "zh-086",
-        "text": "按下发送以前检查一遍消息，确认语气和意思都合适，可以减少误解，也让沟通更加舒服。"
+        "text": "按下发送以前检查一遍消息，确认语气和意思都合适，可以减少误解，也让沟通更加舒服。",
+        "theme": "study",
+        "style": "expository",
+        "form": "legacy-5"
       },
       {
         "id": "zh-087",
-        "text": "屏幕保持清楚，椅子调整到舒服的位置，长时间写字的时候，眼睛和肩膀就不容易感到疲倦。"
+        "text": "屏幕保持清楚，椅子调整到舒服的位置，长时间写字的时候，眼睛和肩膀就不容易感到疲倦。",
+        "theme": "study",
+        "style": "story",
+        "form": "legacy-6"
       },
       {
         "id": "zh-088",
-        "text": "一个好用的小工具只要把主要事情做好，再把页面安排得清楚，第一次使用的人也能很快理解。"
+        "text": "一个好用的小工具只要把主要事情做好，再把页面安排得清楚，第一次使用的人也能很快理解。",
+        "theme": "study",
+        "style": "expository",
+        "form": "legacy-7"
       },
       {
         "id": "zh-089",
-        "text": "重要的笔记多保留一份副本，就算设备临时出了问题，也不必担心辛苦整理的内容突然不见。"
+        "text": "重要的笔记多保留一份副本，就算设备临时出了问题，也不必担心辛苦整理的内容突然不见。",
+        "theme": "study",
+        "style": "expository",
+        "form": "legacy-8"
       },
       {
         "id": "zh-090",
-        "text": "合适的提醒出现在需要的时候，不催促也不打断太久，只是轻轻帮助我们回到原本安排的事情。"
+        "text": "合适的提醒出现在需要的时候，不催促也不打断太久，只是轻轻帮助我们回到原本安排的事情。",
+        "theme": "study",
+        "style": "story",
+        "form": "legacy-9"
       },
       {
         "id": "zh-091",
-        "text": "按钮写上清楚的名称，再给周围留一点空间，就能让需要的人更容易找到下一步应该怎样操作。"
+        "text": "按钮写上清楚的名称，再给周围留一点空间，就能让需要的人更容易找到下一步应该怎样操作。",
+        "theme": "study",
+        "style": "expository",
+        "form": "legacy-0"
       },
       {
         "id": "zh-092",
-        "text": "晚上把屏幕亮度调低一些，再选择比较安静的事情处理，让身体慢慢从忙碌的状态回到休息。"
+        "text": "晚上把屏幕亮度调低一些，再选择比较安静的事情处理，让身体慢慢从忙碌的状态回到休息。",
+        "theme": "study",
+        "style": "expository",
+        "form": "legacy-1"
       },
       {
         "id": "zh-093",
-        "text": "操作说明如果能用简单的步骤写清楚，第一次接触陌生功能的人，也能带着信心开始尝试。"
+        "text": "操作说明如果能用简单的步骤写清楚，第一次接触陌生功能的人，也能带着信心开始尝试。",
+        "theme": "study",
+        "style": "story",
+        "form": "legacy-2"
       },
       {
         "id": "zh-094",
-        "text": "再次打开文件时还能回到上次阅读的位置，就不必重新翻找，可以直接接着原来的思路继续。"
+        "text": "再次打开文件时还能回到上次阅读的位置，就不必重新翻找，可以直接接着原来的思路继续。",
+        "theme": "study",
+        "style": "expository",
+        "form": "legacy-3"
       },
       {
         "id": "zh-095",
-        "text": "查完资料以后把多余的页面关掉，只留下下一步需要使用的内容，让注意力慢慢回到眼前。"
+        "text": "查完资料以后把多余的页面关掉，只留下下一步需要使用的内容，让注意力慢慢回到眼前。",
+        "theme": "study",
+        "style": "expository",
+        "form": "legacy-4"
       },
       {
         "id": "zh-096",
-        "text": "仔细看一遍保存设置，决定哪些内容可以分享，哪些只留在本机，也是在照顾自己的日常资料。"
+        "text": "仔细看一遍保存设置，决定哪些内容可以分享，哪些只留在本机，也是在照顾自己的日常资料。",
+        "theme": "study",
+        "style": "story",
+        "form": "legacy-5"
       },
       {
         "id": "zh-097",
-        "text": "朋友带着水果过来做客，留下来一起准备晚饭，厨房因为有人帮忙，也多了几句轻松的玩笑。"
+        "text": "朋友带着水果过来做客，留下来一起准备晚饭，厨房因为有人帮忙，也多了几句轻松的玩笑。",
+        "theme": "travel",
+        "style": "expository",
+        "form": "legacy-6"
       },
       {
         "id": "zh-098",
-        "text": "别人讲述烦恼的时候先认真听完，不急着给出建议，有时被理解本身就能带来不少安慰。"
+        "text": "别人讲述烦恼的时候先认真听完，不急着给出建议，有时被理解本身就能带来不少安慰。",
+        "theme": "travel",
+        "style": "expository",
+        "form": "legacy-7"
       },
       {
         "id": "zh-099",
-        "text": "大家选了一张安静的桌子坐下，每个人都能自然加入聊天，不用提高声音也能听清彼此的话。"
+        "text": "大家选了一张安静的桌子坐下，每个人都能自然加入聊天，不用提高声音也能听清彼此的话。",
+        "theme": "travel",
+        "style": "story",
+        "form": "legacy-8"
       },
       {
         "id": "zh-100",
-        "text": "忙碌的一天结束后收到一句关心，会让人知道自己没有被忘记，也让普通的晚上多一点温暖。"
+        "text": "忙碌的一天结束后收到一句关心，会让人知道自己没有被忘记，也让普通的晚上多一点温暖。",
+        "theme": "travel",
+        "style": "expository",
+        "form": "legacy-9"
       },
       {
         "id": "zh-101",
-        "text": "小组合作时把工作分得公平一些，再留出共同检查的时间，让每个人的努力都能被认真看见。"
+        "text": "小组合作时把工作分得公平一些，再留出共同检查的时间，让每个人的努力都能被认真看见。",
+        "theme": "travel",
+        "style": "expository",
+        "form": "legacy-0"
       },
       {
         "id": "zh-102",
-        "text": "游戏结束以后大家笑着把棋子放回盒子，挪开桌上的杯子，准备再玩一局轻松而熟悉的对局。"
+        "text": "游戏结束以后大家笑着把棋子放回盒子，挪开桌上的杯子，准备再玩一局轻松而熟悉的对局。",
+        "theme": "travel",
+        "style": "story",
+        "form": "legacy-1"
       },
       {
         "id": "zh-103",
-        "text": "经过街角的小店时遇见熟悉的面孔，简单打个招呼，就让原本平常的散步多了一点亲切。"
+        "text": "经过街角的小店时遇见熟悉的面孔，简单打个招呼，就让原本平常的散步多了一点亲切。",
+        "theme": "travel",
+        "style": "expository",
+        "form": "legacy-2"
       },
       {
         "id": "zh-104",
-        "text": "想帮忙的时候先问对方需要什么，答案也许比自己猜想的简单，却能够真正减轻眼前的负担。"
+        "text": "想帮忙的时候先问对方需要什么，答案也许比自己猜想的简单，却能够真正减轻眼前的负担。",
+        "theme": "travel",
+        "style": "expository",
+        "form": "legacy-3"
       },
       {
         "id": "zh-105",
-        "text": "舒服的谈话容得下一点沉默，让大家有时间整理想法，再带着认真而清楚的回应继续交流。"
+        "text": "舒服的谈话容得下一点沉默，让大家有时间整理想法，再带着认真而清楚的回应继续交流。",
+        "theme": "travel",
+        "style": "story",
+        "form": "legacy-4"
       },
       {
         "id": "zh-106",
-        "text": "把共享空间用完以后整理干净，是一种很小的体贴，也能让后来的人感到方便和被尊重。"
+        "text": "把共享空间用完以后整理干净，是一种很小的体贴，也能让后来的人感到方便和被尊重。",
+        "theme": "travel",
+        "style": "expository",
+        "form": "legacy-5"
       },
       {
         "id": "zh-107",
-        "text": "安排聚会时给不同的需求留一点余地，就能让每个人都轻松参与，不必勉强自己配合所有事情。"
+        "text": "安排聚会时给不同的需求留一点余地，就能让每个人都轻松参与，不必勉强自己配合所有事情。",
+        "theme": "travel",
+        "style": "expository",
+        "form": "legacy-6"
       },
       {
         "id": "zh-108",
-        "text": "老朋友坐在一起聊起最近的变化，也想起过去快乐的小事，安静的夜晚就在熟悉的声音里过去。"
+        "text": "老朋友坐在一起聊起最近的变化，也想起过去快乐的小事，安静的夜晚就在熟悉的声音里过去。",
+        "theme": "travel",
+        "style": "story",
+        "form": "legacy-7"
       },
       {
         "id": "zh-109",
-        "text": "晚饭以后屋子慢慢安静下来，我们花一点时间整理厨房，让明天早上也能从干净的空间开始。"
+        "text": "晚饭以后屋子慢慢安静下来，我们花一点时间整理厨房，让明天早上也能从干净的空间开始。",
+        "theme": "nature",
+        "style": "expository",
+        "form": "legacy-8"
       },
       {
         "id": "zh-110",
-        "text": "睡前把水杯放在床边，再准备好明天要穿的衣服，几个简单的动作就能减少早晨匆忙的感觉。"
+        "text": "睡前把水杯放在床边，再准备好明天要穿的衣服，几个简单的动作就能减少早晨匆忙的感觉。",
+        "theme": "nature",
+        "style": "expository",
+        "form": "legacy-9"
       },
       {
         "id": "zh-111",
-        "text": "晚上的散步不用走得很远，吹一会儿凉风，看看路边的灯光，就能把白天忙碌的心情放下。"
+        "text": "晚上的散步不用走得很远，吹一会儿凉风，看看路边的灯光，就能把白天忙碌的心情放下。",
+        "theme": "nature",
+        "style": "story",
+        "form": "legacy-0"
       },
       {
         "id": "zh-112",
-        "text": "一盏柔和的小灯照着书页，房间其他地方渐渐暗下来，让人自然想放慢阅读的速度和呼吸。"
+        "text": "一盏柔和的小灯照着书页，房间其他地方渐渐暗下来，让人自然想放慢阅读的速度和呼吸。",
+        "theme": "nature",
+        "style": "expository",
+        "form": "legacy-1"
       },
       {
         "id": "zh-113",
-        "text": "回想今天做得不错的事情，再挑一件明天可以改善的小事，不苛求自己，也不忘记继续向前。"
+        "text": "回想今天做得不错的事情，再挑一件明天可以改善的小事，不苛求自己，也不忘记继续向前。",
+        "theme": "nature",
+        "style": "expository",
+        "form": "legacy-2"
       },
       {
         "id": "zh-114",
-        "text": "最后一项任务如果需要清醒的思考，不妨留到明早再处理，今晚先让自己得到完整而安稳的休息。"
+        "text": "最后一项任务如果需要清醒的思考，不妨留到明早再处理，今晚先让自己得到完整而安稳的休息。",
+        "theme": "nature",
+        "style": "story",
+        "form": "legacy-3"
       },
       {
         "id": "zh-115",
-        "text": "睡前留一点不看屏幕的时间，可以读书、伸展身体，或者只是安静听听窗外持续落下的雨声。"
+        "text": "睡前留一点不看屏幕的时间，可以读书、伸展身体，或者只是安静听听窗外持续落下的雨声。",
+        "theme": "nature",
+        "style": "expository",
+        "form": "legacy-4"
       },
       {
         "id": "zh-116",
-        "text": "天色完全暗下来以后轻轻拉上窗帘，把白天的热闹留在外面，让房间重新成为适合休息的地方。"
+        "text": "天色完全暗下来以后轻轻拉上窗帘，把白天的热闹留在外面，让房间重新成为适合休息的地方。",
+        "theme": "nature",
+        "style": "expository",
+        "form": "legacy-5"
       },
       {
         "id": "zh-117",
-        "text": "书本还摊在椅子旁边，我们暂时停下阅读，听屋檐上的雨声慢慢连成平稳而柔和的节奏。"
+        "text": "书本还摊在椅子旁边，我们暂时停下阅读，听屋檐上的雨声慢慢连成平稳而柔和的节奏。",
+        "theme": "nature",
+        "style": "story",
+        "form": "legacy-6"
       },
       {
         "id": "zh-118",
-        "text": "每天结束时有一套简单的习惯，就能慢慢放下还没有完成的事情，不必把所有念头都带到床上。"
+        "text": "每天结束时有一套简单的习惯，就能慢慢放下还没有完成的事情，不必把所有念头都带到床上。",
+        "theme": "nature",
+        "style": "expository",
+        "form": "legacy-7"
       },
       {
         "id": "zh-119",
-        "text": "向家人说声晚安，也感谢今天那些细小的照顾，让平常的一天在温柔而踏实的心情里结束。"
+        "text": "向家人说声晚安，也感谢今天那些细小的照顾，让平常的一天在温柔而踏实的心情里结束。",
+        "theme": "nature",
+        "style": "expository",
+        "form": "legacy-8"
       },
       {
         "id": "zh-120",
-        "text": "附近窗户的灯陆续熄灭，街道变得安静，只剩微风经过树梢的声音，陪着城市慢慢进入夜晚。"
+        "text": "附近窗户的灯陆续熄灭，街道变得安静，只剩微风经过树梢的声音，陪着城市慢慢进入夜晚。",
+        "theme": "nature",
+        "style": "story",
+        "form": "legacy-9"
+      },
+      {
+        "id": "zh-121",
+        "text": "我们来到早市，先留意到摊主们提着一篮篮鲜嫩的香草，后来才知道最早到的客人已经听见案板上的切菜声。",
+        "theme": "daily",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "zh-122",
+        "text": "一个摊位在日出前开张了。就在那个时候，最早到的客人已经听见案板上的切菜声。",
+        "theme": "daily",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "zh-123",
+        "text": "“你看到摊主们提着一篮篮鲜嫩的香草了吗？”回到早市时，我问了一句。",
+        "theme": "daily",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "zh-124",
+        "text": "最早到的客人已经听见案板上的切菜声。请停一下，仔细找找摊主们提着一篮篮鲜嫩的香草。",
+        "theme": "daily",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "zh-125",
+        "text": "我们来到街角的面包店，先留意到一直排到转角的队伍，后来才知道面包的香气一路跟着我们走了半条街。",
+        "theme": "daily",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "zh-126",
+        "text": "面包师端出了第二盘点心。就在那个时候，面包的香气一路跟着我们走了半条街。",
+        "theme": "daily",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "zh-127",
+        "text": "“你看到一直排到转角的队伍了吗？”回到街角的面包店时，我问了一句。",
+        "theme": "daily",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "zh-128",
+        "text": "面包的香气一路跟着我们走了半条街。请停一下，仔细找找一直排到转角的队伍。",
+        "theme": "daily",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "zh-129",
+        "text": "我们来到公寓的阳台，先留意到三盆朝着阳光倾斜的植物，后来才知道我们看得见雨幕正越过一排排屋顶。",
+        "theme": "daily",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "zh-130",
+        "text": "最小的那盆冒出了一片新叶。就在那个时候，我们看得见雨幕正越过一排排屋顶。",
+        "theme": "daily",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "zh-131",
+        "text": "“你看到三盆朝着阳光倾斜的植物了吗？”回到公寓的阳台时，我问了一句。",
+        "theme": "daily",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "zh-132",
+        "text": "我们看得见雨幕正越过一排排屋顶。请停一下，仔细找找三盆朝着阳光倾斜的植物。",
+        "theme": "daily",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "zh-133",
+        "text": "我们来到转角的杂货店，先留意到门边码放整齐的一排水果，后来才知道购物袋比想象中还要沉。",
+        "theme": "daily",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "zh-134",
+        "text": "收银员找到了弄丢的收据。就在那个时候，购物袋比想象中还要沉。",
+        "theme": "daily",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "zh-135",
+        "text": "“你看到门边码放整齐的一排水果了吗？”回到转角的杂货店时，我问了一句。",
+        "theme": "daily",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "zh-136",
+        "text": "购物袋比想象中还要沉。请停一下，仔细找找门边码放整齐的一排水果。",
+        "theme": "daily",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "zh-137",
+        "text": "我们来到共用的厨房，先留意到贴在水槽上方的一张手写食谱，后来才知道锅里的汤刚好够最后一位客人喝。",
+        "theme": "daily",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "zh-138",
+        "text": "有人留下一壶刚泡好的茶。就在那个时候，锅里的汤刚好够最后一位客人喝。",
+        "theme": "daily",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "zh-139",
+        "text": "“你看到贴在水槽上方的一张手写食谱了吗？”回到共用的厨房时，我问了一句。",
+        "theme": "daily",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "zh-140",
+        "text": "锅里的汤刚好够最后一位客人喝。请停一下，仔细找找贴在水槽上方的一张手写食谱。",
+        "theme": "daily",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "zh-141",
+        "text": "我们来到傍晚的巴士站，先留意到人行道旁排成一列的雨伞，后来才知道楼房之间那一条天空变成了金色。",
+        "theme": "daily",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "zh-142",
+        "text": "司机多等了一位还在跑的乘客。就在那个时候，楼房之间那一条天空变成了金色。",
+        "theme": "daily",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "zh-143",
+        "text": "“你看到人行道旁排成一列的雨伞了吗？”回到傍晚的巴士站时，我问了一句。",
+        "theme": "daily",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "zh-144",
+        "text": "楼房之间那一条天空变成了金色。请停一下，仔细找找人行道旁排成一列的雨伞。",
+        "theme": "daily",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "zh-145",
+        "text": "我们来到钟表修理店，先留意到摆满嘀嗒作响的钟的一层架子，后来才知道我们终于能看清那块旧手表上的时间。",
+        "theme": "daily",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "zh-146",
+        "text": "店主拧紧了一颗松动的螺丝。就在那个时候，我们终于能看清那块旧手表上的时间。",
+        "theme": "daily",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "zh-147",
+        "text": "“你看到摆满嘀嗒作响的钟的一层架子了吗？”回到钟表修理店时，我问了一句。",
+        "theme": "daily",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "zh-148",
+        "text": "我们终于能看清那块旧手表上的时间。请停一下，仔细找找摆满嘀嗒作响的钟的一层架子。",
+        "theme": "daily",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "zh-149",
+        "text": "我们来到社区的院子，先留意到地面上几枚用粉笔画的小箭头，后来才知道孩子们一路跟着记号走回了家。",
+        "theme": "daily",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "zh-150",
+        "text": "有人在晚饭后给树浇了水。就在那个时候，孩子们一路跟着记号走回了家。",
+        "theme": "daily",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "zh-151",
+        "text": "“你看到地面上几枚用粉笔画的小箭头了吗？”回到社区的院子时，我问了一句。",
+        "theme": "daily",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "zh-152",
+        "text": "孩子们一路跟着记号走回了家。请停一下，仔细找找地面上几枚用粉笔画的小箭头。",
+        "theme": "daily",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "zh-153",
+        "text": "我们来到吃早餐的桌子，先留意到一束横过盘子的阳光，后来才知道出门以前我们还有几分钟可以坐一会儿。",
+        "theme": "daily",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "zh-154",
+        "text": "姐姐剥开了最后一个橙子。就在那个时候，出门以前我们还有几分钟可以坐一会儿。",
+        "theme": "daily",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "zh-155",
+        "text": "“你看到一束横过盘子的阳光了吗？”回到吃早餐的桌子时，我问了一句。",
+        "theme": "daily",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "zh-156",
+        "text": "出门以前我们还有几分钟可以坐一会儿。请停一下，仔细找找一束横过盘子的阳光。",
+        "theme": "daily",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "zh-157",
+        "text": "我们来到文具店，先留意到按颜色深浅整理好的几架纸张，后来才知道铅笔留下的痕迹很容易擦掉。",
+        "theme": "daily",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "zh-158",
+        "text": "店员用牛皮纸把笔记本包好。就在那个时候，铅笔留下的痕迹很容易擦掉。",
+        "theme": "daily",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "zh-159",
+        "text": "“你看到按颜色深浅整理好的几架纸张了吗？”回到文具店时，我问了一句。",
+        "theme": "daily",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "zh-160",
+        "text": "铅笔留下的痕迹很容易擦掉。请停一下，仔细找找按颜色深浅整理好的几架纸张。",
+        "theme": "daily",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "zh-161",
+        "text": "我们来到科学教室，先留意到排成一列并贴着手写标签的玻璃罐，后来才知道水凉下来的时候颜色也慢慢变了。",
+        "theme": "study",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "zh-162",
+        "text": "老师在台灯下对照了两个样本。就在那个时候，水凉下来的时候颜色也慢慢变了。",
+        "theme": "study",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "zh-163",
+        "text": "“你看到排成一列并贴着手写标签的玻璃罐了吗？”回到科学教室时，我问了一句。",
+        "theme": "study",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "zh-164",
+        "text": "水凉下来的时候颜色也慢慢变了。请停一下，仔细找找排成一列并贴着手写标签的玻璃罐。",
+        "theme": "study",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "zh-165",
+        "text": "我们来到图书馆的自习室，先留意到钉在墙上的一张大日历，后来才知道每个人都有时间讲清一个值得记住的想法。",
+        "theme": "study",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "zh-166",
+        "text": "我们把要读的内容分成几个短小的部分。就在那个时候，每个人都有时间讲清一个值得记住的想法。",
+        "theme": "study",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "zh-167",
+        "text": "“你看到钉在墙上的一张大日历了吗？”回到图书馆的自习室时，我问了一句。",
+        "theme": "study",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "zh-168",
+        "text": "每个人都有时间讲清一个值得记住的想法。请停一下，仔细找找钉在墙上的一张大日历。",
+        "theme": "study",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "zh-169",
+        "text": "我们来到学校的工艺室，先留意到标出了每条边长的一张草图，后来才知道做好的零件整齐地并排放在桌上。",
+        "theme": "study",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "zh-170",
+        "text": "指导老师检查了第一处切口。就在那个时候，做好的零件整齐地并排放在桌上。",
+        "theme": "study",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "zh-171",
+        "text": "“你看到标出了每条边长的一张草图了吗？”回到学校的工艺室时，我问了一句。",
+        "theme": "study",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "zh-172",
+        "text": "做好的零件整齐地并排放在桌上。请停一下，仔细找找标出了每条边长的一张草图。",
+        "theme": "study",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "zh-173",
+        "text": "我们来到历史课上，先留意到拍摄时间相差几十年的几张街景照片，后来才知道旧地图让这些变化更容易看懂。",
+        "theme": "study",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "zh-174",
+        "text": "一名同学认出了一栋熟悉的建筑。就在那个时候，旧地图让这些变化更容易看懂。",
+        "theme": "study",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "zh-175",
+        "text": "“你看到拍摄时间相差几十年的几张街景照片了吗？”回到历史课上时，我问了一句。",
+        "theme": "study",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "zh-176",
+        "text": "旧地图让这些变化更容易看懂。请停一下，仔细找找拍摄时间相差几十年的几张街景照片。",
+        "theme": "study",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "zh-177",
+        "text": "我们来到学校的排练室，先留意到面向矮台摆好的一排椅子，后来才知道声音比较轻的人也能让最后一排听见。",
+        "theme": "study",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "zh-178",
+        "text": "朗读的人在每段末尾停了一下。就在那个时候，声音比较轻的人也能让最后一排听见。",
+        "theme": "study",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "zh-179",
+        "text": "“你看到面向矮台摆好的一排椅子了吗？”回到学校的排练室时，我问了一句。",
+        "theme": "study",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "zh-180",
+        "text": "声音比较轻的人也能让最后一排听见。请停一下，仔细找找面向矮台摆好的一排椅子。",
+        "theme": "study",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "zh-181",
+        "text": "我们来到语言社的活动室，先留意到两面都写了问题的一叠卡片，后来才知道第二次回答听起来顺畅多了。",
+        "theme": "study",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "zh-182",
+        "text": "开始下一轮以前我们换了位置。就在那个时候，第二次回答听起来顺畅多了。",
+        "theme": "study",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "zh-183",
+        "text": "“你看到两面都写了问题的一叠卡片了吗？”回到语言社的活动室时，我问了一句。",
+        "theme": "study",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "zh-184",
+        "text": "第二次回答听起来顺畅多了。请停一下，仔细找找两面都写了问题的一叠卡片。",
+        "theme": "study",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "zh-185",
+        "text": "我们来到数学学习小组，先留意到几幅用不同方法画出的同一个三角形，后来才知道那段证明写在笔记本的页边也放得下。",
+        "theme": "study",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "zh-186",
+        "text": "辅导老师用蓝色标出长度相等的边。就在那个时候，那段证明写在笔记本的页边也放得下。",
+        "theme": "study",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "zh-187",
+        "text": "“你看到几幅用不同方法画出的同一个三角形了吗？”回到数学学习小组时，我问了一句。",
+        "theme": "study",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "zh-188",
+        "text": "那段证明写在笔记本的页边也放得下。请停一下，仔细找找几幅用不同方法画出的同一个三角形。",
+        "theme": "study",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "zh-189",
+        "text": "我们来到阅读角，先留意到专门用来摆放译本的一层书架，后来才知道课后我们对照了故事的开头几句。",
+        "theme": "study",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "zh-190",
+        "text": "图书管理员推荐了一篇短故事。就在那个时候，课后我们对照了故事的开头几句。",
+        "theme": "study",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "zh-191",
+        "text": "“你看到专门用来摆放译本的一层书架了吗？”回到阅读角时，我问了一句。",
+        "theme": "study",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "zh-192",
+        "text": "课后我们对照了故事的开头几句。请停一下，仔细找找专门用来摆放译本的一层书架。",
+        "theme": "study",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "zh-193",
+        "text": "我们来到校园里的小花园，先留意到每株幼苗旁边放着的一把尺子，后来才知道靠墙的那些植物长得稍微快一些。",
+        "theme": "study",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "zh-194",
+        "text": "午饭前全班记下了幼苗的高度。就在那个时候，靠墙的那些植物长得稍微快一些。",
+        "theme": "study",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "zh-195",
+        "text": "“你看到每株幼苗旁边放着的一把尺子了吗？”回到校园里的小花园时，我问了一句。",
+        "theme": "study",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "zh-196",
+        "text": "靠墙的那些植物长得稍微快一些。请停一下，仔细找找每株幼苗旁边放着的一把尺子。",
+        "theme": "study",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "zh-197",
+        "text": "我们来到音乐课上，先留意到用彩色铅笔做过记号的一页乐谱，后来才知道节奏不匀的地方就比较容易听出来了。",
+        "theme": "study",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "zh-198",
+        "text": "我们把同一小段旋律放慢一半再弹一遍。就在那个时候，节奏不匀的地方就比较容易听出来了。",
+        "theme": "study",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "zh-199",
+        "text": "“你看到用彩色铅笔做过记号的一页乐谱了吗？”回到音乐课上时，我问了一句。",
+        "theme": "study",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "zh-200",
+        "text": "节奏不匀的地方就比较容易听出来了。请停一下，仔细找找用彩色铅笔做过记号的一页乐谱。",
+        "theme": "study",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "zh-201",
+        "text": "我们来到山上的火车站，先留意到位于林间山谷上方的一条窄站台，后来才知道山下的房屋几乎完全隐在薄雾中。",
+        "theme": "travel",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "zh-202",
+        "text": "火车拐过了最后一个弯。就在那个时候，山下的房屋几乎完全隐在薄雾中。",
+        "theme": "travel",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "zh-203",
+        "text": "“你看到位于林间山谷上方的一条窄站台了吗？”回到山上的火车站时，我问了一句。",
+        "theme": "travel",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "zh-204",
+        "text": "山下的房屋几乎完全隐在薄雾中。请停一下，仔细找找位于林间山谷上方的一条窄站台。",
+        "theme": "travel",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "zh-205",
+        "text": "我们来到渡轮码头，先留意到画在一块木板上的班次表，后来才知道潮水已经盖住了最底下的一级台阶。",
+        "theme": "travel",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "zh-206",
+        "text": "船员把船系在了栈桥旁。就在那个时候，潮水已经盖住了最底下的一级台阶。",
+        "theme": "travel",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "zh-207",
+        "text": "“你看到画在一块木板上的班次表了吗？”回到渡轮码头时，我问了一句。",
+        "theme": "travel",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "zh-208",
+        "text": "潮水已经盖住了最底下的一级台阶。请停一下，仔细找找画在一块木板上的班次表。",
+        "theme": "travel",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "zh-209",
+        "text": "我们来到旅馆的院子，先留意到挂在院门上方的一盏灯笼，后来才知道楼上的房间正对着一条热闹的街。",
+        "theme": "travel",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "zh-210",
+        "text": "管理员递给我们一把备用钥匙。就在那个时候，楼上的房间正对着一条热闹的街。",
+        "theme": "travel",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "zh-211",
+        "text": "“你看到挂在院门上方的一盏灯笼了吗？”回到旅馆的院子时，我问了一句。",
+        "theme": "travel",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "zh-212",
+        "text": "楼上的房间正对着一条热闹的街。请停一下，仔细找找挂在院门上方的一盏灯笼。",
+        "theme": "travel",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "zh-213",
+        "text": "我们来到巴士总站，先留意到门口上方接连挂着的几块小牌子，后来才知道早班车上的座位几乎都坐满了。",
+        "theme": "travel",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "zh-214",
+        "text": "司机喊出了目的地的镇名。就在那个时候，早班车上的座位几乎都坐满了。",
+        "theme": "travel",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "zh-215",
+        "text": "“你看到门口上方接连挂着的几块小牌子了吗？”回到巴士总站时，我问了一句。",
+        "theme": "travel",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "zh-216",
+        "text": "早班车上的座位几乎都坐满了。请停一下，仔细找找门口上方接连挂着的几块小牌子。",
+        "theme": "travel",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "zh-217",
+        "text": "我们来到河畔的小镇，先留意到绕过一座旧磨坊而建的步道，后来才知道对岸已经落在树荫和屋影里。",
+        "theme": "travel",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "zh-218",
+        "text": "导游指了指前面的石桥。就在那个时候，对岸已经落在树荫和屋影里。",
+        "theme": "travel",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "zh-219",
+        "text": "“你看到绕过一座旧磨坊而建的步道了吗？”回到河畔的小镇时，我问了一句。",
+        "theme": "travel",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "zh-220",
+        "text": "对岸已经落在树荫和屋影里。请停一下，仔细找找绕过一座旧磨坊而建的步道。",
+        "theme": "travel",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "zh-221",
+        "text": "我们来到山路的入口，先留意到盖着一层透明薄片的一张地图，后来才知道走到最后我们来到一条浅浅的小溪旁。",
+        "theme": "travel",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "zh-222",
+        "text": "有人用绿色标出了较短的路线。就在那个时候，走到最后我们来到一条浅浅的小溪旁。",
+        "theme": "travel",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "zh-223",
+        "text": "“你看到盖着一层透明薄片的一张地图了吗？”回到山路的入口时，我问了一句。",
+        "theme": "travel",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "zh-224",
+        "text": "走到最后我们来到一条浅浅的小溪旁。请停一下，仔细找找盖着一层透明薄片的一张地图。",
+        "theme": "travel",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "zh-225",
+        "text": "我们来到夜班火车上，先留意到每个座位旁边都有的一块小搁板，后来才知道车外的灯光在长隧道后消失了。",
+        "theme": "travel",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "zh-226",
+        "text": "旁边的乘客靠着车窗叠好毯子。就在那个时候，车外的灯光在长隧道后消失了。",
+        "theme": "travel",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "zh-227",
+        "text": "“你看到每个座位旁边都有的一块小搁板了吗？”回到夜班火车上时，我问了一句。",
+        "theme": "travel",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "zh-228",
+        "text": "车外的灯光在长隧道后消失了。请停一下，仔细找找每个座位旁边都有的一块小搁板。",
+        "theme": "travel",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "zh-229",
+        "text": "我们来到村里的十字路口，先留意到放在木长凳上的一罐水，后来才知道雨还没下起来我们就到了客店。",
+        "theme": "travel",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "zh-230",
+        "text": "一位骑车的老人停下来给我们指路。就在那个时候，雨还没下起来我们就到了客店。",
+        "theme": "travel",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "zh-231",
+        "text": "“你看到放在木长凳上的一罐水了吗？”回到村里的十字路口时，我问了一句。",
+        "theme": "travel",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "zh-232",
+        "text": "雨还没下起来我们就到了客店。请停一下，仔细找找放在木长凳上的一罐水。",
+        "theme": "travel",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "zh-233",
+        "text": "我们来到市里的博物馆，先留意到印在每张门票背面的一幅地图，后来才知道旧瓷砖上的图案依然清晰可辨。",
+        "theme": "travel",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "zh-234",
+        "text": "讲解员打开了一间较小的展厅。就在那个时候，旧瓷砖上的图案依然清晰可辨。",
+        "theme": "travel",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "zh-235",
+        "text": "“你看到印在每张门票背面的一幅地图了吗？”回到市里的博物馆时，我问了一句。",
+        "theme": "travel",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "zh-236",
+        "text": "旧瓷砖上的图案依然清晰可辨。请停一下，仔细找找印在每张门票背面的一幅地图。",
+        "theme": "travel",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "zh-237",
+        "text": "我们来到沿着海岸的公路，先留意到一排矮白柱标记出来的几个弯道，后来才知道云散开以后那座小岛看起来近了一些。",
+        "theme": "travel",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "zh-238",
+        "text": "巴士经过悬崖边缘时放慢了速度。就在那个时候，云散开以后那座小岛看起来近了一些。",
+        "theme": "travel",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "zh-239",
+        "text": "“你看到一排矮白柱标记出来的几个弯道了吗？”回到沿着海岸的公路时，我问了一句。",
+        "theme": "travel",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "zh-240",
+        "text": "云散开以后那座小岛看起来近了一些。请停一下，仔细找找一排矮白柱标记出来的几个弯道。",
+        "theme": "travel",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "zh-241",
+        "text": "我们来到湿地，先留意到高高的芦苇之间一条细窄的水道，后来才知道水面倒映着一小块蓝色的天空。",
+        "theme": "nature",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "zh-242",
+        "text": "一只鹭悄无声息地落了下来。就在那个时候，水面倒映着一小块蓝色的天空。",
+        "theme": "nature",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "zh-243",
+        "text": "“你看到高高的芦苇之间一条细窄的水道了吗？”回到湿地时，我问了一句。",
+        "theme": "nature",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "zh-244",
+        "text": "水面倒映着一小块蓝色的天空。请停一下，仔细找找高高的芦苇之间一条细窄的水道。",
+        "theme": "nature",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "zh-245",
+        "text": "我们来到林间的小路，先留意到倒下的枝条上铺开的一层青苔，后来才知道鞋底踩着的泥地软软的。",
+        "theme": "nature",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "zh-246",
+        "text": "风把几滴水从树叶上抖了下来。就在那个时候，鞋底踩着的泥地软软的。",
+        "theme": "nature",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "zh-247",
+        "text": "“你看到倒下的枝条上铺开的一层青苔了吗？”回到林间的小路时，我问了一句。",
+        "theme": "nature",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "zh-248",
+        "text": "鞋底踩着的泥地软软的。请停一下，仔细找找倒下的枝条上铺开的一层青苔。",
+        "theme": "nature",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "zh-249",
+        "text": "我们来到多石的海岸，先留意到石块间聚成的一小汪一小汪海水，后来才知道几条小鱼从清澈的水中游过。",
+        "theme": "nature",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "zh-250",
+        "text": "海浪已经打到了阶梯的底下。就在那个时候，几条小鱼从清澈的水中游过。",
+        "theme": "nature",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "zh-251",
+        "text": "“你看到石块间聚成的一小汪一小汪海水了吗？”回到多石的海岸时，我问了一句。",
+        "theme": "nature",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "zh-252",
+        "text": "几条小鱼从清澈的水中游过。请停一下，仔细找找石块间聚成的一小汪一小汪海水。",
+        "theme": "nature",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "zh-253",
+        "text": "我们来到果园，先留意到挂着成熟果实而微微弯下的一排排树，后来才知道水果的甜香留在树荫底下久久不散。",
+        "theme": "nature",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "zh-254",
+        "text": "一只鸟啄了啄落在地上的李子。就在那个时候，水果的甜香留在树荫底下久久不散。",
+        "theme": "nature",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "zh-255",
+        "text": "“你看到挂着成熟果实而微微弯下的一排排树了吗？”回到果园时，我问了一句。",
+        "theme": "nature",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "zh-256",
+        "text": "水果的甜香留在树荫底下久久不散。请停一下，仔细找找挂着成熟果实而微微弯下的一排排树。",
+        "theme": "nature",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "zh-257",
+        "text": "我们来到池塘边，先留意到从浅水里冒出来的一排嫩绿新芽，后来才知道小小的圆纹在水面上散开。",
+        "theme": "nature",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "zh-258",
+        "text": "一只青蛙从晒暖的石头上跃了出去。就在那个时候，小小的圆纹在水面上散开。",
+        "theme": "nature",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "zh-259",
+        "text": "“你看到从浅水里冒出来的一排嫩绿新芽了吗？”回到池塘边时，我问了一句。",
+        "theme": "nature",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "zh-260",
+        "text": "小小的圆纹在水面上散开。请停一下，仔细找找从浅水里冒出来的一排嫩绿新芽。",
+        "theme": "nature",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "zh-261",
+        "text": "我们来到山坡上，先留意到在树木之间交错的几条小径，后来才知道雨后地面上长满了鲜嫩的小草。",
+        "theme": "nature",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "zh-262",
+        "text": "低低的云层从山顶旁掠过。就在那个时候，雨后地面上长满了鲜嫩的小草。",
+        "theme": "nature",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "zh-263",
+        "text": "“你看到在树木之间交错的几条小径了吗？”回到山坡上时，我问了一句。",
+        "theme": "nature",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "zh-264",
+        "text": "雨后地面上长满了鲜嫩的小草。请停一下，仔细找找在树木之间交错的几条小径。",
+        "theme": "nature",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "zh-265",
+        "text": "我们来到沙丘上，先留意到昨夜的风留下的一道道弯曲细纹，后来才知道最早出现的几颗星星已经挂在海面上方。",
+        "theme": "nature",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "zh-266",
+        "text": "一只螃蟹跑进了一个黑乎乎的洞口。就在那个时候，最早出现的几颗星星已经挂在海面上方。",
+        "theme": "nature",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "zh-267",
+        "text": "“你看到昨夜的风留下的一道道弯曲细纹了吗？”回到沙丘上时，我问了一句。",
+        "theme": "nature",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "zh-268",
+        "text": "最早出现的几颗星星已经挂在海面上方。请停一下，仔细找找昨夜的风留下的一道道弯曲细纹。",
+        "theme": "nature",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "zh-269",
+        "text": "我们来到社区公园，先留意到斜斜伸过小路的一片片树影，后来才知道草地上传来雨水带来的一股清新气息。",
+        "theme": "nature",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "zh-270",
+        "text": "两只鸭子转向被阳光晒暖的岸边。就在那个时候，草地上传来雨水带来的一股清新气息。",
+        "theme": "nature",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "zh-271",
+        "text": "“你看到斜斜伸过小路的一片片树影了吗？”回到社区公园时，我问了一句。",
+        "theme": "nature",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "zh-272",
+        "text": "草地上传来雨水带来的一股清新气息。请停一下，仔细找找斜斜伸过小路的一片片树影。",
+        "theme": "nature",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "zh-273",
+        "text": "我们来到悬崖上的步道，先留意到栏杆边长出的一簇浅白色小花，后来才知道下面的海面一起一落。",
+        "theme": "nature",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "zh-274",
+        "text": "一阵强风从山脊上扫过。就在那个时候，下面的海面一起一落。",
+        "theme": "nature",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "zh-275",
+        "text": "“你看到栏杆边长出的一簇浅白色小花了吗？”回到悬崖上的步道时，我问了一句。",
+        "theme": "nature",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "zh-276",
+        "text": "下面的海面一起一落。请停一下，仔细找找栏杆边长出的一簇浅白色小花。",
+        "theme": "nature",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "zh-277",
+        "text": "我们来到开阔的田野，先留意到朝同一个方向伏下的一排排长草，后来才知道太阳钻进云层后四周的光线变了。",
+        "theme": "nature",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "zh-278",
+        "text": "最后一只燕子越过篱笆时突然转了弯。就在那个时候，太阳钻进云层后四周的光线变了。",
+        "theme": "nature",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "zh-279",
+        "text": "“你看到朝同一个方向伏下的一排排长草了吗？”回到开阔的田野时，我问了一句。",
+        "theme": "nature",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "zh-280",
+        "text": "太阳钻进云层后四周的光线变了。请停一下，仔细找找朝同一个方向伏下的一排排长草。",
+        "theme": "nature",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "zh-281",
+        "text": "我们来到电脑实验室，先留意到按长短标记好的一架备用线材，后来才知道换过线以后画面重新亮了起来。",
+        "theme": "technology",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "zh-282",
+        "text": "我们用第二块屏幕测了一遍连接。就在那个时候，换过线以后画面重新亮了起来。",
+        "theme": "technology",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "zh-283",
+        "text": "“你看到按长短标记好的一架备用线材了吗？”回到电脑实验室时，我问了一句。",
+        "theme": "technology",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "zh-284",
+        "text": "换过线以后画面重新亮了起来。请停一下，仔细找找按长短标记好的一架备用线材。",
+        "theme": "technology",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "zh-285",
+        "text": "我们来到整理照片的工作台，先留意到一角留有亮斑的一张图片，后来才知道颜色放在一起对照就比较容易判断。",
+        "theme": "technology",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "zh-286",
+        "text": "编辑把原图和副本并排打开。就在那个时候，颜色放在一起对照就比较容易判断。",
+        "theme": "technology",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "zh-287",
+        "text": "“你看到一角留有亮斑的一张图片了吗？”回到整理照片的工作台时，我问了一句。",
+        "theme": "technology",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "zh-288",
+        "text": "颜色放在一起对照就比较容易判断。请停一下，仔细找找一角留有亮斑的一张图片。",
+        "theme": "technology",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "zh-289",
+        "text": "我们来到录音室，先留意到铺在麦克风支架下面的一块软布，后来才知道新录下来的一段声音更清楚也更柔和。",
+        "theme": "technology",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "zh-290",
+        "text": "说话的人往离桌子更远的地方挪了一点。就在那个时候，新录下来的一段声音更清楚也更柔和。",
+        "theme": "technology",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "zh-291",
+        "text": "“你看到铺在麦克风支架下面的一块软布了吗？”回到录音室时，我问了一句。",
+        "theme": "technology",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "zh-292",
+        "text": "新录下来的一段声音更清楚也更柔和。请停一下，仔细找找铺在麦克风支架下面的一块软布。",
+        "theme": "technology",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "zh-293",
+        "text": "我们来到装配用的桌子，先留意到按说明书顺序铺好的一排零件，后来才知道那盏小灯第一次尝试就顺利亮了。",
+        "theme": "technology",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "zh-294",
+        "text": "合上外壳前我们先试了试按钮。就在那个时候，那盏小灯第一次尝试就顺利亮了。",
+        "theme": "technology",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "zh-295",
+        "text": "“你看到按说明书顺序铺好的一排零件了吗？”回到装配用的桌子时，我问了一句。",
+        "theme": "technology",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "zh-296",
+        "text": "那盏小灯第一次尝试就顺利亮了。请停一下，仔细找找按说明书顺序铺好的一排零件。",
+        "theme": "technology",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "zh-297",
+        "text": "我们来到社区电台的操作台，先留意到用彩色胶带分好的一组滑杆，后来才知道下一段里说话的声音听起来更清楚。",
+        "theme": "technology",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "zh-298",
+        "text": "主持人把采访时的背景音乐调轻了。就在那个时候，下一段里说话的声音听起来更清楚。",
+        "theme": "technology",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "zh-299",
+        "text": "“你看到用彩色胶带分好的一组滑杆了吗？”回到社区电台的操作台时，我问了一句。",
+        "theme": "technology",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "zh-300",
+        "text": "下一段里说话的声音听起来更清楚。请停一下，仔细找找用彩色胶带分好的一组滑杆。",
+        "theme": "technology",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "zh-301",
+        "text": "我们来到地图编辑器里，先留意到有一个箭头指向北方的方格图，后来才知道挪过标签以后路线看起来更明白了。",
+        "theme": "technology",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "zh-302",
+        "text": "设计者从门口开始把小路描了一遍。就在那个时候，挪过标签以后路线看起来更明白了。",
+        "theme": "technology",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "zh-303",
+        "text": "“你看到有一个箭头指向北方的方格图了吗？”回到地图编辑器里时，我问了一句。",
+        "theme": "technology",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "zh-304",
+        "text": "挪过标签以后路线看起来更明白了。请停一下，仔细找找有一个箭头指向北方的方格图。",
+        "theme": "technology",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "zh-305",
+        "text": "我们来到打包工作台，先留意到每个打开的箱子旁放着的一张短清单，后来才知道标签和卡片上写的编号对上了。",
+        "theme": "technology",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "zh-306",
+        "text": "扫描器照着新的顺序数了一遍物件。就在那个时候，标签和卡片上写的编号对上了。",
+        "theme": "technology",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "zh-307",
+        "text": "“你看到每个打开的箱子旁放着的一张短清单了吗？”回到打包工作台时，我问了一句。",
+        "theme": "technology",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "zh-308",
+        "text": "标签和卡片上写的编号对上了。请停一下，仔细找找每个打开的箱子旁放着的一张短清单。",
+        "theme": "technology",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "zh-309",
+        "text": "我们来到项目预览屏幕上，先留意到被几种颜色分成多段的一条时间轴，后来才知道字幕也跟着变化而没有偏离位置。",
+        "theme": "technology",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "zh-310",
+        "text": "我们把最后一段影片移到了开头附近。就在那个时候，字幕也跟着变化而没有偏离位置。",
+        "theme": "technology",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "zh-311",
+        "text": "“你看到被几种颜色分成多段的一条时间轴了吗？”回到项目预览屏幕上时，我问了一句。",
+        "theme": "technology",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "zh-312",
+        "text": "字幕也跟着变化而没有偏离位置。请停一下，仔细找找被几种颜色分成多段的一条时间轴。",
+        "theme": "technology",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "zh-313",
+        "text": "我们来到维修台，先留意到形状各不相同的一对插头，后来才知道测试灯一直亮着直到我们拔掉插头。",
+        "theme": "technology",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "zh-314",
+        "text": "搭档把插头转了半圈才插进去。就在那个时候，测试灯一直亮着直到我们拔掉插头。",
+        "theme": "technology",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "zh-315",
+        "text": "“你看到形状各不相同的一对插头了吗？”回到维修台时，我问了一句。",
+        "theme": "technology",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "zh-316",
+        "text": "测试灯一直亮着直到我们拔掉插头。请停一下，仔细找找形状各不相同的一对插头。",
+        "theme": "technology",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "zh-317",
+        "text": "我们来到共享演示文件里，先留意到放在第一页上的一幅简单线图，后来才知道坐在最后一排也能看清小一些的标签。",
+        "theme": "technology",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "zh-318",
+        "text": "演讲的人在会议开始前把图表放大了。就在那个时候，坐在最后一排也能看清小一些的标签。",
+        "theme": "technology",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "zh-319",
+        "text": "“你看到放在第一页上的一幅简单线图了吗？”回到共享演示文件里时，我问了一句。",
+        "theme": "technology",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "zh-320",
+        "text": "坐在最后一排也能看清小一些的标签。请停一下，仔细找找放在第一页上的一幅简单线图。",
+        "theme": "technology",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "zh-321",
+        "text": "我们来到老剧院，先留意到叠好放在空座上的一条红围巾，后来才知道走廊里只有一盏灯还亮着。",
+        "theme": "fiction",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "zh-322",
+        "text": "舞台工作人员打开了幕布后的一扇门。就在那个时候，走廊里只有一盏灯还亮着。",
+        "theme": "fiction",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "zh-323",
+        "text": "“你看到叠好放在空座上的一条红围巾了吗？”回到老剧院时，我问了一句。",
+        "theme": "fiction",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "zh-324",
+        "text": "走廊里只有一盏灯还亮着。请停一下，仔细找找叠好放在空座上的一条红围巾。",
+        "theme": "fiction",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "zh-325",
+        "text": "我们来到瞭望塔上，先留意到压在缺口杯子下面的一封密信，后来才知道夜里很冷而纸张摸上去还是暖的。",
+        "theme": "fiction",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "zh-326",
+        "text": "米拉拿着那张字条走下楼梯。就在那个时候，夜里很冷而纸张摸上去还是暖的。",
+        "theme": "fiction",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "zh-327",
+        "text": "“你看到压在缺口杯子下面的一封密信了吗？”回到瞭望塔上时，我问了一句。",
+        "theme": "fiction",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "zh-328",
+        "text": "夜里很冷而纸张摸上去还是暖的。请停一下，仔细找找压在缺口杯子下面的一封密信。",
+        "theme": "fiction",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "zh-329",
+        "text": "我们来到有顶棚的桥上，先留意到栏杆旁留下的一个脚印，后来才知道从村里传来的钟声一下子停了。",
+        "theme": "fiction",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "zh-330",
+        "text": "陌生人顺手收起了一枚硬币。就在那个时候，从村里传来的钟声一下子停了。",
+        "theme": "fiction",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "zh-331",
+        "text": "“你看到栏杆旁留下的一个脚印了吗？”回到有顶棚的桥上时，我问了一句。",
+        "theme": "fiction",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "zh-332",
+        "text": "从村里传来的钟声一下子停了。请停一下，仔细找找栏杆旁留下的一个脚印。",
+        "theme": "fiction",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "zh-333",
+        "text": "我们来到塔楼图书室，先留意到摊着好几张还没画完的地图的书桌，后来才知道下面的空隙里藏着一道窄窄的楼梯。",
+        "theme": "fiction",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "zh-334",
+        "text": "学徒抬起了一块松动的地板。就在那个时候，下面的空隙里藏着一道窄窄的楼梯。",
+        "theme": "fiction",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "zh-335",
+        "text": "“你看到摊着好几张还没画完的地图的书桌了吗？”回到塔楼图书室时，我问了一句。",
+        "theme": "fiction",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "zh-336",
+        "text": "下面的空隙里藏着一道窄窄的楼梯。请停一下，仔细找找摊着好几张还没画完的地图的书桌。",
+        "theme": "fiction",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "zh-337",
+        "text": "我们来到空荡荡的车站，先留意到有一行已经被划掉的班次表，后来才知道火车恰好从弯道的那一边出现了。",
+        "theme": "fiction",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "zh-338",
+        "text": "站务员朝不亮灯的轨道看去。就在那个时候，火车恰好从弯道的那一边出现了。",
+        "theme": "fiction",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "zh-339",
+        "text": "“你看到有一行已经被划掉的班次表了吗？”回到空荡荡的车站时，我问了一句。",
+        "theme": "fiction",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "zh-340",
+        "text": "火车恰好从弯道的那一边出现了。请停一下，仔细找找有一行已经被划掉的班次表。",
+        "theme": "fiction",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "zh-341",
+        "text": "我们来到摄影师的阁楼，先留意到藏在闲置相框后面的一幅肖像，后来才知道背面写的名字与她口袋里字条上的一样。",
+        "theme": "fiction",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "zh-342",
+        "text": "访客俯近一点读出了日期。就在那个时候，背面写的名字与她口袋里字条上的一样。",
+        "theme": "fiction",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "zh-343",
+        "text": "“你看到藏在闲置相框后面的一幅肖像了吗？”回到摄影师的阁楼时，我问了一句。",
+        "theme": "fiction",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "zh-344",
+        "text": "背面写的名字与她口袋里字条上的一样。请停一下，仔细找找藏在闲置相框后面的一幅肖像。",
+        "theme": "fiction",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "zh-345",
+        "text": "我们来到港口的值班室，先留意到摆在锁着的抽屉旁的一枚橡皮印章，后来才知道黎明以前潮水就要转向了。",
+        "theme": "fiction",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "zh-346",
+        "text": "值班员走到外面去找钥匙。就在那个时候，黎明以前潮水就要转向了。",
+        "theme": "fiction",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "zh-347",
+        "text": "“你看到摆在锁着的抽屉旁的一枚橡皮印章了吗？”回到港口的值班室时，我问了一句。",
+        "theme": "fiction",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "zh-348",
+        "text": "黎明以前潮水就要转向了。请停一下，仔细找找摆在锁着的抽屉旁的一枚橡皮印章。",
+        "theme": "fiction",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "zh-349",
+        "text": "我们来到楼上的房间，先留意到少了指针的一只时钟，后来才知道那扇门原来已经开了好几个小时。",
+        "theme": "fiction",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "zh-350",
+        "text": "阿雅把叠好的地图放到灯旁边。就在那个时候，那扇门原来已经开了好几个小时。",
+        "theme": "fiction",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "zh-351",
+        "text": "“你看到少了指针的一只时钟了吗？”回到楼上的房间时，我问了一句。",
+        "theme": "fiction",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "zh-352",
+        "text": "那扇门原来已经开了好几个小时。请停一下，仔细找找少了指针的一只时钟。",
+        "theme": "fiction",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "zh-353",
+        "text": "我们来到屋前的有顶长廊，先留意到被光滑石头压住的一封信，后来才知道最后一行是用铅笔写成的。",
+        "theme": "fiction",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "zh-354",
+        "text": "一条狗跟着送信人走上台阶。就在那个时候，最后一行是用铅笔写成的。",
+        "theme": "fiction",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "zh-355",
+        "text": "“你看到被光滑石头压住的一封信了吗？”回到屋前的有顶长廊时，我问了一句。",
+        "theme": "fiction",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "zh-356",
+        "text": "最后一行是用铅笔写成的。请停一下，仔细找找被光滑石头压住的一封信。",
+        "theme": "fiction",
+        "style": "expository",
+        "form": "scene-3"
+      },
+      {
+        "id": "zh-357",
+        "text": "我们来到用木板挡住门面的店铺，先留意到在正门上方渐渐褪色的几个字，后来才知道有人那天早晨刚扫过地面。",
+        "theme": "fiction",
+        "style": "story",
+        "form": "scene-0"
+      },
+      {
+        "id": "zh-358",
+        "text": "利奥从木板的缝里塞进一把钥匙。就在那个时候，有人那天早晨刚扫过地面。",
+        "theme": "fiction",
+        "style": "story",
+        "form": "scene-1"
+      },
+      {
+        "id": "zh-359",
+        "text": "“你看到在正门上方渐渐褪色的几个字了吗？”回到用木板挡住门面的店铺时，我问了一句。",
+        "theme": "fiction",
+        "style": "dialogue",
+        "form": "scene-2"
+      },
+      {
+        "id": "zh-360",
+        "text": "有人那天早晨刚扫过地面。请停一下，仔细找找在正门上方渐渐褪色的几个字。",
+        "theme": "fiction",
+        "style": "expository",
+        "form": "scene-3"
       }
     ]
   }

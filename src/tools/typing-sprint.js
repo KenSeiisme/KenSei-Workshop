@@ -255,7 +255,7 @@ $("#typing-start").addEventListener("click", async () => {
       ? await rpc("start_typing_test", { language: lang })
       : window.KenseiPractice?.text?.trim()
         ? { duration: 60, text: window.KenseiPractice.text, version: 1 }
-        : await practicePassage(lang, owner);
+        : await practicePassage(lang, owner, window.KenseiPractice?.style);
     if (actor() !== owner || token !== epoch) return;
     if ((ranked && session.duration !== 60) || typeof session.text !== "string")
       throw new Error("The test service returned an invalid session.");
