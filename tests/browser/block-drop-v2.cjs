@@ -82,12 +82,41 @@ const base = process.env.TEST_BASE_URL || "http://127.0.0.1:8769";
         configurable: true,
         value: { nickname: "Latency fixture" },
       });
+      let fixtureRoom = null;
       const client = {
         functions: {
           async invoke(_name, { body }) {
             window.__roomActions.push(body.action);
             await new Promise((resolve) => setTimeout(resolve, 500));
-            return { data: {} };
+            if (body.action === "create") {
+              fixtureRoom = {
+                id: "22222222-2222-4222-8222-222222222222",
+                status: "playing",
+                round: 1,
+                revision: 1,
+                seed: 7,
+                side: 0,
+                controller: true,
+                code: "4F12E0AA",
+                sequence: 0,
+                wins: [0, 0],
+                channel_key: "33333333-3333-4333-8333-333333333333",
+                start_at: new Date(Date.now() + 3000).toISOString(),
+                handling: [
+                  { das: 10, arr: 3, dcd: 0, sdf: 30 },
+                  { das: 10, arr: 3, dcd: 0, sdf: 30 },
+                ],
+                members: [
+                  { side: 0, nickname: "First", ready: false },
+                  { side: 1, nickname: "Second", ready: false },
+                ],
+              };
+            }
+            return {
+              data: fixtureRoom
+                ? { ...fixtureRoom, server_now: new Date().toISOString() }
+                : {},
+            };
           },
         },
         rpc: async () => ({ data: [], error: null }),
@@ -111,6 +140,14 @@ const base = process.env.TEST_BASE_URL || "http://127.0.0.1:8769";
       "read",
       "create",
     ]);
+    await page.waitForFunction(
+      () =>
+        window.__roomActions.filter((action) => action === "read").length >= 2,
+    );
+    assert(
+      !(await page.evaluate(() => window.__roomActions.includes("batch"))),
+    );
+    page.once("dialog", (dialog) => dialog.accept());
     await page.locator("#drop-versus-close").click();
     assert.deepEqual(errors, []);
     console.log(
