@@ -102,6 +102,37 @@ export function mountDropVersus(
     ""
   ).slice(0, 8);
   const stage = $("#drop-versus-stage");
+  const overlay = document.createElement("div");
+  overlay.className = "drop-versus-overlay";
+  overlay.hidden = true;
+  $(".drop-versus-own").append(overlay);
+  const panelNodes = [
+    "#drop-versus-status",
+    "#drop-versus-ready",
+    "#drop-versus-retry",
+    "#drop-versus-takeover",
+  ].map((selector) => {
+    const node = $(selector),
+      marker = document.createComment("battle panel anchor");
+    node.before(marker);
+    return { node, marker };
+  });
+  function placePanel() {
+    const shown =
+      !!room &&
+      (failed ||
+        !room.controller ||
+        ["paused", "between", "finished", "interrupted", "closed"].includes(
+          room.status,
+        ));
+    overlay.hidden = !shown;
+    for (const { node, marker } of panelNodes) {
+      if (shown) {
+        if (node.parentElement !== overlay) overlay.append(node);
+      } else if (node.parentElement !== marker.parentElement)
+        marker.after(node);
+    }
+  }
   const trigger = document.createElement("button");
   trigger.type = "button";
   trigger.className = "icon-button drop-versus-open";
@@ -155,10 +186,18 @@ export function mountDropVersus(
     $("#drop-versus-room").hidden = !room;
     stage.hidden =
       !room ||
-      !["playing", "paused", "between", "finished"].includes(room.status);
+      ![
+        "playing",
+        "paused",
+        "between",
+        "finished",
+        "interrupted",
+        "closed",
+      ].includes(room.status);
     for (const b of stage.querySelectorAll("[data-versus-input]"))
       b.disabled = !isLive() || failed;
     $("#drop-versus-pause").hidden = !isLive() || failed;
+    placePanel();
     if (!room) return;
     const names = labels();
     uiText(
@@ -514,6 +553,7 @@ export function mountDropVersus(
   }
 
   stage.addEventListener("keydown", (event) => {
+    if (event.target.closest("button,input,select,textarea,a")) return;
     if (event.isComposing || event.altKey || event.metaKey) return;
     if (event.code === "Escape") {
       event.preventDefault();
