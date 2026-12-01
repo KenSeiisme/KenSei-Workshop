@@ -1,4 +1,4 @@
-import { uiMsg, uiText, uiHtml } from "../site/ui.js";
+import { uiMsg, uiText, uiHtml, uiAttr } from "../site/ui.js";
 
 const modes = [
   [
@@ -48,7 +48,7 @@ export function mountDropModes(root, { select, versus, settings }) {
   const group = document.createElement("div");
   group.className = "drop-modes";
   group.setAttribute("role", "radiogroup");
-  group.setAttribute("aria-label", "Block Drop modes");
+  uiAttr(group, "aria-label", uiMsg("Block Drop modes"));
   const buttons = modes.map(([id, label, description, badge, icon], index) => {
     const button = document.createElement("button");
     button.type = "button";

@@ -194,7 +194,16 @@ function syncShell() {
         : undefined,
     localFallback: localFallbackAvailable,
     saveInfo: saved
-      ? `${rules(game, saved.data.difficulty).label} · ${uiDate(new Date(saved.updated_at), { dateStyle: "medium", timeStyle: "short" })} · Local only`
+      ? uiJoin([
+          uiFrom(rules(game, saved.data.difficulty).label),
+          " · ",
+          uiDate(new Date(saved.updated_at), {
+            dateStyle: "medium",
+            timeStyle: "short",
+          }),
+          " · ",
+          uiMsg("Local only"),
+        ])
       : "",
     busy,
     pending: !!pending,
