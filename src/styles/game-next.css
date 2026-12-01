@@ -895,3 +895,47 @@ html[data-game-effects="reduced"] .game-card[data-demo="playing"] .mini-drop {
     font-size: 13px;
   }
 }
+
+.drop-versus-overlay {
+  position: absolute;
+  z-index: 5;
+  inset: 30% 8% auto;
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid var(--accent);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 14px 40px #0005;
+  text-align: center;
+}
+.drop-versus-overlay[hidden] {
+  display: none;
+}
+.drop-versus-overlay p {
+  margin: 0;
+}
+.drop-versus-overlay button {
+  min-height: 44px;
+  width: 100%;
+}
+#drop-incoming {
+  appearance: none;
+  background: #f5a8c615;
+  border: 1px solid #f5a8c633;
+  border-radius: 3px;
+}
+#drop-incoming::-webkit-meter-bar {
+  background: #f5a8c615;
+  border: 0;
+  border-radius: 2px;
+  height: 8px;
+}
+#drop-incoming::-webkit-meter-optimum-value,
+#drop-incoming::-webkit-meter-suboptimum-value,
+#drop-incoming::-webkit-meter-even-less-good-value {
+  background: repeating-linear-gradient(90deg, #f5a8c6 0 7px, #211526 7px 9px);
+}
+#drop-incoming::-moz-meter-bar {
+  background: repeating-linear-gradient(90deg, #f5a8c6 0 7px, #211526 7px 9px);
+}
