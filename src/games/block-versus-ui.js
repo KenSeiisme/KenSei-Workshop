@@ -402,7 +402,10 @@ export function mountDropVersus(root, { getOptions, cover, paint, mini }) {
     }
     const confirmed = room.state?.tick || 0;
     const through = Math.min(ROUND_TICKS, confirmed + WINDOW);
-    if (tickAt() < through) return;
+    if (tickAt() < through) {
+      if (Date.now() - lastReadAt > 1500) read();
+      return;
+    }
     pending ||= {
       through,
       sequence: room.sequence + 1,
