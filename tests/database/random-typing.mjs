@@ -13,7 +13,7 @@ const files = (await fs.readdir("supabase/migrations")).sort();
 const migration = files.find((x) =>
   x.endsWith("_workshop_random_typing_sessions.sql"),
 );
-for (const file of files.filter((x) => x !== migration))
+for (const file of files.filter((x) => x < migration))
   await db.exec(await fs.readFile("supabase/migrations/" + file, "utf8"));
 const a = "11111111-1111-4111-8111-111111111111",
   b = "22222222-2222-4222-8222-222222222222";
@@ -28,7 +28,8 @@ const legacy = (
     [a],
   )
 ).rows[0].id;
-await db.exec(await fs.readFile("supabase/migrations/" + migration, "utf8"));
+for (const file of files.filter((x) => x >= migration))
+  await db.exec(await fs.readFile("supabase/migrations/" + file, "utf8"));
 async function as(id, fn) {
   await db.exec(
     `set role ${id ? "authenticated" : "anon"};select set_config('request.jwt.claim.sub','${id || ""}',false)`,
@@ -63,9 +64,20 @@ assert.equal(old.version, 1);
 const initialCount = (
   await db.query("select count(*)::int n from public.typing_results")
 ).rows[0].n;
+const bank = JSON.parse(
+  await fs.readFile("data/typing-sentences.json", "utf8"),
+);
 for (const lang of ["en", "zh"]) {
-  const starts = [];
-  for (let i = 0; i < 12; i++) {
+  const stored = (
+    await db.query(
+      "select sentence_pool from public.typing_passages where language=$1 and active",
+      [lang],
+    )
+  ).rows[0].sentence_pool;
+  assert.deepEqual(stored, bank.languages[lang]);
+  const starts = [],
+    openings = [];
+  for (let i = 0; i < 21; i++) {
     const session = await as(a, () => rpc("start_typing_test", [lang]));
     const saved = (
       await db.query("select * from public.typing_test_sessions where id=$1", [
@@ -74,8 +86,16 @@ for (const lang of ["en", "zh"]) {
     ).rows[0];
     assert.equal(saved.source_text, session.text);
     assert.equal(saved.version, 1);
-    assert.equal(saved.source_revision, 1);
-    assert(!starts.slice(-10).includes(saved.sentence_ids[0]));
+    assert.equal(saved.source_revision, 2);
+    assert(!starts.slice(-20).includes(saved.sentence_ids[0]));
+    const open = saved.sentence_ids.slice(0, 6);
+    assert(open.every((id) => !openings.slice(-3).flat().includes(id)));
+    assert.ok(
+      new Set(
+        open.map((id) => bank.languages[lang].find((s) => s.id === id)?.theme),
+      ).size >= 4,
+    );
+    openings.push(open);
     starts.push(saved.sentence_ids[0]);
     assert.equal(new Set(saved.sentence_ids).size, saved.sentence_ids.length);
     assert(session.text.length >= (lang === "en" ? 3000 : 1800));
@@ -119,6 +139,10 @@ for (const lang of ["en", "zh"]) {
       ),
     );
   }
+  await db.query(
+    "update public.typing_test_sessions set started_at=started_at-interval '1 hour' where language=$1",
+    [lang],
+  );
 }
 await as(a, () =>
   assert.rejects(
@@ -139,9 +163,9 @@ assert(!JSON.stringify(board).includes("sentence_ids"));
 assert.equal(
   (await db.query("select count(*)::int n from public.typing_results")).rows[0]
     .n,
-  initialCount + 22,
+  initialCount + 40,
 );
 await db.close();
 console.log(
-  "Random typing: 24 distinct sessions; snapshots, same-board legacy scores, permissions, timing, qualification and idempotent retries passed.",
+  "Random typing: 42 distinct sessions; snapshots, same-board legacy scores, permissions, timing, qualification and idempotent retries passed.",
 );

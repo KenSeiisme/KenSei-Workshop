@@ -6,10 +6,33 @@ const bank = JSON.parse(
   await fs.readFile("data/typing-sentences.json", "utf8"),
 );
 for (const lang of ["en", "zh"]) {
+  const sentences = bank.languages[lang];
+  assert.equal(sentences.length, 360);
+  assert.equal(new Set(sentences.map((row) => row.text)).size, 360);
+  assert.equal(new Set(sentences.map((row) => row.theme)).size, 6);
+  const byId = new Map(sentences.map((row) => [row.id, row]));
   const recent = [];
+  let openings = [];
   for (let i = 0; i < 80; i++) {
-    const result = composePassage(bank, lang, recent.slice(-10));
-    assert(!recent.slice(-10).includes(result.sentenceIds[0]));
+    const style = ["mixed", "story", "dialogue", "expository"][i % 4];
+    const result = composePassage(
+      bank,
+      lang,
+      recent.slice(-20),
+      style,
+      openings,
+    );
+    assert(!recent.slice(-20).includes(result.sentenceIds[0]));
+    const opening = result.sentenceIds.slice(0, 6);
+    assert(!opening.some((id) => openings.flat().includes(id)));
+    assert(new Set(opening.map((id) => byId.get(id).theme)).size >= 4);
+    if (style !== "mixed")
+      assert(
+        result.sentenceIds
+          .slice(6, 16)
+          .every((id) => byId.get(id).style === style),
+      );
+    openings = [opening, ...openings].slice(0, 3);
     recent.push(result.sentenceIds[0]);
     assert.equal(new Set(result.sentenceIds).size, result.sentenceIds.length);
     assert(result.text.length >= (lang === "en" ? 3000 : 1800));
