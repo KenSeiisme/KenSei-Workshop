@@ -1,2 +1,5 @@
 [functions.games-session]
 verify_jwt = true
+
+[functions.block-versus]
+verify_jwt = true

@@ -1,0 +1,250 @@
+{
+  "m_0708bfadf992": {
+    "en": "{0} / {1} lines",
+    "zh-Hant": "{0}／{1} 行"
+  },
+  "m_1e23316e1d2e": {
+    "en": "Invalid input batch.",
+    "zh-Hant": "操作資料無效。"
+  },
+  "m_1e48d75becdc": {
+    "en": "No ranked leaderboard for this mode and rules version.",
+    "zh-Hant": "此模式和規則版本沒有排行榜。"
+  },
+  "m_269400a3df37": {
+    "en": "Continue · v1",
+    "zh-Hant": "繼續 · v1"
+  },
+  "m_28d8ba0763f4": {
+    "en": "Invite a friend to play a casual best-of-three match.",
+    "zh-Hant": "邀請一位好友進行休閒對戰，先贏兩回合者獲勝。"
+  },
+  "m_2f04b5d5d1cb": {
+    "en": "120-second Score Attack",
+    "zh-Hant": "120 秒得分挑戰"
+  },
+  "m_2f0a9f9a09de": {
+    "en": "Starting in {0}…",
+    "zh-Hant": "{0} 秒後開始…"
+  },
+  "m_31daae4b401a": {
+    "en": "{0} won the round",
+    "zh-Hant": "{0} 贏得本回合"
+  },
+  "m_35ba72beb220": {
+    "en": "Ghost piece",
+    "zh-Hant": "落點預影"
+  },
+  "m_418bd3f062df": {
+    "en": "This room is private or unavailable.",
+    "zh-Hant": "無法進入這個私人房間。"
+  },
+  "m_41992ed40329": {
+    "en": "Classic / Sprint / Score Attack",
+    "zh-Hant": "經典／競速／得分挑戰"
+  },
+  "m_41f7fa44476b": {
+    "en": "Opponent board",
+    "zh-Hant": "對手棋盤"
+  },
+  "m_48c571b7969e": {
+    "en": "Restore default keys",
+    "zh-Hant": "還原預設鍵位"
+  },
+  "m_48f665bb7a04": {
+    "en": "Pause the match and close the room panel?",
+    "zh-Hant": "暫停對戰並關閉房間面板？"
+  },
+  "m_494ca78f7374": {
+    "en": "Custom",
+    "zh-Hant": "自訂"
+  },
+  "m_4e3a0c829f0d": {
+    "en": "This match changed. Refresh the room and retry.",
+    "zh-Hant": "對戰狀態已變更，請更新房間並重試。"
+  },
+  "m_529bf5c6fd4b": {
+    "en": "Invalid custom Block Drop rules.",
+    "zh-Hant": "自訂方塊規則無效。"
+  },
+  "m_553d5049d972": {
+    "en": "Control and handling changes apply to the next game.",
+    "zh-Hant": "鍵位與操作手感的變更會在下一局生效。"
+  },
+  "m_5aee50d0b706": {
+    "en": "SDF · soft drop multiplier",
+    "zh-Hant": "SDF · 軟降速度倍率"
+  },
+  "m_5f16bb67c712": {
+    "en": "ARR · repeat interval (ms)",
+    "zh-Hant": "ARR · 長按重複間隔（毫秒）"
+  },
+  "m_64e9558d463f": {
+    "en": "Change key bindings and handling in Game settings.",
+    "zh-Hant": "在遊戲設定中調整鍵位與操作手感。"
+  },
+  "m_721bc43669d4": {
+    "en": "Starting level",
+    "zh-Hant": "起始等級"
+  },
+  "m_761e5ff25aa4": {
+    "en": "The room is busy. Retry when connected.",
+    "zh-Hant": "房間忙碌，請在連線恢復後重試。"
+  },
+  "m_77898c136650": {
+    "en": "{0} combo · {1} back-to-back",
+    "zh-Hant": "{0} 連消 · {1} 次連續高難度消除"
+  },
+  "m_7d7bdc4ac4aa": {
+    "en": "{0} · {1} incoming",
+    "zh-Hant": "{0} · 待接收 {1} 行"
+  },
+  "m_81360cc11193": {
+    "en": "Four-line clear",
+    "zh-Hant": "四行消除"
+  },
+  "m_853a2f350c8d": {
+    "en": "Round drawn",
+    "zh-Hant": "本回合平手"
+  },
+  "m_8c5396905a04": {
+    "en": "DAS · repeat delay (ms)",
+    "zh-Hant": "DAS · 長按起始延遲（毫秒）"
+  },
+  "m_8c75941f1ddc": {
+    "en": "Lock delay (ms)",
+    "zh-Hant": "鎖定延遲（毫秒）"
+  },
+  "m_9583b2a0f702": {
+    "en": "{0} ready · {1} waiting",
+    "zh-Hant": "{0} 人已準備 · {1} 人尚未準備"
+  },
+  "m_96a4a7ef517d": {
+    "en": "Block Drop · Friend match",
+    "zh-Hant": "方塊下落 · 好友對戰"
+  },
+  "m_96e67dba2422": {
+    "en": "Invalid Block Drop handling.",
+    "zh-Hant": "方塊下落的操作設定無效。"
+  },
+  "m_975957551b2b": {
+    "en": "T-Spin",
+    "zh-Hant": "T 旋"
+  },
+  "m_98a1b57ce849": {
+    "en": "Your board",
+    "zh-Hant": "你的棋盤"
+  },
+  "m_a28dafc688a5": {
+    "en": "Time limit (seconds) · 0 disables",
+    "zh-Hant": "限時（秒）· 0 為關閉"
+  },
+  "m_a972619313f3": {
+    "en": "Rematch",
+    "zh-Hant": "再戰"
+  },
+  "m_a973c9b1680a": {
+    "en": "Match interrupted",
+    "zh-Hant": "對戰已中斷"
+  },
+  "m_afc257844ea7": {
+    "en": "Archive · v1",
+    "zh-Hant": "封存 · v1"
+  },
+  "m_b14aefda5e6a": {
+    "en": "Next pieces",
+    "zh-Hant": "預覽方塊數"
+  },
+  "m_b53d5b84d08a": {
+    "en": "Seed · blank for random",
+    "zh-Hant": "種子 · 留空則隨機"
+  },
+  "m_b71a1b014e7a": {
+    "en": "{0} {1}–{2} {3}",
+    "zh-Hant": "{0} {1}–{2} {3}"
+  },
+  "m_b7b11f10e8cc": {
+    "en": "Online play is temporarily unavailable.",
+    "zh-Hant": "線上對戰暫時無法使用。"
+  },
+  "m_b9378c00f9db": {
+    "en": "Confirming…",
+    "zh-Hant": "確認中…"
+  },
+  "m_bae2c109618f": {
+    "en": "T-Spin Mini",
+    "zh-Hant": "迷你 T 旋"
+  },
+  "m_bd9205e5f5e2": {
+    "en": "{0} pieces · {1} PPS",
+    "zh-Hant": "{0} 塊 · 每秒 {1} 塊"
+  },
+  "m_bffc9959fbf6": {
+    "en": "{0} won the match",
+    "zh-Hant": "{0} 贏得對戰"
+  },
+  "m_c033cc368134": {
+    "en": "Leave and concede this match?",
+    "zh-Hant": "離開並認輸？"
+  },
+  "m_c11890371427": {
+    "en": "Connection interrupted. Reconnecting…",
+    "zh-Hant": "連線中斷，正在重新連線…"
+  },
+  "m_c36cd319c2af": {
+    "en": "Play a friend online",
+    "zh-Hant": "與好友線上對戰"
+  },
+  "m_c601dc86d88c": {
+    "en": "Custom rules",
+    "zh-Hant": "自訂規則"
+  },
+  "m_c72d95dff9b3": {
+    "en": "DCD · repeat cut delay (ms)",
+    "zh-Hant": "DCD · 重置長按延遲（毫秒）"
+  },
+  "m_c8fa76c12f58": {
+    "en": "Press a new key",
+    "zh-Hant": "按下新按鍵"
+  },
+  "m_cd4f39cbf0c7": {
+    "en": "Perfect Clear",
+    "zh-Hant": "全消"
+  },
+  "m_cffb26b0098b": {
+    "en": "Rotate 180°",
+    "zh-Hant": "旋轉 180°"
+  },
+  "m_d492119ee57e": {
+    "en": "Waiting for a player",
+    "zh-Hant": "等待玩家"
+  },
+  "m_dc00754e017d": {
+    "en": "Match finished",
+    "zh-Hant": "對戰已結束"
+  },
+  "m_dc8a24c0cbdb": {
+    "en": "Key already assigned. Press another.",
+    "zh-Hant": "此鍵已綁定，請改按其他鍵。"
+  },
+  "m_ddd5ad6f6ef1": {
+    "en": "This room is controlled from another tab.",
+    "zh-Hant": "此房間由另一個分頁控制。"
+  },
+  "m_df7370a06de7": {
+    "en": "Line target · 0 disables",
+    "zh-Hant": "消除行數目標 · 0 為關閉"
+  },
+  "m_ed342720ca6a": {
+    "en": "Gravity interval (ms) · 0 disables",
+    "zh-Hant": "自然下落間隔（毫秒）· 0 為關閉"
+  },
+  "m_eda41932a1db": {
+    "en": "Keys / touch / friend match",
+    "zh-Hant": "鍵盤／觸控／好友對戰"
+  },
+  "m_fbb874a41d52": {
+    "en": "{0} seconds left",
+    "zh-Hant": "剩餘 {0} 秒"
+  }
+}

@@ -501,3 +501,101 @@ html[data-game-effects="reduced"] .game-card[data-demo="playing"] .mini-drop {
     transform: translate(-64px, 35px);
   }
 }
+
+.drop-settings {
+  display: grid;
+  gap: 12px;
+  margin-block: 12px;
+}
+.drop-settings-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 148px), 1fr));
+  gap: 8px;
+}
+.drop-settings-grid[hidden] {
+  display: none;
+}
+.drop-settings label {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+}
+.drop-settings :is(button, input:not([type="checkbox"])) {
+  min-height: 44px;
+}
+.drop-settings-grid fieldset {
+  min-width: 0;
+}
+.drop-award {
+  color: var(--game-accent, var(--accent));
+  margin-block: 0;
+}
+.drop-award:empty {
+  display: none;
+}
+.drop-versus-dialog {
+  width: min(100% - 20px, 720px);
+  max-height: 92dvh;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface, var(--bg));
+  padding: clamp(12px, 3vw, 24px);
+}
+.drop-versus-dialog::backdrop {
+  background: #130c20b3;
+}
+.drop-versus-heading {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: center;
+}
+.drop-versus-stage:not([hidden]) {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.drop-versus-stage canvas {
+  display: block;
+  width: min(100%, 240px, 34dvh);
+  height: auto;
+  margin-inline: auto;
+  border-radius: 7px;
+}
+#drop-versus-touch {
+  grid-column: 1/-1;
+  width: 100%;
+}
+#drop-versus-touch button {
+  min-height: 44px;
+  touch-action: none;
+}
+.drop-versus-open {
+  width: 44px;
+  min-height: 44px;
+  flex: 0 0 44px;
+}
+
+.drop-versus-pieces {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: start;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+#versus-next,
+#versus-hold {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+  gap: 4px;
+}
+.drop-versus-pieces .drop-mini {
+  width: clamp(21px, 7vw, 32px);
+  height: clamp(21px, 7vw, 32px);
+}
+#versus-time {
+  margin-inline-start: auto;
+  font-variant-numeric: tabular-nums;
+}

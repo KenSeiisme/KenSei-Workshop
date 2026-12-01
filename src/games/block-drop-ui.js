@@ -4,12 +4,13 @@ import {
   ghost,
   clearInput,
 } from "./block-drop-engine.js";
+import { defaultKeys } from "./block-drop-settings.js";
 import { patchMarkup } from "./dom.js";
 import {
   animateElement as animate,
   effectsMode as effectiveEffects,
 } from "./effects.js";
-import { uiMsg, uiText, uiHtml } from "../site/ui.js";
+import { uiMsg, uiText, uiHtml, uiJoin } from "../site/ui.js";
 
 const COLORS = [
   "#83e9f0",
@@ -20,39 +21,40 @@ const COLORS = [
   "#d7b4f2",
   "#f5a8c6",
 ];
-const KEYS = {
-  ArrowLeft: "left",
-  a: "left",
-  ArrowRight: "right",
-  d: "right",
-  ArrowDown: "down",
-  s: "down",
-  ArrowUp: "cw",
-  x: "cw",
-  z: "ccw",
-  " ": "hard",
-  c: "hold",
-  Shift: "hold",
-};
 export function createDropUI(ctx) {
   let boardNode,
     canvasFailed = false,
     lastMoves = -1;
-  const held = new Set();
+  const held = new Map();
   const playing = () => ctx.isRunning() && ctx.getState()?.status === "playing";
   function send(input) {
     if (!playing()) return false;
     return ctx.act({ type: "drop-input", input, tick: ctx.getState().ticks });
   }
-  function press(input) {
-    if (["left", "right", "down"].includes(input)) {
-      if (held.has(input)) return;
-      if (send(input + "-down")) held.add(input);
-    } else send(input);
+  function press(input, source) {
+    if (input === "pause") return ctx.pause();
+    if (input === "restart") return ctx.restart();
+    if (!["left", "right", "down"].includes(input)) {
+      send(input);
+      return;
+    }
+    const current = held.get(input);
+    if (current) {
+      current.add(source);
+      return;
+    }
+    if (send(input + "-down")) held.set(input, new Set([source]));
   }
-  function release(input) {
-    if (!held.delete(input)) return;
-    send(input + "-up");
+  function release(source) {
+    for (const [input, sources] of held) {
+      if (!sources.delete(source) || sources.size) continue;
+      held.delete(input);
+      send(input + "-up");
+    }
+  }
+  function clear() {
+    for (const source of [...held.values()].flatMap((s) => [...s]))
+      release(source);
   }
   function mini(id) {
     if (id === null || id === undefined)
@@ -87,10 +89,12 @@ export function createDropUI(ctx) {
       if (y < 0) return;
       const px = x * cell + 2,
         py = y * cell + 2;
-      g.fillStyle = outline ? COLORS[id] + "19" : COLORS[id];
+      g.fillStyle = outline
+        ? (COLORS[id] || "#a395aa") + "19"
+        : COLORS[id] || "#a395aa";
       g.fillRect(px, py, 20, 20);
       if (outline) {
-        g.strokeStyle = COLORS[id] + "99";
+        g.strokeStyle = (COLORS[id] || "#a395aa") + "99";
         g.strokeRect(px + 0.5, py + 0.5, 19, 19);
       } else {
         g.fillStyle = "#ffffff45";
@@ -105,7 +109,8 @@ export function createDropUI(ctx) {
         if (id) tile(x, y, id - 1);
       }
     if (s.status === "playing") {
-      for (const [x, y] of ghost(s)) tile(x, y, s.piece.id, true);
+      if (s.config?.ghost !== false)
+        for (const [x, y] of ghost(s)) tile(x, y, s.piece.id, true);
       for (const [x, y] of occupied(s)) tile(x, y, s.piece.id);
     }
     return true;
@@ -117,7 +122,7 @@ export function createDropUI(ctx) {
     if (!board.querySelector(".drop-canvas")) {
       patchMarkup(
         board,
-        uiHtml`<div class="drop-stage"><aside class="drop-hold"><h3>Hold <kbd>C</kbd></h3><div id="drop-hold-piece"></div><p id="drop-hold-note"></p></aside><div class="drop-well"><canvas class="drop-canvas" width="240" height="480" role="img" aria-label="Block Drop, ten columns and twenty rows"></canvas><div class="drop-clear-effects" aria-hidden="true"></div></div><aside class="drop-next"><h3>Next</h3><div id="drop-next-pieces"></div><dl><dt>Lines</dt><dd id="drop-lines">0</dd><dt>Level</dt><dd id="drop-level">1</dd></dl></aside></div><p class="drop-target" id="drop-target"></p><div class="drop-touch" role="group" aria-label="Block Drop controls"><button type="button" data-drop-input="hold" aria-label="Hold piece">Hold</button><button type="button" data-drop-input="ccw" aria-label="Rotate counterclockwise">↶</button><button type="button" data-drop-input="cw" aria-label="Rotate clockwise">↷</button><button type="button" data-drop-input="left" aria-label="Move piece left">←</button><button type="button" data-drop-input="down" aria-label="Soft drop">↓</button><button type="button" data-drop-input="right" aria-label="Move piece right">→</button><button type="button" data-drop-input="hard" aria-label="Hard drop">Drop ⤓</button></div><p class="arcade-control-note">← → move · ↑ / X / Z rotate · ↓ soft drop · Space drop · C / Shift hold</p>`,
+        uiHtml`<div class="drop-stage"><aside class="drop-hold"><h3>Hold</h3><div id="drop-hold-piece"></div><p id="drop-hold-note"></p></aside><div class="drop-well"><canvas class="drop-canvas" width="240" height="480" role="img" aria-label="Block Drop, ten columns and twenty rows"></canvas><div class="drop-clear-effects" aria-hidden="true"></div></div><aside class="drop-next"><h3>Next</h3><div id="drop-next-pieces"></div><dl><dt>Lines</dt><dd id="drop-lines">0</dd><dt>Level</dt><dd id="drop-level">1</dd></dl></aside></div><p class="drop-target" id="drop-target"></p><p class="drop-award" id="drop-award"></p><div class="drop-touch" role="group" aria-label="Block Drop controls"><button type="button" data-drop-input="hold" aria-label="Hold piece">Hold</button><button type="button" data-drop-input="ccw" aria-label="Rotate counterclockwise">↶</button><button type="button" data-drop-input="cw" aria-label="Rotate clockwise">↷</button><button type="button" data-drop-input="flip" aria-label="Rotate 180°">↔</button><button type="button" data-drop-input="left" aria-label="Move piece left">←</button><button type="button" data-drop-input="down" aria-label="Soft drop">↓</button><button type="button" data-drop-input="right" aria-label="Move piece right">→</button><button type="button" data-drop-input="hard" aria-label="Hard drop">Drop ⤓</button></div><p class="arcade-control-note">Change key bindings and handling in Game settings.</p>`,
       );
     }
     const canvas = board.querySelector(".drop-canvas");
@@ -134,14 +139,15 @@ export function createDropUI(ctx) {
     }
     const hold = board.querySelector("#drop-hold-piece"),
       next = board.querySelector("#drop-next-pieces");
+    const upcoming = s.queue.slice(0, s.config?.next ?? 3);
     const holdSignature = String(s.hold),
-      nextSignature = s.queue.slice(0, 3).join();
+      nextSignature = upcoming.join();
     if (hold.dataset.signature !== holdSignature) {
       hold.innerHTML = mini(s.hold);
       hold.dataset.signature = holdSignature;
     }
     if (next.dataset.signature !== nextSignature) {
-      next.innerHTML = s.queue.slice(0, 3).map(mini).join("");
+      next.innerHTML = upcoming.map(mini).join("");
       next.dataset.signature = nextSignature;
     }
     uiText(
@@ -150,14 +156,54 @@ export function createDropUI(ctx) {
     );
     uiText(board.querySelector("#drop-lines"), s.lines);
     uiText(board.querySelector("#drop-level"), s.level);
+    const pps = ((s.moves * 60) / Math.max(s.ticks, 60)).toFixed(2);
+    const labels = [];
+    if (s.config?.seconds)
+      labels.push(
+        uiMsg("{0} seconds left", [
+          Math.max(0, Math.ceil(s.config.seconds - s.ticks / 60)),
+        ]),
+      );
+    if (s.config?.lines || s.difficulty === "sprint") {
+      const goal = s.config?.lines || 40;
+      labels.push(uiMsg("{0} / {1} lines", [Math.min(s.lines, goal), goal]));
+    }
+    labels.push(uiMsg("{0} pieces · {1} PPS", [s.moves, pps]));
     uiText(
       board.querySelector("#drop-target"),
-      s.difficulty === "sprint"
-        ? uiMsg("{0} / 40 lines · finish to rank", [Math.min(s.lines, 40)])
-        : uiMsg("Classic · {0} pieces placed", [s.moves]),
+      uiJoin(
+        labels.flatMap((label, index) => (index ? [" · ", label] : [label])),
+      ),
     );
-    for (const b of board.querySelectorAll("[data-drop-input]"))
-      b.disabled = !playing() || (b.dataset.dropInput === "hold" && s.holdUsed);
+    const award = s.lastAward;
+    const result = award?.perfect
+      ? uiMsg("Perfect Clear")
+      : award?.kind === "full"
+        ? uiMsg("T-Spin")
+        : award?.kind === "mini"
+          ? uiMsg("T-Spin Mini")
+          : award?.lines === 4
+            ? uiMsg("Four-line clear")
+            : "";
+    const feedback = award?.lines
+      ? uiMsg("{0} combo · {1} back-to-back", [
+          Math.max(0, award.combo),
+          award.chain,
+        ])
+      : "";
+    uiText(
+      board.querySelector("#drop-award"),
+      result && feedback
+        ? uiMsg("{0} · {1}", [result, feedback])
+        : result || feedback,
+    );
+    for (const b of board.querySelectorAll("[data-drop-input]")) {
+      b.hidden = b.dataset.dropInput === "flip" && s.version < 2;
+      b.disabled =
+        !playing() ||
+        (b.dataset.dropInput === "hold" &&
+          (s.holdUsed || s.config?.hold === false));
+    }
     if (
       lastMoves !== -1 &&
       s.moves !== lastMoves &&
@@ -188,10 +234,16 @@ export function createDropUI(ctx) {
     return true;
   }
   function handleKey(e) {
-    const input = KEYS[e.key] || KEYS[e.key.toLowerCase()];
-    if (!input) return false;
+    const keys = ctx.dropKeys?.() ?? defaultKeys;
+    const input = Object.keys(keys).find((key) => keys[key].includes(e.code));
+    if (
+      !input ||
+      (input === "flip" && ctx.getState()?.version < 2) ||
+      (!playing() && input !== "restart")
+    )
+      return false;
     e.preventDefault();
-    if (!e.repeat) press(input);
+    if (!e.repeat) press(input, e.code);
     return true;
   }
   function bind(board) {
@@ -201,32 +253,22 @@ export function createDropUI(ctx) {
       e.preventDefault();
       board.focus({ preventScroll: true });
       b.setPointerCapture(e.pointerId);
-      press(b.dataset.dropInput);
+      press(b.dataset.dropInput, e.pointerId);
     });
     for (const event of ["pointerup", "pointercancel", "lostpointercapture"])
-      board.addEventListener(event, (e) => {
-        const b = e.target.closest("[data-drop-input]");
-        if (b) release(b.dataset.dropInput);
-      });
-    // 按钮也允许键盘和辅助技术触发；真实指针由 pointerdown 处理。
+      board.addEventListener(event, (e) => release(e.pointerId));
     board.addEventListener("click", (e) => {
       const b = e.target.closest("[data-drop-input]");
       if (b && e.detail === 0) {
-        press(b.dataset.dropInput);
-        release(b.dataset.dropInput);
+        press(b.dataset.dropInput, "click");
+        release("click");
       }
     });
-    window.addEventListener("keyup", (e) => {
-      const input = KEYS[e.key] || KEYS[e.key.toLowerCase()];
-      if (input) release(input);
-    });
+    window.addEventListener("keyup", (e) => release(e.code));
     board.addEventListener("focusout", (e) => {
-      if (!board.contains(e.relatedTarget))
-        for (const input of [...held]) release(input);
+      if (!board.contains(e.relatedTarget)) clear();
     });
-    window.addEventListener("blur", () => {
-      for (const input of [...held]) release(input);
-    });
+    window.addEventListener("blur", clear);
   }
   function stop() {
     held.clear();
@@ -235,6 +277,8 @@ export function createDropUI(ctx) {
     boardNode?.querySelector(".drop-clear-effects")?.replaceChildren();
   }
   return {
+    paint,
+    mini,
     render,
     handleKey,
     handleClick: () => false,

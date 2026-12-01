@@ -58,6 +58,30 @@ export function mountLeaderboard(root, game, formatResult) {
   async function refresh() {
     const selected = selection();
     if (!selected.difficulty || disposed) return;
+    if (
+      game === "block-drop" &&
+      (["practice", "custom"].includes(selected.difficulty) ||
+        (selected.difficulty === "score" && selected.version === "1"))
+    ) {
+      ++requestId;
+      loadedKey = "";
+      data = null;
+      paintPodium(podium, []);
+      patchMarkup(remainder, "");
+      uiText($("#game-my-rank"), "");
+      uiText(
+        note,
+        uiMsg("No ranked leaderboard for this mode and rules version."),
+      );
+      uiText(
+        $("#game-board-difficulty"),
+        uiFrom(rules(game, selected.difficulty).label),
+      );
+      more.hidden = true;
+      refreshButton.disabled = true;
+      panel.dataset.rankState = "empty";
+      return;
+    }
     const id = ++requestId,
       key = keyOf(selected);
     if (key !== loadedKey) {
@@ -114,7 +138,11 @@ export function mountLeaderboard(root, game, formatResult) {
       if (error) throw error;
       if (!Array.isArray(result?.top))
         throw Error("Invalid leaderboard response.");
-      if (retiredArcade(game) && result.version !== gameVersion(game)) {
+      if (
+        (retiredArcade(game) ||
+          (game === "block-drop" && selected.version === "current")) &&
+        result.version !== gameVersion(game)
+      ) {
         if (!data?.top.length) panel.dataset.rankState = "pending";
         uiText(note, uiMsg("The new leaderboard is being prepared."));
         return;

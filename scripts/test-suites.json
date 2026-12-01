@@ -10,6 +10,7 @@
     ["tests/browser/tools-workflows.cjs"],
     ["tests/browser/sixth-media.cjs"],
     ["tests/browser/game-hub.cjs"],
+    ["tests/browser/block-drop-v2.cjs"],
     ["tests/browser/whiteboard-canvas.cjs"],
     ["tests/browser/navigation-recovery.cjs"],
     ["tests/browser/handoff-recovery.cjs"],
@@ -125,6 +126,9 @@
   ],
   "arcade-next": [
     ["tests/unit/block-drop.mjs"],
+    ["tests/unit/block-drop-v2.mjs"],
+    ["tests/database/block-versus.mjs"],
+    ["tests/browser/block-drop-v2.cjs"],
     ["tests/unit/pong.mjs"],
     ["tests/unit/block-drop-edge.mjs"],
     ["tests/database/arcade-achievements.mjs"],

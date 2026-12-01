@@ -112,8 +112,8 @@ DETAILS = {
     "block-drop": (
         "11",
         "Find your stack rhythm.",
-        "Classic / 40-line Sprint",
-        "Keys / touch buttons",
+        "Classic / Sprint / Score Attack",
+        "Keys / touch / friend match",
     ),
     "pong": (
         "12",
@@ -373,14 +373,14 @@ def play_modes(game):
     modes = ["solo"] if slug != "pong" else []
     if game["category"] == "Board":
         modes.append("local")
-    if slug in ("pong", "go", "chess", "xiangqi"):
+    if slug in ("pong", "go", "chess", "xiangqi", "block-drop"):
         modes.append("online")
     return modes
 
 
 def play_tags(game):
     modes = ["Solo"] if game["slug"] != "pong" else []
-    if game["category"] == "Board" or game["slug"] == "pong":
+    if game["category"] == "Board" or game["slug"] in ("pong", "block-drop"):
         modes.append("Multiplayer")
     return "".join(f"<span>{label}</span>" for label in [*modes, category(game)])
 
@@ -498,7 +498,8 @@ def game_page(game):
     )
     undo = (
         f'<button class="button secondary" id="game-undo" disabled>{"Undo turn" if private_only else "Undo one move"}</button>'
-        if slug in ("2048", "sudoku", "nonogram", "connect-four", "reversi")
+        if slug
+        in ("2048", "sudoku", "nonogram", "connect-four", "reversi", "block-drop")
         else ""
     )
     return render_template(
@@ -536,13 +537,13 @@ def game_page(game):
         public_hidden="hidden" if private_only else "",
         milestones=milestones,
         board_info=board_info,
-        archive_hidden="hidden",
+        archive_hidden="" if slug == "block-drop" else "hidden",
         leaderboard=(
             ""
             if private_only
             else render_template(
                 "games/leaderboard.html",
-                archive_hidden="hidden",
+                archive_hidden="" if slug == "block-drop" else "hidden",
             )
         ),
         help_text=HELP[slug],
