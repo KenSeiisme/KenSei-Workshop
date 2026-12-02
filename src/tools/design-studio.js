@@ -239,7 +239,7 @@ function renderLayers() {
       ?.focus({ preventScroll: true });
 }
 function renderProperties(e) {
-  if (inspector.dataset.layer === e?.id && !loading) {
+  if (inspector.dataset.layer === e?.id) {
     for (const n of inspector.querySelectorAll("[data-design-prop]")) {
       const k = n.dataset.designProp;
       if (n !== document.activeElement) {

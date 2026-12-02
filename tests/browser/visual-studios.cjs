@@ -109,9 +109,36 @@ const output = path.resolve(
     await page.locator("[data-design-layer]").first().click();
     assert(Number(await xProp.inputValue()) > 80);
     await page.fill("#design-name", "Poster QA");
+    await page.evaluate(() => {
+      window.__designPropertyNode = document.querySelector(
+        '[data-design-prop="x"]',
+      );
+      const original = KenseiWorkspace.saveItem;
+      KenseiWorkspace.saveItem = async (...args) => {
+        await new Promise((resolve) => {
+          window.__finishDesignSave = resolve;
+        });
+        KenseiWorkspace.saveItem = original;
+        return original(...args);
+      };
+    });
     await page
       .getByRole("button", { name: "Save design", exact: true })
       .click();
+    await page.waitForFunction(() => !!window.__finishDesignSave);
+    await page.evaluate(() => KenseiI18n.setLocale("zh-Hant"));
+    assert.equal(
+      await page.evaluate(
+        () =>
+          window.__designPropertyNode ===
+          document.querySelector('[data-design-prop="x"]'),
+      ),
+      true,
+    );
+    await page.evaluate(() => {
+      window.__finishDesignSave();
+    });
+    await page.evaluate(() => KenseiI18n.setLocale("en"));
     await page
       .getByText("Design saved on this device.", { exact: true })
       .waitFor();
