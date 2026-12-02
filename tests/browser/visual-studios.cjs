@@ -80,6 +80,34 @@ const output = path.resolve(
     await page.waitForFunction(
       () => document.querySelectorAll("[data-design-layer]").length === 2,
     );
+    const xProp = page.locator('[data-design-prop="x"]'),
+      yProp = page.locator('[data-design-prop="y"]');
+    await xProp.fill("80");
+    await xProp.press("Tab");
+    await yProp.fill("90");
+    await yProp.press("Tab");
+    assert.equal(await xProp.inputValue(), "80");
+    assert.equal(await yProp.inputValue(), "90");
+    await page.getByLabel("Lock layer", { exact: true }).check();
+    assert.equal(await xProp.isDisabled(), true);
+    await page.getByLabel("Lock layer", { exact: true }).uncheck();
+    const board = page.locator("#design-canvas");
+    await board.scrollIntoViewIfNeeded();
+    const bounds = await board.boundingBox();
+    const cx = bounds.x + (bounds.width * 458) / 1080,
+      cy = bounds.y + (bounds.height * 279) / 1080;
+    await page.mouse.move(cx, cy);
+    await page.mouse.down();
+    await page.mouse.move(cx + 20, cy + 10, { steps: 3 });
+    await page.mouse.up();
+    assert(Number(await xProp.inputValue()) > 80);
+    assert(Number(await yProp.inputValue()) > 90);
+    await page.getByRole("button", { name: "Undo", exact: true }).click();
+    await page.locator("[data-design-layer]").first().click();
+    assert.equal(await xProp.inputValue(), "80");
+    await page.getByRole("button", { name: "Redo", exact: true }).click();
+    await page.locator("[data-design-layer]").first().click();
+    assert(Number(await xProp.inputValue()) > 80);
     await page.fill("#design-name", "Poster QA");
     await page
       .getByRole("button", { name: "Save design", exact: true })
@@ -265,6 +293,9 @@ const output = path.resolve(
       page.getByRole("button", { name: "Download PNG", exact: true }).click(),
     );
     assert.deepEqual(pngSize(graphPNG), [2000, 1250]);
+    const recoveryBefore = await page.evaluate(() =>
+      localStorage.getItem("kensei-design-layout-v1:guest"),
+    );
     const incoming = context.waitForEvent("page");
     await page
       .locator(".handoff-controls")
@@ -275,6 +306,12 @@ const output = path.resolve(
       () => document.querySelectorAll("[data-design-layer]").length === 1,
     );
     assert.equal(await receiver.locator("#design-canvas").count(), 1);
+    assert.equal(
+      await receiver.evaluate(() =>
+        localStorage.getItem("kensei-design-layout-v1:guest"),
+      ),
+      recoveryBefore,
+    );
     await receiver.close();
     await page
       .getByLabel("Function expression", { exact: true })

@@ -786,5 +786,13 @@
   "m_3fadef6a392c": {
     "en": "Design Studio saves layout, text and image-slot names only. Images stay in this tab and must be selected again after reopening. Graph and chart recipes save expressions, column mappings and display settings, not sampled data or query results. Design account saves are manual; local layout recovery is separated by identity.",
     "zh-Hant": "視覺設計只儲存版面、文字與圖片槽位名稱。圖片留在此分頁，重新開啟後需重新選取。函數與圖表配方僅保存運算式、欄位映射及顯示設定，不包含取樣資料或查詢結果。設計儲存至帳號需手動操作；本機版面恢復副本按身份隔離。"
+  },
+  "m_9d12a9d04763": {
+    "en": "Received content stays in this tab until you save the layout.",
+    "zh-Hant": "收到的內容留在此分頁，直到你手動儲存版面。"
+  },
+  "m_becceaa72115": {
+    "en": "Chart columns must have unique names. Rename duplicated columns first.",
+    "zh-Hant": "圖表欄位名稱必須唯一，請先為重複的欄位重新命名。"
   }
 }

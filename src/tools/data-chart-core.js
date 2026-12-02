@@ -23,8 +23,10 @@ function numeric(value, convert) {
     if (Number.isFinite(value)) return value;
     return null;
   }
-  if (!convert || typeof value !== "string")
+  if (!convert && typeof value === "string")
     throw Error("Enable numeric conversion for the selected text columns.");
+  if (typeof value !== "string")
+    throw Error("A selected numeric column contains a non-numeric value.");
   const trimmed = value.trim();
   if (
     !/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(trimmed) ||
@@ -40,6 +42,10 @@ export function dataChart(table, raw) {
   if (table.rows.length > 10000)
     throw Error(
       "Charts support up to 10,000 points. Filter or aggregate the data first.",
+    );
+  if (new Set(table.headers).size !== table.headers.length)
+    throw Error(
+      "Chart columns must have unique names. Rename duplicated columns first.",
     );
   const xIndex = table.headers.indexOf(s.xColumn),
     yIndex = table.headers.indexOf(s.yColumn);

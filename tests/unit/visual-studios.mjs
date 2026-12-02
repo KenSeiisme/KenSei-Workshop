@@ -139,6 +139,14 @@ assert.equal(table.rows[0][0], "001");
 assert.throws(
   () =>
     dataChart(
+      { headers: ["value", "value"], rows: [[1, 2]] },
+      { xColumn: "value", yColumn: "value" },
+    ),
+  /unique names/,
+);
+assert.throws(
+  () =>
+    dataChart(
       { ...table, rows: Array(10001).fill(["1", "2"]) },
       { xColumn: "code", yColumn: "value", numeric: true },
     ),

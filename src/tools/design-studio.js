@@ -106,6 +106,7 @@ let relinkId = null;
 const key = () => "kensei-design-layout-v1:" + owner;
 const snapshot = () => JSON.stringify(validateDesign(scene));
 function recover() {
+  if (window.KenseiTemporaryHandoff) return null;
   try {
     localStorage.setItem(
       key(),
@@ -135,9 +136,11 @@ function changed(before = snapshot()) {
   uiText(
     note,
     uiMsg(
-      recovered
-        ? "Unsaved changes · layout recovery is local. Images stay in this tab."
-        : "Local recovery could not be saved. Download a JSON backup.",
+      recovered === null
+        ? "Received content stays in this tab until you save the layout."
+        : recovered
+          ? "Unsaved changes · layout recovery is local. Images stay in this tab."
+          : "Local recovery could not be saved. Download a JSON backup.",
     ),
   );
 }
@@ -509,6 +512,7 @@ function syncControls() {
 }
 function useDesign(data, id = null, updated = null) {
   const next = validateDesign(data.design || data);
+  window.KenseiTemporaryHandoff = false;
   scene = next;
   current = id;
   revision = updated;
@@ -550,6 +554,8 @@ async function save(asNew) {
     if (saveOwner !== owner) return;
     current = item.id;
     revision = item.updated_at;
+    window.KenseiTemporaryHandoff = false;
+    recover();
     if (token === generation) dirty = false;
     refresh();
     uiText(
