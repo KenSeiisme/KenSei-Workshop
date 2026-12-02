@@ -30,7 +30,8 @@ const errors = {
   ),
 };
 let busy = false,
-  gen = 0;
+  gen = 0,
+  refreshQueued = false;
 const txt = (el, msg) => {
   uiText(el, msg);
   return el;
@@ -89,6 +90,10 @@ async function run(fn) {
     busy = false;
     root.removeAttribute("aria-busy");
     for (const b of panel.querySelectorAll("button")) b.disabled = false;
+    if (refreshQueued) {
+      refreshQueued = false;
+      void refresh();
+    }
   }
 }
 function line(name, caption) {
@@ -358,7 +363,9 @@ const timer = setInterval(() => {
   if (id !== seen && window.KenseiWorkspace?.client) {
     seen = id;
     gen++;
-    void refresh();
+    panel.replaceChildren();
+    if (busy) refreshQueued = true;
+    else void refresh();
   }
 }, 500);
 window.addEventListener("pagehide", () => clearInterval(timer), { once: true });
