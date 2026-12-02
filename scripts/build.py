@@ -450,6 +450,16 @@ pages["auth/callback"] = (
     render_template("pages/auth-callback.html"),
     "Workspace",
 )
+pages["projects/kensei-studio/account"] = (
+    "My KenSei Studio",
+    render_template("pages/studio-account.html"),
+    "Projects",
+)
+pages["projects/kensei-studio/admin"] = (
+    "Studio authorization management",
+    render_template("pages/studio-admin.html"),
+    "Projects",
+)
 pages["privacy"] = ("Privacy", render_template("pages/privacy.html"), "Privacy")
 pages["404"] = ("Page not found", render_template("pages/404.html"), "Home")
 credits = json.loads((SOURCE / "vendor/credits.json").read_text(encoding="utf-8"))

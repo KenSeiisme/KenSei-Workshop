@@ -1,0 +1,381 @@
+// Account tokens stay in the browser. Desktop credentials are installation-bound.
+const ORIGINS = new Set(["https://kensei-workshop.vercel.app"]);
+const UUID =
+  /^[a-f0-9]{8}-[a-f0-9]{4}-[1-5][a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i;
+const B64 = /^[A-Za-z0-9_-]+$/;
+const encoder = new TextEncoder();
+export const b64 = (data: Uint8Array) =>
+  btoa(String.fromCharCode(...data))
+    .replaceAll("+", "-")
+    .replaceAll("/", "_")
+    .replace(/=+$/, "");
+export const unb64 = (value: string) =>
+  Uint8Array.from(atob(value.replaceAll("-", "+").replaceAll("_", "/")), (c) =>
+    c.charCodeAt(0),
+  );
+export const hash = async (value: string) =>
+  Array.from(
+    new Uint8Array(
+      await crypto.subtle.digest("SHA-256", encoder.encode(value)),
+    ),
+    (v) => v.toString(16).padStart(2, "0"),
+  ).join("");
+export const proofText = (deviceId: string, nonce: string) =>
+  `KENSEI-STUDIO-LEASE-V1\n${deviceId}\n${nonce}`;
+type Dependencies = {
+  env: (key: string) => string | undefined;
+  request?: typeof fetch;
+};
+export function makeHandler({ env, request = fetch }: Dependencies) {
+  let signer:
+    Promise<{ kid: string; publicKey: string; key: CryptoKey }> | undefined;
+  async function rpc(
+    operation: string,
+    actor_id: string | null,
+    body: unknown,
+  ) {
+    const base = env("SUPABASE_URL"),
+      key = env("SUPABASE_SERVICE_ROLE_KEY");
+    if (!base || !key) throw Error("service_unavailable");
+    const response = await request(base + "/rest/v1/rpc/studio_license_rpc", {
+      method: "POST",
+      headers: {
+        Authorization: "Bearer " + key,
+        apikey: key,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ operation, actor_id, body }),
+    });
+    const data = await response.json();
+    if (!response.ok)
+      throw Error(
+        [
+          "forbidden",
+          "unauthorized",
+          "not_found",
+          "unbind_first",
+          "invalid_request",
+        ].find((k) => String(data.message).includes(k)) ??
+          "service_unavailable",
+      );
+    return data;
+  }
+  async function signing() {
+    signer ??= (async () => {
+      let value = await rpc("key.read", null, {});
+      if (!value.privateKey) {
+        const keys = (await crypto.subtle.generateKey("Ed25519", true, [
+          "sign",
+          "verify",
+        ])) as CryptoKeyPair;
+        const publicKey = b64(
+          new Uint8Array(await crypto.subtle.exportKey("spki", keys.publicKey)),
+        );
+        value = await rpc("key.create", null, {
+          kid: "studio-" + (await hash(publicKey)).slice(0, 16),
+          publicKey,
+          privateKey: JSON.stringify(
+            await crypto.subtle.exportKey("jwk", keys.privateKey),
+          ),
+        });
+      }
+      return {
+        kid: value.kid,
+        publicKey: value.publicKey,
+        key: await crypto.subtle.importKey(
+          "jwk",
+          JSON.parse(value.privateKey),
+          "Ed25519",
+          false,
+          ["sign"],
+        ),
+      };
+    })().catch((e) => {
+      signer = undefined;
+      throw e;
+    });
+    return signer;
+  }
+  async function lease(value: any) {
+    if (value.status !== "active") return value;
+    const key = await signing(),
+      header = b64(
+        encoder.encode(
+          JSON.stringify({ alg: "EdDSA", typ: "JWT", kid: key.kid }),
+        ),
+      );
+    const payload = b64(
+      encoder.encode(
+        JSON.stringify({
+          ...value.payload,
+          iss: env("SUPABASE_URL"),
+          aud: "kensei-studio",
+        }),
+      ),
+    );
+    const input = header + "." + payload;
+    return {
+      status: "active",
+      token:
+        input +
+        "." +
+        b64(
+          new Uint8Array(
+            await crypto.subtle.sign("Ed25519", key.key, encoder.encode(input)),
+          ),
+        ),
+    };
+  }
+  const text = (p: any, key: string, max: number) => {
+    const v = p[key];
+    if (typeof v !== "string" || !v || v.length > max || /[\x00-\x1f]/.test(v))
+      throw Error("invalid_request");
+    return v;
+  };
+  const uuid = (p: any, key: string) => {
+    const v = text(p, key, 36);
+    if (!UUID.test(v)) throw Error("invalid_request");
+    return v;
+  };
+  async function session(p: any) {
+    const deviceId = uuid(p, "deviceId"),
+      secret = text(p, "sessionSecret", 64);
+    if (!B64.test(secret) || secret.length < 40) throw Error("invalid_request");
+    return { deviceId, sessionHash: await hash(secret) };
+  }
+  return async (req: Request) => {
+    const origin = req.headers.get("Origin") ?? "";
+    const allowed =
+      !origin ||
+      ORIGINS.has(origin) ||
+      /^http:\/\/(127\.0\.0\.1|localhost):\d+$/.test(origin);
+    const headers = {
+      "Content-Type": "application/json",
+      "Cache-Control": "no-store",
+      "Access-Control-Allow-Origin": allowed
+        ? origin || "https://kensei-workshop.vercel.app"
+        : "null",
+      "Access-Control-Allow-Headers":
+        "authorization,apikey,content-type,x-client-info",
+      "Access-Control-Allow-Methods": "GET,POST,OPTIONS",
+      Vary: "Origin",
+    };
+    const send = (data: any, status = 200) =>
+      new Response(JSON.stringify(data), { status, headers });
+    if (!allowed) return send({ error: "forbidden" }, 403);
+    if (req.method === "OPTIONS")
+      return new Response(null, { status: 204, headers });
+    try {
+      if (
+        req.method === "GET" &&
+        new URL(req.url).searchParams.get("action") === "public-key"
+      ) {
+        const key = await signing();
+        return send({
+          kid: key.kid,
+          publicKey: key.publicKey,
+          offlineHours: 48,
+        });
+      }
+      if (req.method !== "POST") return send({ error: "invalid_request" }, 405);
+      if (Number(req.headers.get("Content-Length")) > 16000)
+        return send({ error: "invalid_request" }, 413);
+      const reader = req.body?.getReader();
+      let body = "",
+        size = 0;
+      if (!reader) throw Error("invalid_request");
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        size += value.length;
+        if (size > 16000) {
+          await reader.cancel();
+          return send({ error: "invalid_request" }, 413);
+        }
+        body += new TextDecoder().decode(value, { stream: true });
+      }
+      const p = JSON.parse(body);
+      if (!p || Array.isArray(p)) throw Error("invalid_request");
+      const action = text(p, "action", 32);
+      const rateKey = await hash(
+        (
+          req.headers.get("x-real-ip") ||
+          req.headers.get("x-forwarded-for") ||
+          "unknown"
+        ).slice(0, 200),
+      );
+      const rate = await rpc("rate", null, {
+        key: rateKey + ":" + action,
+        limit: action === "pair.start" ? 6 : 90,
+      });
+      if (!rate.allowed) return send({ error: "rate_limited" }, 429);
+      if (action === "pair.start") {
+        if (
+          !(await rpc("rate", null, { key: "global:pair.start", limit: 120 }))
+            .allowed
+        )
+          return send({ error: "rate_limited" }, 429);
+        const installation = uuid(p, "installation"),
+          publicKey = text(p, "publicKey", 100),
+          claimHash = text(p, "claimHash", 64),
+          name = text(p, "name", 60);
+        if (!/^[a-f0-9]{64}$/.test(claimHash) || !B64.test(publicKey))
+          throw Error("invalid_request");
+        const imported = await crypto.subtle.importKey(
+          "spki",
+          unb64(publicKey),
+          "Ed25519",
+          true,
+          ["verify"],
+        );
+        if (
+          b64(
+            new Uint8Array(await crypto.subtle.exportKey("spki", imported)),
+          ) !== publicKey
+        )
+          throw Error("invalid_request");
+        const code = String(
+          crypto.getRandomValues(new Uint32Array(1))[0] % 1000000,
+        ).padStart(6, "0");
+        return send(
+          await rpc(action, null, {
+            installation,
+            publicKey,
+            keyDigest: await hash(publicKey),
+            claimHash,
+            name,
+            code,
+          }),
+        );
+      }
+      if (action === "pair.poll" || action === "pair.cancel") {
+        const id = uuid(p, "id"),
+          secret = text(p, "claimSecret", 64);
+        if (!B64.test(secret) || secret.length < 40)
+          throw Error("invalid_request");
+        return send(
+          await rpc(action === "pair.poll" ? "pair.claim" : action, null, {
+            id,
+            claimHash: await hash(secret),
+          }),
+        );
+      }
+      if (["lease.challenge", "lease.finish", "signout"].includes(action)) {
+        const s = await session(p);
+        const info = await rpc("device.info", null, s);
+        if (info.error) return send(info);
+        if (action === "lease.challenge")
+          return send(await rpc("device.challenge", null, s));
+        if (action === "signout")
+          return send(await rpc("device.signout", null, s));
+        const nonce = uuid(p, "nonce"),
+          signature = text(p, "signature", 128);
+        const key = await crypto.subtle.importKey(
+          "spki",
+          unb64(info.publicKey),
+          "Ed25519",
+          false,
+          ["verify"],
+        );
+        if (
+          !(await crypto.subtle.verify(
+            "Ed25519",
+            key,
+            unb64(signature),
+            encoder.encode(proofText(s.deviceId, nonce)),
+          ))
+        )
+          return send({ error: "invalid_proof" }, 403);
+        return send(
+          await lease(await rpc("lease.issue", null, { ...s, nonce })),
+        );
+      }
+      // No browser/admin request is authorized by a UI flag or user_metadata.
+      const authorization = req.headers.get("Authorization") ?? "";
+      if (
+        !/^Bearer [A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(
+          authorization,
+        )
+      )
+        return send({ error: "unauthorized" }, 401);
+      const response = await request(env("SUPABASE_URL") + "/auth/v1/user", {
+        headers: {
+          Authorization: authorization,
+          apikey: env("SUPABASE_SERVICE_ROLE_KEY") ?? "",
+        },
+      });
+      if (!response.ok) return send({ error: "unauthorized" }, 401);
+      const user = await response.json();
+      if (
+        !UUID.test(user.id ?? "") ||
+        !user.email ||
+        user.is_anonymous ||
+        !user.identities?.some((i: any) => i.provider === "google")
+      )
+        return send({ error: "google_required" }, 403);
+      const params: any = {};
+      if (action === "account") params.email = user.email;
+      else if (action === "pair.inspect") params.id = uuid(p, "id");
+      else if (action === "pair.approve") {
+        params.id = uuid(p, "id");
+        params.code = text(p, "code", 6);
+        params.email = user.email;
+      } else if (action === "self.unbind")
+        params.deviceId = uuid(p, "deviceId");
+      else if (action === "admin.list")
+        params.search =
+          typeof p.search === "string" ? p.search.slice(0, 100) : "";
+      else if (
+        [
+          "admin.detail",
+          "admin.update",
+          "admin.unbind",
+          "admin.reset",
+        ].includes(action)
+      ) {
+        params.userId = uuid(p, "userId");
+        if (action === "admin.update") {
+          if (
+            !["active", "suspended", "revoked"].includes(p.status) ||
+            !Number.isInteger(p.maxDevices) ||
+            p.maxDevices < 1 ||
+            p.maxDevices > 10
+          )
+            throw Error("invalid_request");
+          params.status = p.status;
+          params.maxDevices = p.maxDevices;
+        }
+        if (action === "admin.unbind") params.deviceId = uuid(p, "deviceId");
+      } else throw Error("invalid_request");
+      return send(await rpc(action, user.id, params));
+    } catch (e) {
+      const error =
+        e instanceof SyntaxError
+          ? "invalid_request"
+          : String((e as Error).message);
+      const code = [
+        "forbidden",
+        "unauthorized",
+        "not_found",
+        "unbind_first",
+        "invalid_request",
+      ].includes(error)
+        ? error
+        : "service_unavailable";
+      return send(
+        { error: code },
+        code === "forbidden"
+          ? 403
+          : code === "unauthorized"
+            ? 401
+            : code === "not_found"
+              ? 404
+              : code === "service_unavailable"
+                ? 503
+                : 400,
+      );
+    }
+  };
+}
+if (typeof Deno !== "undefined")
+  Deno.serve(makeHandler({ env: (key) => Deno.env.get(key) }));

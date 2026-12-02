@@ -1,0 +1,206 @@
+{
+  "m_1a4994be1b05": {
+    "en": "My KenSei Studio",
+    "zh-Hant": "我的 KenSei Studio"
+  },
+  "m_21b7dc5158e3": {
+    "en": "Manage your desktop authorization and computers.",
+    "zh-Hant": "管理桌面授權與電腦。"
+  },
+  "m_ea75ccdca2d2": {
+    "en": "One authorized account can activate two computers by default. Each successful verification allows 48 hours of offline use.",
+    "zh-Hant": "每個授權帳號預設可啟用兩台電腦；每次驗證成功後可離線使用 48 小時。"
+  },
+  "m_f252646fa0e0": {
+    "en": "Unbinding releases a slot immediately. An offline computer may retain access until its existing 48-hour license expires.",
+    "zh-Hant": "解除綁定後立即釋出名額；離線電腦可能仍可使用，直到既有 48 小時許可到期。"
+  },
+  "m_c80d1145072b": {
+    "en": "Studio authorization management",
+    "zh-Hant": "Studio 授權管理"
+  },
+  "m_ee4681606985": {
+    "en": "Grant access, manage computer limits and review changes.",
+    "zh-Hant": "開通使用權、管理電腦名額與查看變更。"
+  },
+  "m_738e149bf012": {
+    "en": "Waiting for authorization",
+    "zh-Hant": "等待開通授權"
+  },
+  "m_67f542ba6d8f": {
+    "en": "Authorized",
+    "zh-Hant": "已授權"
+  },
+  "m_e392a3891c07": {
+    "en": "Suspended",
+    "zh-Hant": "已暫停"
+  },
+  "m_f6f738d04392": {
+    "en": "Revoked",
+    "zh-Hant": "已撤銷"
+  },
+  "m_40f531d6cd85": {
+    "en": "Sign in again to continue.",
+    "zh-Hant": "請重新登入後繼續。"
+  },
+  "m_dc76df155eef": {
+    "en": "Use a Google account to continue.",
+    "zh-Hant": "請使用 Google 帳號繼續。"
+  },
+  "m_201afe0cdff6": {
+    "en": "Only a Studio administrator can open this page.",
+    "zh-Hant": "只有 Studio 管理員可開啟此頁面。"
+  },
+  "m_1c4bb535790c": {
+    "en": "This computer could not be found.",
+    "zh-Hant": "找不到這台電腦。"
+  },
+  "m_8894d96772d0": {
+    "en": "This sign-in request expired. Start again in the App.",
+    "zh-Hant": "登入請求已過期，請回 App 重新發起。"
+  },
+  "m_a3968bc4fc9e": {
+    "en": "This sign-in request has already been used.",
+    "zh-Hant": "此登入請求已使用。"
+  },
+  "m_923fc16821fe": {
+    "en": "Two self-service transfers have already been used in the last 30 days. Contact the administrator.",
+    "zh-Hant": "最近 30 天已使用兩次自助換機，請聯絡管理員。"
+  },
+  "m_c830bc746aad": {
+    "en": "Unbind computers before reducing this limit.",
+    "zh-Hant": "請先解除電腦綁定，再降低名額。"
+  },
+  "m_02f43f163768": {
+    "en": "Too many requests. Please wait and try again.",
+    "zh-Hant": "請求過多，請稍後重試。"
+  },
+  "m_c8f72425a4a9": {
+    "en": "Authorization service unavailable. Try again shortly.",
+    "zh-Hant": "授權服務暫時無法使用，請稍後重試。"
+  },
+  "m_0f32872bb6d9": {
+    "en": "Not verified yet",
+    "zh-Hant": "尚未驗證"
+  },
+  "m_9735bd5d55a2": {
+    "en": "Confirm desktop sign-in",
+    "zh-Hant": "確認桌面登入"
+  },
+  "m_814d753d0996": {
+    "en": "Make sure this code matches the one shown in KenSei Studio.",
+    "zh-Hant": "請核對此代碼與 KenSei Studio 內顯示的一致。"
+  },
+  "m_9a8dda7cc6dc": {
+    "en": "Authorize this computer",
+    "zh-Hant": "授權這台電腦"
+  },
+  "m_c40fb01b6535": {
+    "en": "Sign-in approved. Return to KenSei Studio to continue.",
+    "zh-Hant": "已確認登入，請回到 KenSei Studio 繼續。"
+  },
+  "m_ad727de8e662": {
+    "en": "Active computers: {0} / {1}",
+    "zh-Hant": "已啟用電腦：{0} / {1}"
+  },
+  "m_a2b847acfd13": {
+    "en": "Self-service transfers used in the last 30 days: {0} / 2",
+    "zh-Hant": "最近 30 天已使用的自助換機次數：{0} / 2"
+  },
+  "m_4aba6b145e42": {
+    "en": "Refresh authorization",
+    "zh-Hant": "重新整理授權"
+  },
+  "m_acf7fa0ae3eb": {
+    "en": "Manage Studio authorization",
+    "zh-Hant": "管理 Studio 授權"
+  },
+  "m_dc3f281199a6": {
+    "en": "Last verified: {0}",
+    "zh-Hant": "最後驗證：{0}"
+  },
+  "m_05fb07f91796": {
+    "en": "Unbind computer",
+    "zh-Hant": "解除電腦綁定"
+  },
+  "m_ac557e5217cf": {
+    "en": "Release this computer slot? Its offline license may remain valid for up to 48 hours.",
+    "zh-Hant": "要釋出這台電腦的名額嗎？其離線許可可能仍有效，最長 48 小時。"
+  },
+  "m_650856b64a97": {
+    "en": "No computers are linked to this account.",
+    "zh-Hant": "此帳號尚未綁定電腦。"
+  },
+  "m_927d566561b2": {
+    "en": "Authorization information loaded.",
+    "zh-Hant": "已載入授權資料。"
+  },
+  "m_e40b486fb1e0": {
+    "en": "Search Google email",
+    "zh-Hant": "搜尋 Google 電郵"
+  },
+  "m_49c266baaaa7": {
+    "en": "Search",
+    "zh-Hant": "搜尋"
+  },
+  "m_282637be326b": {
+    "en": "Authorization status",
+    "zh-Hant": "授權狀態"
+  },
+  "m_968dbefbee6e": {
+    "en": "Computer limit",
+    "zh-Hant": "電腦名額"
+  },
+  "m_d9246dbd8af6": {
+    "en": "Save authorization",
+    "zh-Hant": "儲存授權"
+  },
+  "m_db0757883a80": {
+    "en": "Apply this authorization change?",
+    "zh-Hant": "確定套用此授權變更嗎？"
+  },
+  "m_8b0774bd8ddd": {
+    "en": "Computers and history",
+    "zh-Hant": "電腦與紀錄"
+  },
+  "m_4f6ed5a2c3d4": {
+    "en": "No matching Google accounts.",
+    "zh-Hant": "沒有符合的 Google 帳號。"
+  },
+  "m_22ecc5a0f8f4": {
+    "en": "Linked computers",
+    "zh-Hant": "已綁定電腦"
+  },
+  "m_d793acac9884": {
+    "en": "Reset transfer allowance",
+    "zh-Hant": "重設換機次數"
+  },
+  "m_3c6c5697f856": {
+    "en": "Reset this account’s self-service transfer allowance?",
+    "zh-Hant": "要重設此帳號的自助換機次數嗎？"
+  },
+  "m_ff8092e0cbd5": {
+    "en": "Authorization history",
+    "zh-Hant": "授權紀錄"
+  },
+  "m_1dbcee682443": {
+    "en": "Sign in with Google",
+    "zh-Hant": "使用 Google 登入"
+  },
+  "m_cefdc77b1ee1": {
+    "en": "Sign in to manage your KenSei Studio authorization.",
+    "zh-Hant": "登入以管理 KenSei Studio 授權。"
+  },
+  "m_c00380f6217a": {
+    "en": "Google sign-in and manual authorization are required for editing and device output from version 0.12.0. Each successful verification permits 48 hours offline. Viewing, preview and safe saves remain available.",
+    "zh-Hant": "0.12.0 起，編輯與裝置輸出需要 Google 登入及管理員開通。每次驗證成功後可離線使用 48 小時，檢視、預覽及安全儲存仍可使用。"
+  },
+  "m_77307b7aff8b": {
+    "en": "KenSei Studio authorization",
+    "zh-Hant": "KenSei Studio 授權"
+  },
+  "m_190e4008685a": {
+    "en": "Studio uses your existing Google sign-in to request manually granted access. Authorization records contain your verified user ID and email, installation public key and computer name, active computer slots, last verification time, transfer counts and administrative audit history. Projects, music, images and device programs are not uploaded for authorization. The desktop installation private key and credentials are protected with Windows encryption. Licenses expire 48 hours after successful verification; revocation can take up to that time to affect an offline computer. Signing out retains the computer slot. Release it through My KenSei Studio; two self-service transfers are available per 30 days. Administrators manage access and limits but cannot obtain your Google password through this system.",
+    "zh-Hant": "Studio 使用現有 Google 登入申請管理員開通。授權記錄包含已驗證使用者 ID、電郵、安裝公鑰、電腦名稱、使用中名額、最後驗證時間、換機次數及管理操作記錄。授權不會上傳專案、音樂、圖片或裝置節目。安裝私鑰及憑證受 Windows 加密保護。離線許可於成功驗證 48 小時後到期，撤銷對離線電腦最多亦需此時間才生效。登出保留電腦名額，請透過「我的 KenSei Studio」解除綁定；每 30 天可自行換機兩次。管理員可管理授權及名額，但無法透過此系統取得 Google 密碼。"
+  }
+}

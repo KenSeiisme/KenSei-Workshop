@@ -3,3 +3,7 @@ verify_jwt = true
 
 [functions.block-versus]
 verify_jwt = true
+
+# Uses Google user verification and installation proof in the function body.
+[functions.studio-license]
+verify_jwt = false
