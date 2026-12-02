@@ -63,8 +63,8 @@
               "核對 App 的六位配對碼與電腦名稱，再授權此電腦；不要確認來源不明的配對要求。"
             ],
             [
-              "Return to the app. If it says waiting for authorization, ask the administrator to grant access; Google sign-in alone is insufficient.",
-              "返回 App。若顯示等待開通，請管理員授予使用權；單純 Google 登入不會自動取得授權。"
+              "Return to the app. New accounts start as Revoked (no access); this is the default until an administrator explicitly authorizes you. Google sign-in alone does not enable editing.",
+              "返回 App。新帳號預設為「已撤銷」（沒有使用權），需管理員明確開通；Google 登入本身不會啟用編輯。"
             ]
           ]
         },

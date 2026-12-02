@@ -261,13 +261,16 @@ async function showAdmin() {
       row.append(actions);
       const status = element("select");
       status.setAttribute("aria-label", uiFrom(uiMsg("Authorization status")));
-      for (const key of ["active", "suspended", "revoked"]) {
+      for (const key of ["revoked", "suspended", "active"]) {
         const o = element("option");
         o.value = key;
         uiText(o, statuses[key]);
         status.append(o);
       }
-      status.value = user.status === "pending" ? "active" : user.status;
+      // New, legacy pending and unknown accounts never preselect a grant.
+      status.value = ["active", "suspended", "revoked"].includes(user.status)
+        ? user.status
+        : "revoked";
       const count = element("input");
       count.type = "number";
       count.min = "1";

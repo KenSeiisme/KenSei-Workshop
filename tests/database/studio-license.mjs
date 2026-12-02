@@ -28,6 +28,7 @@ await db.exec(
 const ids = [
   "11111111-1111-4111-8111-111111111111",
   "22222222-2222-4222-8222-222222222222",
+  "33333333-3333-4333-8333-333333333333",
 ];
 for (const [i, id] of ids.entries()) {
   await db.query("insert into auth.users values($1,$2)", [
@@ -39,6 +40,36 @@ for (const [i, id] of ids.entries()) {
 await db.query("insert into studio_private.admins(user_id)values($1)", [
   ids[0],
 ]);
+// Exercise migration against existing active and legacy pending accounts.
+await db.query(
+  "insert into studio_private.accounts(user_id,email,status,max_devices,revision) values($1,'existing@example.invalid','active',3,7),($2,'legacy@example.invalid','pending',2,1)",
+  [ids[0], ids[1]],
+);
+const defaultsMigration = (await fs.readdir("supabase/migrations")).find(
+  (name) => name.endsWith("_studio_new_accounts_revoked.sql"),
+);
+assert.ok(defaultsMigration, "Default-revocation migration must be included");
+await db.exec(
+  await fs.readFile("supabase/migrations/" + defaultsMigration, "utf8"),
+);
+assert.deepEqual(
+  (
+    await db.query(
+      "select status,max_devices,revision from studio_private.accounts where user_id=$1",
+      [ids[0]],
+    )
+  ).rows[0],
+  { status: "active", max_devices: 3, revision: 7 },
+);
+assert.equal(
+  (
+    await db.query(
+      "select status from studio_private.accounts where user_id=$1",
+      [ids[1]],
+    )
+  ).rows[0].status,
+  "pending",
+);
 const rpc = async (operation, actor_id, body) =>
   db.transaction(async (tx) => {
     await tx.exec("set local role service_role");
@@ -163,9 +194,33 @@ assert.equal(
   403,
 );
 checked();
+// Listing/signing in/pairing must never issue a license to a new account.
+assert.equal(
+  (await call("admin.list", {}, 0)).users.find((user) => user.id === ids[2])
+    .status,
+  "revoked",
+);
+checked();
+assert.equal((await call("account", {}, 2)).account.status, "revoked");
+checked();
+const newDevice = await installation(2);
+const deniedLease = await renew(newDevice);
+assert.equal(deniedLease.status, "revoked");
+assert.equal(deniedLease.token, undefined);
+checked();
+assert.equal((await call("account", {}, 2)).account.status, "revoked");
+checked();
+assert.equal((await update(2)).updated, true);
+assert.equal((await renew(newDevice)).status, "active");
+checked();
+await update(2, "revoked");
+const revokedLease = await renew(newDevice);
+assert.equal(revokedLease.status, "revoked");
+assert.equal(revokedLease.token, undefined);
+checked();
 assert.equal((await update(0)).updated, true);
 checked();
-assert.equal((await call("admin.list", {}, 0)).users.length, 2);
+assert.equal((await call("admin.list", {}, 0)).users.length, 3);
 checked();
 assert.ok((await call("admin.detail", { userId: ids[0] }, 0)).audit.length > 0);
 checked();
