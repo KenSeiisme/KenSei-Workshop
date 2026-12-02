@@ -26,6 +26,18 @@
       ]
     },
     {
+      "source": "/tool-scripts/network-runner.html",
+      "headers": [{ "key": "X-Frame-Options", "value": "SAMEORIGIN" }]
+    },
+    {
+      "source": "/tool-scripts/network-runner",
+      "headers": [{ "key": "X-Frame-Options", "value": "SAMEORIGIN" }]
+    },
+    {
+      "source": "/tool-scripts/network-runner/",
+      "headers": [{ "key": "X-Frame-Options", "value": "SAMEORIGIN" }]
+    },
+    {
       "source": "/assets/fonts/:file([A-Za-z0-9-]+-[0-9a-f]{12}\\.woff2)",
       "headers": [
         {

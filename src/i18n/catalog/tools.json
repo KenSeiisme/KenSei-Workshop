@@ -7322,5 +7322,9 @@
   "m_a8928479e16b": {
     "en": "The browser did not finish the recording. Please try again.",
     "zh-Hant": "瀏覽器沒有完成錄製。請再試一次。"
+  },
+  "m_ab8a754fea69": {
+    "en": "The test engine could not load. Check your connection or browser settings, then retry.",
+    "zh-Hant": "無法載入測速引擎。請檢查網路連線或瀏覽器設定後重試。"
   }
 }

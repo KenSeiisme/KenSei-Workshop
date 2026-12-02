@@ -22,7 +22,7 @@ const base = process.env.TEST_BASE_URL || "http://127.0.0.1:8795";
     }),
   );
   const fake =
-    "export default class Engine{constructor(config){window.testConfig=config;}play(){}pause(){window.testPaused=true;}}";
+    "export default class Engine{constructor(config){window.testConfig=config;}play(){this.onPhaseChange?.({measurementId:0,measurement:{type:'latency'}});}pause(){window.testPaused=true;}}";
   await c.route("**/vendor/speedtest.js", (r) =>
     r.fulfill({ contentType: "text/javascript", body: fake }),
   );
@@ -108,6 +108,11 @@ const base = process.env.TEST_BASE_URL || "http://127.0.0.1:8795";
     await open();
     await p.clock.install();
     await p.click("#network-start");
+    await p.waitForFunction(() =>
+      document
+        .querySelector("#network-status")
+        .textContent.includes("Measuring idle latency"),
+    );
     await p.clock.fastForward(120001);
     assert.match(await p.textContent("#network-status"), /120 seconds/);
     assert.equal(await p.locator("#network-history .saved-row").count(), 0);

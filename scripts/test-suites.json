@@ -1,5 +1,6 @@
 {
   "browser-smoke": [
+    ["tests/browser/network-startup.cjs"],
     ["tests/browser/visual-studios.cjs"],
     ["tests/browser/archive-package.cjs"],
     ["tests/browser/grade-planner.cjs"],
