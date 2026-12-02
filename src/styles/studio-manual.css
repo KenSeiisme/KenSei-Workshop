@@ -50,6 +50,9 @@
   font-weight: 700;
 }
 .studio-manual .manual-toc nav {
+  /* Header navigation centers flex items; a long contents list must start at the top. */
+  display: block;
+  margin: 0;
   max-height: calc(100vh - 190px);
   overflow: auto;
   padding: 0 12px 16px;
