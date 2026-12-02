@@ -116,6 +116,11 @@ with tempfile.TemporaryDirectory(prefix="structure-", dir=qa) as temporary:
         logical_parts = (
             relative.parts[1:] if relative.parts[0] == "zh-hant" else relative.parts
         )
+        if "/".join(logical_parts[:-1]) in {
+            "projects/kensei-studio/account",
+            "projects/kensei-studio/admin",
+        }:
+            continue
         if logical_parts[0] in {
             "workspace",
             "auth",
@@ -154,7 +159,15 @@ with tempfile.TemporaryDirectory(prefix="structure-", dir=qa) as temporary:
         )
         assert studio["downloadUrl"] in page and studio["sha256"] in page
     for prefix in ("", "zh-hant/"):
-        for route in ("workspace", "profile", "friends", "auth/callback", "404"):
+        for route in (
+            "workspace",
+            "profile",
+            "friends",
+            "auth/callback",
+            "404",
+            "projects/kensei-studio/account",
+            "projects/kensei-studio/admin",
+        ):
             assert 'name="robots" content="noindex, follow"' in (
                 output / prefix / route / "index.html"
             ).read_text(encoding="utf-8")
