@@ -51,3 +51,9 @@ The environment's sandbox could not start the installed Edge profile, so browser
 - Real cross-device account saves were not repeated; the account API/schema is unchanged and owner isolation was tested with the existing isolated database fixtures.
 
 Remote preview CI/build and production checks are completed after this local candidate verification; deployment identifiers are recorded in the delivery message and local release evidence.
+
+## Local gates and first preview
+
+- Full local suites: **48/48 unit**, **27/27 isolated database**. Formatting, explicit-message coverage, localized metadata and clean-build structure passed after merging current production.
+- Existing browser regressions passed for professional studios stages 1/2, tool workflows, handoff recovery, Workspace match review and bilingual navigation. The new suite additionally exercises canvas dragging, layer locking and undo/redo.
+- Candidate `98728ce` built successfully as Vercel deployment `dpl_2kouDtwqxpRRSrpQVy2LuVCCauFz`. The protected Design page returned HTTP 200 through authenticated Vercel access. PR #1 provides the candidate review and CI gate; production is not published before that gate passes.
