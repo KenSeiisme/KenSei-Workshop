@@ -1,5 +1,49 @@
 [
   {
+    "version": "0.12.0",
+    "date": "2026-12-02",
+    "changes": {
+      "en": {
+        "added": [
+          "Google sign-in in your system browser, with manually granted KenSei Studio access.",
+          "Account and authorization center with signed 48-hour offline licenses and two computers per account by default.",
+          "Workshop account and administrator portals for computer slots, access changes and audit history."
+        ],
+        "improved": [
+          "Expired or unavailable authorization keeps projects viewable and previewable, with safe saves, recovery, App updates and emergency stop available.",
+          "Installation identity survives App upgrades; current performances and device actions finish safely before authorization changes take effect."
+        ],
+        "fixed": [
+          "Editing and device output now share authorization checks in both the editor and the Electron main process."
+        ]
+      },
+      "zh-CN": {
+        "added": [
+          "通过系统浏览器使用 Google 登录，由管理员手动开通 KenSei Studio。",
+          "新增账号与授权中心、签名的 48 小时离线许可；每账号默认两台电脑。",
+          "Workshop 新增用户与管理员页面，管理电脑名额、授权状态及操作记录。"
+        ],
+        "improved": [
+          "许可过期或不可用时仍可查看与预览项目，保留安全保存、恢复、App 更新及紧急停止。",
+          "App 升级保留安装身份；正在进行的演出及设备动作可先安全完成，再应用授权变更。"
+        ],
+        "fixed": ["编辑器与 Electron 主进程统一检查编辑和设备输出权限。"]
+      },
+      "zh-TW": {
+        "added": [
+          "透過系統瀏覽器使用 Google 登入，由管理員手動開通 KenSei Studio。",
+          "新增帳號與授權中心、簽署的 48 小時離線許可；每帳號預設兩台電腦。",
+          "Workshop 新增使用者與管理員頁面，管理電腦名額、授權狀態及操作記錄。"
+        ],
+        "improved": [
+          "許可到期或無法使用時仍可檢視與預覽專案，保留安全儲存、復原、App 更新及緊急停止。",
+          "App 升級保留安裝身分；目前演出及裝置動作可先安全完成，再套用授權變更。"
+        ],
+        "fixed": ["編輯器與 Electron 主程序統一檢查編輯及裝置輸出權限。"]
+      }
+    }
+  },
+  {
     "version": "0.11.0",
     "date": "2026-12-01",
     "changes": {

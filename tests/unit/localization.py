@@ -30,9 +30,18 @@ page_files = {
     if path.relative_to(output).parts[0]
     not in {"assets", "vendor", "site", "tool-scripts", "game-scripts", "updates"}
 }
+private_routes = [
+    "profile",
+    "workspace",
+    "friends",
+    "auth/callback",
+    "404",
+    "projects/kensei-studio/account",
+    "projects/kensei-studio/admin",
+]
 excluded = {
     L.page_path(route, locale).strip("/")
-    for route in ("profile", "workspace", "friends", "auth/callback", "404")
+    for route in private_routes
     for locale in L.LOCALES
 }
 expected = {
@@ -136,9 +145,10 @@ for url in urls:
     )
 for locale in L.LOCALES:
     prefix = "zh-hant/" if locale == "zh-Hant" else ""
-    for route in ["profile", "workspace", "friends", "auth/callback", "404"]:
+    for route in private_routes:
         html = (output / prefix / route / "index.html").read_text(encoding="utf-8")
         assert 'name="robots" content="noindex, follow"' in html
+        assert 'src="/site/analytics.js"' not in html
         verify_pack(html, locale, route)
         verify_structured_data(html, base + L.page_path(route, locale))
 assert "Disallow:" not in (output / "robots.txt").read_text()

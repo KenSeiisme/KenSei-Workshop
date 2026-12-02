@@ -21,6 +21,7 @@ from icons import ICONS, icon
 from account_visuals import account_game_art
 from tool_previews import tool_preview
 from studio_view import view as studio_view, copy_update_feed
+from studio_manual_view import view as studio_manual_view
 import localization as i18n
 from tool_experience import heading as tool_heading
 from profile_view import PROFILE_VIEW
@@ -449,6 +450,21 @@ pages["auth/callback"] = (
     "Signing in",
     render_template("pages/auth-callback.html"),
     "Workspace",
+)
+pages["projects/kensei-studio/manual"] = (
+    "KenSei Studio user manual",
+    studio_manual_view(),
+    "Projects",
+)
+pages["projects/kensei-studio/account"] = (
+    "My KenSei Studio",
+    render_template("pages/studio-account.html"),
+    "Projects",
+)
+pages["projects/kensei-studio/admin"] = (
+    "Studio authorization management",
+    render_template("pages/studio-admin.html"),
+    "Projects",
 )
 pages["privacy"] = ("Privacy", render_template("pages/privacy.html"), "Privacy")
 pages["404"] = ("Page not found", render_template("pages/404.html"), "Home")

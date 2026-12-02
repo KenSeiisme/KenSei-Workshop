@@ -126,6 +126,24 @@ COMMON = {
         {"en": "This page could not be found.", "zh-Hant": "找不到這個頁面。"},
     ),
 }
+COMMON["projects/kensei-studio/account"] = (
+    {"en": "My KenSei Studio", "zh-Hant": "我的 KenSei Studio"},
+    {
+        "en": "Manage desktop authorization and linked computers.",
+        "zh-Hant": "管理桌面授權與已綁定電腦。",
+    },
+)
+COMMON["projects/kensei-studio/admin"] = (
+    {"en": "Studio authorization management", "zh-Hant": "Studio 授權管理"},
+    {"en": "Manage KenSei Studio access.", "zh-Hant": "管理 KenSei Studio 使用權限。"},
+)
+COMMON["projects/kensei-studio/manual"] = (
+    {"en": "KenSei Studio user manual", "zh-Hant": "KenSei Studio 使用手冊"},
+    {
+        "en": "Learn projects, lighting, USB setup, controller performances, wireless updates and recovery.",
+        "zh-Hant": "學習專案、燈光編排、USB 設定、遙控演出、無線更新與恢復。",
+    },
+)
 # Product names are presentation metadata, never identifiers or saved user content.
 for item in CONTENT.values():
     for field in ["name", "description"]:
@@ -227,7 +245,10 @@ class Annotator(HTMLParser):
 
 
 def is_public(route):
-    return route.split("/")[0] not in {"auth", "workspace", "profile", "friends", "404"}
+    return route not in {
+        "projects/kensei-studio/account",
+        "projects/kensei-studio/admin",
+    } and route.split("/")[0] not in {"auth", "workspace", "profile", "friends", "404"}
 
 
 def page_path(route, locale="en"):
@@ -246,6 +267,8 @@ def metadata(route, locale, site_url):
         if route in {"games/leaderboards", "games/achievements"}
         else route.replace("/", "-") or "home"
     )
+    if route == "projects/kensei-studio/manual":
+        slug = "projects-kensei-studio"
     return {
         "title": names[locale] + " — KenSei Workshop",
         "description": descriptions[locale],
@@ -263,6 +286,10 @@ def styles(route):
     files = ["styles.css", "site.css"]
     if route in ("", "projects", "projects/kensei-studio"):
         files.append("studio.css")
+    if route in {"projects/kensei-studio/account", "projects/kensei-studio/admin"}:
+        files.append("studio-license.css")
+    if route == "projects/kensei-studio/manual":
+        files.append("studio-manual.css")
     if not route:
         files.extend(
             ["games.css", "game-neon.css", "game-next.css", "chess.css", "xiangqi.css"]
@@ -345,6 +372,8 @@ def source_files(route):
         "src/games/achievement-catalog.js",
         "src/site/profile-appearance.js",
     }
+    if route in {"projects/kensei-studio/account", "projects/kensei-studio/admin"}:
+        files.add("src/site/studio-license.js")
     if route == "friends":
         files.add("src/site/friends.js")
     if route.startswith("tools/"):

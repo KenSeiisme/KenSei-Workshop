@@ -116,6 +116,11 @@ with tempfile.TemporaryDirectory(prefix="structure-", dir=qa) as temporary:
         logical_parts = (
             relative.parts[1:] if relative.parts[0] == "zh-hant" else relative.parts
         )
+        if "/".join(logical_parts[:-1]) in {
+            "projects/kensei-studio/account",
+            "projects/kensei-studio/admin",
+        }:
+            continue
         if logical_parts[0] in {
             "workspace",
             "auth",
@@ -137,7 +142,7 @@ with tempfile.TemporaryDirectory(prefix="structure-", dir=qa) as temporary:
     robots = (output / "robots.txt").read_text(encoding="utf-8")
     assert robots.count(f"Sitemap: {site_url}/sitemap.xml") == 1
     assert "Disallow:" not in robots
-    assert len(locations) == 120
+    assert len(locations) == 122
     # Studio adds one public page per locale and a real immutable download feed.
     studio = json.loads(
         (ROOT / "data/kensei-studio/download.json").read_text(encoding="utf-8")
@@ -153,8 +158,25 @@ with tempfile.TemporaryDirectory(prefix="structure-", dir=qa) as temporary:
             encoding="utf-8"
         )
         assert studio["downloadUrl"] in page and studio["sha256"] in page
+        assert "projects/kensei-studio/manual/" in page
+        manual = (
+            output / prefix / "projects/kensei-studio/manual/index.html"
+        ).read_text(encoding="utf-8")
+        assert 'class="manual-content"' in manual
+        assert manual.count('<section id="') == 22
+        assert 'id="wireless"' in manual and 'id="account"' in manual
+        assert "studio-manual.css" in manual
+        assert 'name="robots" content="noindex' not in manual
     for prefix in ("", "zh-hant/"):
-        for route in ("workspace", "profile", "friends", "auth/callback", "404"):
+        for route in (
+            "workspace",
+            "profile",
+            "friends",
+            "auth/callback",
+            "404",
+            "projects/kensei-studio/account",
+            "projects/kensei-studio/admin",
+        ):
             assert 'name="robots" content="noindex, follow"' in (
                 output / prefix / route / "index.html"
             ).read_text(encoding="utf-8")
