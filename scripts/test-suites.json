@@ -1,5 +1,6 @@
 {
   "browser-smoke": [
+    ["tests/browser/visual-studios.cjs"],
     ["tests/browser/archive-package.cjs"],
     ["tests/browser/grade-planner.cjs"],
     ["tests/browser/video-studio.cjs"],
@@ -228,5 +229,9 @@
   "archive-package": [
     ["tests/unit/archive-package.mjs"],
     ["tests/browser/archive-package.cjs"]
+  ],
+  "visual-studios": [
+    ["tests/unit/visual-studios.mjs"],
+    ["tests/browser/visual-studios.cjs"]
   ]
 }

@@ -1,0 +1,790 @@
+{
+  "m_a3eb7b96c3d8": {
+    "en": "A selected numeric column contains a non-numeric value.",
+    "zh-Hant": "所選數值欄包含無法轉換的值。"
+  },
+  "m_29c76ebbeba2": {
+    "en": "Add function",
+    "zh-Hant": "新增函數"
+  },
+  "m_1b4d10038c32": {
+    "en": "Add text",
+    "zh-Hant": "新增文字"
+  },
+  "m_27959a537de6": {
+    "en": "Add the received images to this design?",
+    "zh-Hant": "要將收到的圖片加入目前的設計嗎？"
+  },
+  "m_e55c76591fa2": {
+    "en": "Align center",
+    "zh-Hant": "水平置中"
+  },
+  "m_eac0f9c3da59": {
+    "en": "Align left",
+    "zh-Hant": "靠左對齊"
+  },
+  "m_2cce0b3a9122": {
+    "en": "Align middle",
+    "zh-Hant": "垂直置中"
+  },
+  "m_8f4f8efcbee1": {
+    "en": "Align right",
+    "zh-Hant": "靠右對齊"
+  },
+  "m_a0298ea379dc": {
+    "en": "All PDFs",
+    "zh-Hant": "全部 PDF"
+  },
+  "m_b1eae92b2b5b": {
+    "en": "Apply canvas size",
+    "zh-Hant": "套用畫布尺寸"
+  },
+  "m_3e314dafdf7c": {
+    "en": "Background color",
+    "zh-Hant": "背景底色"
+  },
+  "m_e006cb3fc3d0": {
+    "en": "Bar chart",
+    "zh-Hant": "長條圖"
+  },
+  "m_f5a57b969150": {
+    "en": "Bottom left",
+    "zh-Hant": "左下"
+  },
+  "m_2a3d681def30": {
+    "en": "Bring forward",
+    "zh-Hant": "上移一層"
+  },
+  "m_2f1408b601e8": {
+    "en": "Calculation cancelled. The previous graph is kept.",
+    "zh-Hant": "計算已取消，保留上一張圖形。"
+  },
+  "m_c2cc65e12511": {
+    "en": "Cancel calculation",
+    "zh-Hant": "取消計算"
+  },
+  "m_9193fac9f859": {
+    "en": "Cancelled. Finished PDFs remain available.",
+    "zh-Hant": "已取消，完成的 PDF 仍可使用。"
+  },
+  "m_94e591a9d055": {
+    "en": "Canvas preset",
+    "zh-Hant": "畫布尺寸範本"
+  },
+  "m_67a84688ea58": {
+    "en": "Chart ready · {0} rows from the complete current result.",
+    "zh-Hant": "圖表已完成 · 使用目前完整結果的 {0} 列資料。"
+  },
+  "m_760bd7bd089b": {
+    "en": "Chart recipe loaded. Choose the matching source columns before plotting.",
+    "zh-Hant": "已載入圖表配方，請在繪圖前選擇對應來源欄位。"
+  },
+  "m_439d1a5795c7": {
+    "en": "Chart settings or data changed. Create the chart again before exporting.",
+    "zh-Hant": "圖表設定或資料已變更，請重新產生圖表後再匯出。"
+  },
+  "m_f11cdc8d1a1d": {
+    "en": "Chart title",
+    "zh-Hant": "圖表標題"
+  },
+  "m_30e43125e8a0": {
+    "en": "Chart type",
+    "zh-Hant": "圖表類型"
+  },
+  "m_f91cf6c6263d": {
+    "en": "Charts",
+    "zh-Hant": "圖表"
+  },
+  "m_04f4bfcf0765": {
+    "en": "Charts support up to 10,000 points. Filter or aggregate the data first.",
+    "zh-Hant": "圖表最多支援 10,000 個資料點，請先篩選或彙總資料。"
+  },
+  "m_2291451ac8f9": {
+    "en": "Check parameter ranges, steps and values.",
+    "zh-Hant": "請檢查參數範圍、步長與數值。"
+  },
+  "m_a2a5d948ec05": {
+    "en": "Check the page-number and watermark settings.",
+    "zh-Hant": "請檢查頁碼與浮水印設定。"
+  },
+  "m_5e48ac80db04": {
+    "en": "Choose a column",
+    "zh-Hant": "選擇欄位"
+  },
+  "m_bcd3641a497c": {
+    "en": "Choose a data source and columns, then create a chart.",
+    "zh-Hant": "選擇資料來源與欄位，再產生圖表。"
+  },
+  "m_de475c1b44b5": {
+    "en": "Choose a saved design",
+    "zh-Hant": "選擇已儲存的設計"
+  },
+  "m_5ff32439d8fa": {
+    "en": "Choose a valid graph window.",
+    "zh-Hant": "請設定有效的繪圖範圍。"
+  },
+  "m_c94cfb0a9922": {
+    "en": "Choose crop focus on image",
+    "zh-Hant": "在圖片上選擇裁切焦點"
+  },
+  "m_7704d378aeed": {
+    "en": "Choose matching X and Y columns before plotting.",
+    "zh-Hant": "請先選擇對應的 X 與 Y 欄位。"
+  },
+  "m_317ff2d5fe8b": {
+    "en": "Choose up to four output sizes.",
+    "zh-Hant": "最多選擇四種輸出尺寸。"
+  },
+  "m_c5dc8ae95ed4": {
+    "en": "Choose up to ten PDFs for batch stamping.",
+    "zh-Hant": "批次蓋印最多可選十份 PDF。"
+  },
+  "m_0bc7cd01c289": {
+    "en": "Choose up to ten PDFs. Reorder pages, choose the stamp range and preview each separate output.",
+    "zh-Hant": "最多選十份 PDF，可調整頁序、選擇蓋印範圍並逐份預覽輸出。"
+  },
+  "m_18fbded198ed": {
+    "en": "Continue local layout",
+    "zh-Hant": "繼續本機版面"
+  },
+  "m_705df42e2b9d": {
+    "en": "Convert selected columns to numbers",
+    "zh-Hant": "將所選欄位轉換為數值"
+  },
+  "m_ea5dd3e6eb7f": {
+    "en": "Could not export the chart.",
+    "zh-Hant": "無法匯出圖表。"
+  },
+  "m_7982a1f996de": {
+    "en": "Create chart",
+    "zh-Hant": "產生圖表"
+  },
+  "m_808a4e8634bc": {
+    "en": "Create the current chart before exporting.",
+    "zh-Hant": "請先產生目前的圖表再匯出。"
+  },
+  "m_1d7b7a507a03": {
+    "en": "Current table view",
+    "zh-Hant": "目前表格檢視"
+  },
+  "m_548c5b4d9972": {
+    "en": "Data source",
+    "zh-Hant": "資料來源"
+  },
+  "m_65f213772b9c": {
+    "en": "Delete layer",
+    "zh-Hant": "刪除圖層"
+  },
+  "m_79f9ac7a48bc": {
+    "en": "Design contains an invalid layer.",
+    "zh-Hant": "設計包含無效的圖層。"
+  },
+  "m_0a92692cd8e8": {
+    "en": "Design contains an invalid value.",
+    "zh-Hant": "設計包含無效的數值。"
+  },
+  "m_13b49c52ad4b": {
+    "en": "Design layout must be smaller than 100 KB.",
+    "zh-Hant": "設計版面必須小於 100 KB。"
+  },
+  "m_42816acfdc01": {
+    "en": "Design loaded. Select source images again for the missing slots.",
+    "zh-Hant": "已載入設計，請為缺少的圖片槽位重新選擇來源圖片。"
+  },
+  "m_ccc9466d972f": {
+    "en": "Design name",
+    "zh-Hant": "設計名稱"
+  },
+  "m_8cd6845b8d82": {
+    "en": "Design workspace",
+    "zh-Hant": "設計工作台"
+  },
+  "m_523e21079b90": {
+    "en": "Download ready PDFs as ZIP",
+    "zh-Hant": "將完成的 PDF 下載為 ZIP"
+  },
+  "m_8dbc608e021e": {
+    "en": "Download sampled CSV",
+    "zh-Hant": "下載取樣 CSV"
+  },
+  "m_7d74a8608f7e": {
+    "en": "Each PDF stays separate. Page totals count only the stamped pages.",
+    "zh-Hant": "每份 PDF 保持獨立，總頁數僅計算本次蓋印的頁面。"
+  },
+  "m_cb1ee8cb964f": {
+    "en": "Ellipse",
+    "zh-Hant": "橢圓"
+  },
+  "m_f7d0fa1f7235": {
+    "en": "Enable numeric conversion for the selected text columns.",
+    "zh-Hant": "請為所選文字欄位啟用數值轉換。"
+  },
+  "m_8e9d3abaf1fd": {
+    "en": "Enable up to four sizes. Each size uses the selected crop focus.",
+    "zh-Hant": "最多啟用四種尺寸，各尺寸共用選定的裁切焦點。"
+  },
+  "m_bf930788929a": {
+    "en": "Export image",
+    "zh-Hant": "匯出圖片"
+  },
+  "m_34c26a577270": {
+    "en": "Fill frame",
+    "zh-Hant": "填滿圖片框"
+  },
+  "m_294736152034": {
+    "en": "Fit image",
+    "zh-Hant": "完整顯示圖片"
+  },
+  "m_e3ffd12290c4": {
+    "en": "Functions · y = f(x)",
+    "zh-Hant": "函數 · y = f(x)"
+  },
+  "m_8067a6fb538e": {
+    "en": "Give the design a name.",
+    "zh-Hant": "請為設計命名。"
+  },
+  "m_53b5a6edb59e": {
+    "en": "Graph ready · radians · undefined values remain gaps.",
+    "zh-Hant": "圖形已完成 · 弧度制 · 無定義處保留空隙。"
+  },
+  "m_25814bcd25a5": {
+    "en": "Graph settings contain an invalid value.",
+    "zh-Hant": "繪圖設定包含無效的值。"
+  },
+  "m_3ab82e7b8241": {
+    "en": "Header / footer alignment",
+    "zh-Hant": "頁首／頁尾對齊"
+  },
+  "m_7e6fefff0f0a": {
+    "en": "Hidden",
+    "zh-Hant": "已隱藏"
+  },
+  "m_20b48f2534d2": {
+    "en": "Image exported. The layout remains editable.",
+    "zh-Hant": "圖片已匯出，版面仍可繼續編輯。"
+  },
+  "m_08e74b64d3c4": {
+    "en": "Image fit",
+    "zh-Hant": "圖片適配"
+  },
+  "m_e05a67eff076": {
+    "en": "Import design JSON",
+    "zh-Hant": "匯入設計 JSON"
+  },
+  "m_bf38673f0b9b": {
+    "en": "Import images",
+    "zh-Hant": "匯入圖片"
+  },
+  "m_84e137547b5a": {
+    "en": "Layer properties",
+    "zh-Hant": "圖層屬性"
+  },
+  "m_0bcd66e677f4": {
+    "en": "Layers",
+    "zh-Hant": "圖層"
+  },
+  "m_57b9b0fcf9c3": {
+    "en": "Layout and text can be saved. Images must be selected again after reopening.",
+    "zh-Hant": "可儲存版面與文字，重新開啟後需重新選擇圖片。"
+  },
+  "m_58eb9032e3bb": {
+    "en": "Left",
+    "zh-Hant": "靠左"
+  },
+  "m_22089151613f": {
+    "en": "Line chart",
+    "zh-Hant": "折線圖"
+  },
+  "m_a97b1ae350e4": {
+    "en": "Local recovery could not be saved. Download a JSON backup.",
+    "zh-Hant": "無法儲存本機恢復副本，請下載 JSON 備份。"
+  },
+  "m_8554c8ef741a": {
+    "en": "Multiple output sizes",
+    "zh-Hant": "多尺寸輸出"
+  },
+  "m_c8df86a7cec0": {
+    "en": "My design",
+    "zh-Hant": "我的設計"
+  },
+  "m_2781f2d9058e": {
+    "en": "New design",
+    "zh-Hant": "新增設計"
+  },
+  "m_e826ffc001a5": {
+    "en": "No local design recovery.",
+    "zh-Hant": "目前沒有本機設計恢復副本。"
+  },
+  "m_47f673d2ffae": {
+    "en": "Override this PDF",
+    "zh-Hant": "覆寫這份 PDF 的設定"
+  },
+  "m_e68b36b17cbd": {
+    "en": "Parameters",
+    "zh-Hant": "參數"
+  },
+  "m_4660048e13af": {
+    "en": "Please wait for the current import.",
+    "zh-Hant": "請等待目前的匯入完成。"
+  },
+  "m_f1854d51d964": {
+    "en": "Please wait for the current operation.",
+    "zh-Hant": "請等待目前操作完成。"
+  },
+  "m_1f16427f682d": {
+    "en": "Plot / retry",
+    "zh-Hant": "繪圖／重試"
+  },
+  "m_15059b9aa0a5": {
+    "en": "Plot the current settings before exporting.",
+    "zh-Hant": "請先依目前設定繪圖再匯出。"
+  },
+  "m_1ba76ea7e3d9": {
+    "en": "Poster",
+    "zh-Hant": "海報"
+  },
+  "m_cc7c81638337": {
+    "en": "Prepare the selected table or query result first.",
+    "zh-Hant": "請先準備選定的表格或查詢結果。"
+  },
+  "m_a77b712b2ae0": {
+    "en": "Prepare this PDF before previewing.",
+    "zh-Hant": "請先產生這份 PDF 再預覽。"
+  },
+  "m_fa5e334d249a": {
+    "en": "Preparing graph…",
+    "zh-Hant": "正在準備圖形…"
+  },
+  "m_f53f8ffd1e94": {
+    "en": "Preview PDF",
+    "zh-Hant": "預覽的 PDF"
+  },
+  "m_c310c6633a6b": {
+    "en": "Preview output size",
+    "zh-Hant": "預覽輸出尺寸"
+  },
+  "m_b22de024e159": {
+    "en": "Preview result",
+    "zh-Hant": "預覽結果"
+  },
+  "m_6592047557ae": {
+    "en": "Refresh columns",
+    "zh-Hant": "更新欄位"
+  },
+  "m_df2760951583": {
+    "en": "Replace the current design?",
+    "zh-Hant": "要取代目前的設計嗎？"
+  },
+  "m_ce89ae822e8b": {
+    "en": "Reset view",
+    "zh-Hant": "重設視野"
+  },
+  "m_61db889b2d9f": {
+    "en": "Retry this PDF",
+    "zh-Hant": "重試這份 PDF"
+  },
+  "m_883361d5d682": {
+    "en": "Right",
+    "zh-Hant": "靠右"
+  },
+  "m_039de9dce407": {
+    "en": "Save design",
+    "zh-Hant": "儲存設計"
+  },
+  "m_4719e927019d": {
+    "en": "Scatter plot",
+    "zh-Hant": "散點圖"
+  },
+  "m_66f0d14a3ae5": {
+    "en": "Select a layer to edit its properties.",
+    "zh-Hant": "選擇圖層以編輯屬性。"
+  },
+  "m_92bff1fdf4b3": {
+    "en": "Select image for this slot",
+    "zh-Hant": "為此槽位選擇圖片"
+  },
+  "m_4ff085ee93c1": {
+    "en": "Select the missing images before exporting.",
+    "zh-Hant": "匯出前請先補齊缺少的圖片。"
+  },
+  "m_f6cfe26ac4a7": {
+    "en": "Send backward",
+    "zh-Hant": "下移一層"
+  },
+  "m_4034c78eb56f": {
+    "en": "Settings changed. Previous PDF results remain available below.",
+    "zh-Hant": "設定已變更，先前的 PDF 結果仍可在下方使用。"
+  },
+  "m_ebf33682ec66": {
+    "en": "Show legend",
+    "zh-Hant": "顯示圖例"
+  },
+  "m_3a0665a0c8de": {
+    "en": "Size {0}",
+    "zh-Hant": "尺寸 {0}"
+  },
+  "m_f332afb8adfc": {
+    "en": "Size 1",
+    "zh-Hant": "尺寸 1"
+  },
+  "m_18df41af2dfb": {
+    "en": "Size 2",
+    "zh-Hant": "尺寸 2"
+  },
+  "m_01f5ad280438": {
+    "en": "Size 3",
+    "zh-Hant": "尺寸 3"
+  },
+  "m_bd0f2c8dfd8b": {
+    "en": "Size 4",
+    "zh-Hant": "尺寸 4"
+  },
+  "m_f2648c8a97d4": {
+    "en": "Square post",
+    "zh-Hant": "方形貼文"
+  },
+  "m_52759bad8937": {
+    "en": "Stamp text does not fit this page. Reduce font size or margins.",
+    "zh-Hant": "蓋印文字超出此頁可用範圍，請縮小字型或邊距。"
+  },
+  "m_db9832e74472": {
+    "en": "Supported functions",
+    "zh-Hant": "支援的函數"
+  },
+  "m_9a5e5afef6f2": {
+    "en": "Text alignment",
+    "zh-Hant": "文字對齊"
+  },
+  "m_72dd4d1b29af": {
+    "en": "The design changed. Import the images again.",
+    "zh-Hant": "設計已變更，請重新匯入圖片。"
+  },
+  "m_8e986b602531": {
+    "en": "There are no numeric values to plot.",
+    "zh-Hant": "沒有可繪圖的數值。"
+  },
+  "m_733ff198312e": {
+    "en": "This browser could not start the graph worker.",
+    "zh-Hant": "此瀏覽器無法啟動繪圖 Worker。"
+  },
+  "m_18c406364bea": {
+    "en": "Top center",
+    "zh-Hant": "上方置中"
+  },
+  "m_d83cbef9db1b": {
+    "en": "Top right",
+    "zh-Hant": "右上"
+  },
+  "m_0fcc9d09de99": {
+    "en": "Transparent background",
+    "zh-Hant": "透明背景"
+  },
+  "m_17b7e4c8c5b1": {
+    "en": "Trigonometric functions use radians.",
+    "zh-Hant": "三角函數使用弧度。"
+  },
+  "m_201f2cf119cf": {
+    "en": "Unsaved changes · layout recovery is local. Images stay in this tab.",
+    "zh-Hant": "尚未儲存 · 版面恢復副本僅保存在本機，圖片留在此分頁。"
+  },
+  "m_5c48e0ff09ea": {
+    "en": "Updating graph…",
+    "zh-Hant": "正在更新圖形…"
+  },
+  "m_e870caef21d5": {
+    "en": "Use a version 1 design with up to 100 layers.",
+    "zh-Hant": "請使用版本 1 的設計，最多 100 個圖層。"
+  },
+  "m_8356be8050c8": {
+    "en": "Use distinct whole output sizes, up to 40 megapixels each.",
+    "zh-Hant": "請使用不重複的整數尺寸，每份輸出最多 4,000 萬像素。"
+  },
+  "m_1e1d7f577596": {
+    "en": "Use expressions up to 500 characters.",
+    "zh-Hant": "每條運算式最多 500 個字元。"
+  },
+  "m_40e3f0fd13d1": {
+    "en": "Use one to eight functions.",
+    "zh-Hant": "請使用一至八條函數。"
+  },
+  "m_c9a5cc543d82": {
+    "en": "Use up to 10 images and 100 MB in this design.",
+    "zh-Hant": "每份設計最多使用 10 張圖片、合計 100 MB。"
+  },
+  "m_211797495e8b": {
+    "en": "Use x, a–d and the supported numeric functions only.",
+    "zh-Hant": "僅可使用 x、a–d 與支援的數值函數。"
+  },
+  "m_302b033af277": {
+    "en": "Use {page}, {pages} and {filename}. Continuous numbering uses the shared starting number.",
+    "zh-Hant": "可使用 {page}、{pages} 與 {filename}。連續編號採用共用起始頁碼。"
+  },
+  "m_7e58e2314fa6": {
+    "en": "Video cover",
+    "zh-Hant": "影片封面"
+  },
+  "m_01d4a6723eda": {
+    "en": "X axis label",
+    "zh-Hant": "X 軸標籤"
+  },
+  "m_31069f879f17": {
+    "en": "X column",
+    "zh-Hant": "X 欄位"
+  },
+  "m_ecdd55d020c7": {
+    "en": "Y axis label",
+    "zh-Hant": "Y 軸標籤"
+  },
+  "m_ab2d9319daa0": {
+    "en": "Y column",
+    "zh-Hant": "Y 欄位"
+  },
+  "m_a21563a45c7b": {
+    "en": "Your headline",
+    "zh-Hant": "你的標題"
+  },
+  "m_0da4c52ad1a2": {
+    "en": "{0} PDF results ready. Original files are unchanged.",
+    "zh-Hant": "已完成 {0} 份 PDF，原始檔案維持不變。"
+  },
+  "m_5390438ae181": {
+    "en": "Design saved to your account.",
+    "zh-Hant": "設計已儲存至你的帳號。"
+  },
+  "m_bdd1d5240577": {
+    "en": "Design saved on this device.",
+    "zh-Hant": "設計已儲存在此裝置。"
+  },
+  "m_a87c5cc6c88a": {
+    "en": "Saved version. Newer changes are not saved yet.",
+    "zh-Hant": "已儲存此版本，較新的修改尚未儲存。"
+  },
+  "m_175756294a5a": {
+    "en": "Graph calculation took too long. Simplify the expressions and retry.",
+    "zh-Hant": "繪圖計算逾時，請簡化運算式後重試。"
+  },
+  "m_8e8536adb172": {
+    "en": "Graph files could not load. Retry plotting.",
+    "zh-Hant": "無法載入繪圖檔案，請重試。"
+  },
+  "m_ddd01b256a21": {
+    "en": "This expression is too complex.",
+    "zh-Hant": "此運算式過於複雜。"
+  },
+  "m_53c8b7fae38e": {
+    "en": "Design canvas",
+    "zh-Hant": "設計畫布"
+  },
+  "m_d17d81dc11d1": {
+    "en": "Canvas width",
+    "zh-Hant": "畫布寬度"
+  },
+  "m_ff77c6d96344": {
+    "en": "Canvas height",
+    "zh-Hant": "畫布高度"
+  },
+  "m_32d3a9a58786": {
+    "en": "Crop focus preview",
+    "zh-Hant": "裁切焦點預覽"
+  },
+  "m_a7740dd35264": {
+    "en": "Crop focus · horizontal",
+    "zh-Hant": "裁切焦點 · 水平"
+  },
+  "m_c330aad936a6": {
+    "en": "Crop focus · vertical",
+    "zh-Hant": "裁切焦點 · 垂直"
+  },
+  "m_c823d655d352": {
+    "en": "Output width",
+    "zh-Hant": "輸出寬度"
+  },
+  "m_ee369993184b": {
+    "en": "Output height",
+    "zh-Hant": "輸出高度"
+  },
+  "m_c4a922660fbc": {
+    "en": "Assets and layers",
+    "zh-Hant": "素材與圖層"
+  },
+  "m_4571a33e4b96": {
+    "en": "Function graph. Drag to pan; use plus and minus to zoom.",
+    "zh-Hant": "函數圖形。拖動可平移，以加號和減號縮放。"
+  },
+  "m_77eac8904206": {
+    "en": "Function expression",
+    "zh-Hant": "函數運算式"
+  },
+  "m_6c0739025791": {
+    "en": "Show function",
+    "zh-Hant": "顯示函數"
+  },
+  "m_2ce5c3d7bb78": {
+    "en": "Remove function",
+    "zh-Hant": "移除函數"
+  },
+  "m_0299f5cccaad": {
+    "en": "Graph coordinates",
+    "zh-Hant": "繪圖座標"
+  },
+  "m_53baad3f996c": {
+    "en": "X minimum",
+    "zh-Hant": "X 最小值"
+  },
+  "m_1c473b58ab0a": {
+    "en": "X maximum",
+    "zh-Hant": "X 最大值"
+  },
+  "m_bbd9fd0dfeb8": {
+    "en": "Y minimum",
+    "zh-Hant": "Y 最小值"
+  },
+  "m_bc4269eb8406": {
+    "en": "Y maximum",
+    "zh-Hant": "Y 最大值"
+  },
+  "m_2ae6cead497e": {
+    "en": "Page number format",
+    "zh-Hant": "頁碼格式"
+  },
+  "m_ba5caa4285a8": {
+    "en": "Header",
+    "zh-Hant": "頁首"
+  },
+  "m_26c87bb51e69": {
+    "en": "Footer",
+    "zh-Hant": "頁尾"
+  },
+  "m_1f9525fb2843": {
+    "en": "Margin · points",
+    "zh-Hant": "邊距 · 點"
+  },
+  "m_c1b2556e6715": {
+    "en": "Page-number font size",
+    "zh-Hant": "頁碼字型大小"
+  },
+  "m_97689082dc11": {
+    "en": "Skip the first output page of each PDF",
+    "zh-Hant": "略過每份 PDF 的第一張輸出頁面"
+  },
+  "m_4a336419ba8a": {
+    "en": "Continue numbering across PDFs",
+    "zh-Hant": "跨 PDF 連續編號"
+  },
+  "m_18e0865aa7ae": {
+    "en": "Watermark angle",
+    "zh-Hant": "浮水印角度"
+  },
+  "m_a594dc1646d2": {
+    "en": "Watermark horizontal position",
+    "zh-Hant": "浮水印水平位置"
+  },
+  "m_793ba36724b8": {
+    "en": "Watermark vertical position",
+    "zh-Hant": "浮水印垂直位置"
+  },
+  "m_b16ce75a395f": {
+    "en": "Image ready in this tab",
+    "zh-Hant": "圖片已在此分頁備妥"
+  },
+  "m_f03d8cc0b6ad": {
+    "en": "Missing image · select its source again",
+    "zh-Hant": "缺少圖片 · 請重新選擇來源"
+  },
+  "m_69f0d733147a": {
+    "en": "Find 33 browser tools for files, images, text, learning and everyday tasks.",
+    "zh-Hant": "探索 33 個瀏覽器工具，輕鬆處理檔案、圖片、文字、學習與日常工作。"
+  },
+  "m_7257ad1a99e7": {
+    "en": "Make your next idea visual.",
+    "zh-Hant": "把下一個想法化為視覺作品。"
+  },
+  "m_db7f21012f60": {
+    "en": "Explore a function. Move a parameter.",
+    "zh-Hant": "探索函數，調整參數。"
+  },
+  "m_5f358fbc723b": {
+    "en": "Create a single canvas with up to 100 layers and 10 local images / 100 MB.",
+    "zh-Hant": "建立單張畫布，最多 100 個圖層與 10 張本機圖片，合計 100 MB。"
+  },
+  "m_57e79e2665ba": {
+    "en": "Drag layers or use numeric properties. Use arrow keys on the canvas to nudge a selected layer.",
+    "zh-Hant": "可拖動圖層或輸入屬性數值，在畫布上使用方向鍵微調選定圖層。"
+  },
+  "m_484a73906de7": {
+    "en": "Save layout and text to Workspace. Images must be selected again after reopening.",
+    "zh-Hant": "將版面與文字儲存至工作區，重新開啟後需重新選擇圖片。"
+  },
+  "m_53acf79a465b": {
+    "en": "Plot up to eight functions with parameters a, b, c and d. Trigonometric functions use radians.",
+    "zh-Hant": "最多繪製八條函數，支援 a、b、c、d 參數；三角函數採弧度。"
+  },
+  "m_08747e15d42b": {
+    "en": "Drag to pan and scroll to zoom. Undefined and non-real samples remain gaps.",
+    "zh-Hant": "拖動可平移，聚焦後捲動可縮放；無定義或非實數取樣保留空隙。"
+  },
+  "m_716277364d0f": {
+    "en": "Recipes store expressions and view settings only. Charts and sampled data stay local.",
+    "zh-Hant": "配方只儲存運算式與視野設定，圖表和取樣資料留在本機。"
+  },
+  "m_f0be86d2ac69": {
+    "en": "Lock layer",
+    "zh-Hant": "鎖定圖層"
+  },
+  "m_0639a498d032": {
+    "en": "Hide layer",
+    "zh-Hant": "隱藏圖層"
+  },
+  "m_e3e7ee696a52": {
+    "en": "Design Studio",
+    "zh-Hant": "視覺設計"
+  },
+  "m_54a663c33480": {
+    "en": "Design posters, social images and video covers with local images, text and reusable layouts.",
+    "zh-Hant": "以本機圖片、文字與可重用版面，製作海報、社群圖片與影片封面。"
+  },
+  "m_fb08ba0e40da": {
+    "en": "Graph Studio",
+    "zh-Hant": "函數繪圖"
+  },
+  "m_a8a8d6fb0b67": {
+    "en": "Plot 2D functions with parameter sliders, pan and zoom, then export charts and sampled data.",
+    "zh-Hant": "使用參數滑桿、平移與縮放探索二維函數，並匯出圖形與取樣資料。"
+  },
+  "m_563293af4c50": {
+    "en": "{0} × {1} · {2} layers",
+    "zh-Hant": "{0} × {1} · {2} 個圖層"
+  },
+  "m_918863aea029": {
+    "en": "Range and step",
+    "zh-Hant": "範圍與步長"
+  },
+  "m_54c0a45e0dd4": {
+    "en": "Some PDFs failed. Finished results are kept; retry the failed files.",
+    "zh-Hant": "部分 PDF 處理失敗，已保留完成的結果，請重試失敗項目。"
+  },
+  "m_977f1159a282": {
+    "en": "Focal crop",
+    "zh-Hant": "焦點裁切"
+  },
+  "m_859a27dddfcb": {
+    "en": "Enable ratio crop",
+    "zh-Hant": "啟用比例裁切"
+  },
+  "m_39bba29c6a35": {
+    "en": "Story image",
+    "zh-Hant": "限時動態圖片"
+  },
+  "m_11e94da6e374": {
+    "en": "Chart recipes",
+    "zh-Hant": "圖表配方"
+  },
+  "m_a39649ff2fa4": {
+    "en": "Stamp recipes",
+    "zh-Hant": "蓋印配方"
+  },
+  "m_3fadef6a392c": {
+    "en": "Design Studio saves layout, text and image-slot names only. Images stay in this tab and must be selected again after reopening. Graph and chart recipes save expressions, column mappings and display settings, not sampled data or query results. Design account saves are manual; local layout recovery is separated by identity.",
+    "zh-Hant": "視覺設計只儲存版面、文字與圖片槽位名稱。圖片留在此分頁，重新開啟後需重新選取。函數與圖表配方僅保存運算式、欄位映射及顯示設定，不包含取樣資料或查詢結果。設計儲存至帳號需手動操作；本機版面恢復副本按身份隔離。"
+  }
+}

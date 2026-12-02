@@ -4,6 +4,7 @@ import {
   validateImageRecipe,
   orientedCrop,
   drawWatermark,
+  imageVariants,
 } from "./image-recipe-core.js";
 import { image, canvasBlob, status } from "./common.js";
 import { uiJoin, uiMsg, uiText } from "../site/ui.js";
@@ -16,7 +17,7 @@ export function imageRecipes(context) {
   options.append(summary, recipeBody);
   const enabledSteps = {
     orientation: "Orientation",
-    crop: "Centered crop",
+    crop: "Focal crop",
     watermark: "Watermark",
   };
   function paintSummary() {
@@ -57,7 +58,7 @@ export function imageRecipes(context) {
   recipeBody.append(field("Rotation", controls.rotation));
   check("flipX", "Flip horizontal");
   check("flipY", "Flip vertical");
-  check("crop", "Enable centered crop");
+  check("crop", "Enable ratio crop");
   controls.ratio = select([
     ["1", "1:1"],
     ["1.333333333333", "4:3"],
@@ -65,6 +66,148 @@ export function imageRecipes(context) {
     [".5625", "9:16"],
   ]);
   recipeBody.append(field("Crop ratio", controls.ratio));
+  input("focusX", "Crop focus · horizontal", {
+    type: "number",
+    min: 0,
+    max: 1,
+    step: 0.001,
+    value: 0.5,
+  });
+  input("focusY", "Crop focus · vertical", {
+    type: "number",
+    min: 0,
+    max: 1,
+    step: 0.001,
+    value: 0.5,
+  });
+  const focusCanvas = el("canvas", "", {
+    width: 640,
+    height: 360,
+    class: "image-focus-canvas",
+    tabIndex: 0,
+    "aria-label": "Crop focus preview",
+  });
+  focusCanvas.hidden = true;
+  let focusImage = null;
+  const paintFocus = () => {
+    if (!focusImage) return;
+    const ctx = focusCanvas.getContext("2d");
+    ctx.clearRect(0, 0, focusCanvas.width, focusCanvas.height);
+    ctx.drawImage(focusImage, 0, 0, focusCanvas.width, focusCanvas.height);
+    const x = +controls.focusX.value * focusCanvas.width,
+      y = +controls.focusY.value * focusCanvas.height;
+    ctx.strokeStyle = "#efc4e7";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(x - 15, y);
+    ctx.lineTo(x + 15, y);
+    ctx.moveTo(x, y - 15);
+    ctx.lineTo(x, y + 15);
+    ctx.stroke();
+  };
+  recipeBody.append(
+    button("Choose crop focus on image", async () => {
+      if (!validate()) return;
+      flush();
+      const file = context.files[Math.max(0, selected)];
+      if (!file) throw Error("Choose images first.");
+      const token = file,
+        rotation = read().rotation,
+        img = await image(file);
+      if (
+        context.files[Math.max(0, selected)] !== token ||
+        rotation !== read().rotation
+      )
+        return;
+      if (focusImage) focusImage.width = focusImage.height = 0;
+      const oriented = orientedCrop(img, { ...read(), crop: false });
+      focusCanvas.width = Math.min(640, oriented.width);
+      focusCanvas.height = Math.max(
+        1,
+        Math.round((focusCanvas.width * oriented.height) / oriented.width),
+      );
+      focusImage = document.createElement("canvas");
+      focusImage.width = focusCanvas.width;
+      focusImage.height = focusCanvas.height;
+      focusImage
+        .getContext("2d")
+        .drawImage(oriented, 0, 0, focusImage.width, focusImage.height);
+      oriented.width = oriented.height = 0;
+      focusCanvas.hidden = false;
+      paintFocus();
+    }),
+    focusCanvas,
+  );
+  focusCanvas.onpointerdown = (e) => {
+    const box = focusCanvas.getBoundingClientRect();
+    controls.focusX.value = Math.max(
+      0,
+      Math.min(1, (e.clientX - box.left) / box.width),
+    ).toFixed(3);
+    controls.focusY.value = Math.max(
+      0,
+      Math.min(1, (e.clientY - box.top) / box.height),
+    ).toFixed(3);
+    flush();
+    context.stale();
+    paintFocus();
+  };
+  focusCanvas.onkeydown = (e) => {
+    if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key))
+      return;
+    e.preventDefault();
+    const n =
+      e.key === "ArrowLeft" || e.key === "ArrowRight"
+        ? controls.focusX
+        : controls.focusY;
+    n.value = Math.max(
+      0,
+      Math.min(
+        1,
+        +n.value +
+          (e.key === "ArrowLeft" || e.key === "ArrowUp" ? -0.01 : 0.01),
+      ),
+    ).toFixed(3);
+    flush();
+    context.stale();
+    paintFocus();
+  };
+  const variantBox = el("fieldset", "", { class: "image-variants" });
+  variantBox.append(
+    el("legend", "Multiple output sizes"),
+    el(
+      "p",
+      "Enable up to four sizes. Each size uses the selected crop focus.",
+      { class: "muted small" },
+    ),
+  );
+  const variantControls = [
+    [1080, 1080],
+    [1080, 1920],
+    [1280, 720],
+    [1080, 1440],
+  ].map(([width, height], i) => {
+    const enabled = el("input", "", { type: "checkbox" }),
+      w = el("input", "", {
+        type: "number",
+        min: 1,
+        max: 12000,
+        value: width,
+        "aria-label": "Output width",
+      }),
+      h = el("input", "", {
+        type: "number",
+        min: 1,
+        max: 12000,
+        value: height,
+        "aria-label": "Output height",
+      });
+    const caption = el("label");
+    caption.append(el("span", uiMsg("Size {0}", [i + 1])), enabled);
+    variantBox.append(row(caption, w, el("span", "×"), h));
+    return { enabled, w, h };
+  });
+  recipeBody.append(variantBox);
   check("resize", "Enable resize", true);
   check("watermark", "Enable watermark");
   input("text", "Watermark text", { maxLength: 100 });
@@ -130,6 +273,9 @@ export function imageRecipes(context) {
       format: base.format.value,
       quality: +base.quality.value / 100,
       targetKiB: +base.targetKiB.value || 0,
+      variants: variantControls
+        .filter((v) => v.enabled.checked)
+        .map((v) => ({ width: +v.w.value, height: +v.h.value })),
     });
   function write(s) {
     loading = true;
@@ -141,15 +287,27 @@ export function imageRecipes(context) {
     base.format.value = s.format;
     base.quality.value = s.quality * 100;
     base.targetKiB.value = s.targetKiB || "";
+    variantControls.forEach((v, i) => {
+      v.enabled.checked = !!s.variants[i];
+      if (s.variants[i]) {
+        v.w.value = s.variants[i].width;
+        v.h.value = s.variants[i].height;
+      }
+    });
+    focusCanvas.hidden = true;
     document.querySelector("#quality-value").value = s.quality * 100 + "%";
     loading = false;
     base.format.dispatchEvent(new Event("change"));
     paintSummary();
   }
   function invalidSetting() {
-    return [...Object.values(controls), ...Object.values(base)].find(
-      (input) => input.willValidate && !input.validity.valid,
-    );
+    return [
+      ...Object.values(controls),
+      ...Object.values(base),
+      ...variantControls
+        .filter((v) => v.enabled.checked)
+        .flatMap((v) => [v.w, v.h]),
+    ].find((input) => input.willValidate && !input.validity.valid);
   }
   function validate() {
     const invalid = invalidSetting();
@@ -161,11 +319,16 @@ export function imageRecipes(context) {
   }
   function flush() {
     if (loading || invalidSetting()) return;
-    if (selected < 0) global = read();
-    else if (enable.checked) overrides.set(selected, read());
+    try {
+      if (selected < 0) global = read();
+      else if (enable.checked) overrides.set(selected, read());
+    } catch {
+      /* 整組驗證時顯示錯誤，不覆蓋上次有效配方。 */
+    }
   }
   recipeBody.addEventListener("input", () => {
     paintSummary();
+    paintFocus();
     flush();
     context.stale();
   });
@@ -237,18 +400,35 @@ export function imageRecipes(context) {
       class: "muted small",
     });
   options.append(
+    field(
+      "Preview output size",
+      (() => {
+        const n = select([
+          ["0", "Size 1"],
+          ["1", "Size 2"],
+          ["2", "Size 3"],
+          ["3", "Size 4"],
+        ]);
+        n.id = "image-preview-variant";
+        return n;
+      })(),
+    ),
     button("Preview selected image", async () => {
       if (!validate()) return;
       flush();
       const i = Math.max(0, selected),
         file = context.files[i];
       if (!file) throw Error("Choose images first.");
-      const s = overrides.get(i) || global,
+      const s =
+          imageVariants(overrides.get(i) || global)[
+            +document.querySelector("#image-preview-variant").value
+          ] || imageVariants(overrides.get(i) || global)[0],
         original = await image(file),
         source = orientedCrop(original, s),
         out = document.createElement("canvas");
       out.width = s.resize ? s.width : source.width;
-      out.height = Math.round((out.width * source.height) / source.width);
+      out.height =
+        s.height || Math.round((out.width * source.height) / source.width);
       if (out.width * out.height > 40000000 || out.height > 12000)
         throw Error("Target image is too large. Reduce the width.");
       out.getContext("2d").drawImage(source, 0, 0, out.width, out.height);
@@ -298,12 +478,23 @@ export function imageRecipes(context) {
     (s) => ({ width: s.width, format: s.format, quality: s.quality * 100 }),
   );
   return {
-    validate,
+    validate() {
+      if (!validate()) return false;
+      try {
+        read();
+        return true;
+      } catch (e) {
+        options.open = true;
+        status(uiMsg(e.message), true);
+        return false;
+      }
+    },
     get(i) {
       flush();
       return overrides.get(i) || global;
     },
     prepare: orientedCrop,
     watermark: drawWatermark,
+    variants: imageVariants,
   };
 }

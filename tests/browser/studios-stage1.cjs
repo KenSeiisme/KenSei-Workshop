@@ -54,7 +54,7 @@ const base = process.env.TEST_BASE_URL || "http://127.0.0.1:8771";
         document.querySelectorAll('[aria-label="Image settings scope"] option')
           .length === 3,
     );
-    await p.getByLabel("Enable centered crop", { exact: true }).check();
+    await p.getByLabel("Enable ratio crop", { exact: true }).check();
     await p.fill("#image-width", "120");
     await p.click("#image-process");
     await p.waitForFunction(

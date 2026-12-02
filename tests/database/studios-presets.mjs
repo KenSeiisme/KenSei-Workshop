@@ -29,6 +29,7 @@ const tools = [
   "image-to-text",
   "markdown-studio",
   "audio-studio",
+  "graph-studio",
 ];
 for (const tool of tools)
   await as("authenticated", a, () =>
@@ -65,8 +66,46 @@ assert.equal(
       db.query("select * from public.workspace_items"),
     )
   ).rows.length,
-  7,
+  tools.length + 1,
 );
+await as("authenticated", a, () =>
+  db.query(
+    "insert into public.workspace_items(user_id,id,type,data) values($1,'design','draft',$2)",
+    [
+      a,
+      JSON.stringify({
+        tool: "design-studio",
+        name: "Poster",
+        design: {
+          version: 1,
+          width: 1080,
+          height: 1080,
+          elements: [],
+          background: "#211b2e",
+          transparent: false,
+        },
+      }),
+    ],
+  ),
+);
+for (const [tool, kind] of [
+  ["data-studio", "chart"],
+  ["pdf-toolkit", "stamp"],
+])
+  await as("authenticated", a, () =>
+    db.query(
+      "insert into public.workspace_items(user_id,id,type,data) values($1,$2,'preset',$3)",
+      [
+        a,
+        kind,
+        JSON.stringify({
+          tool,
+          name: kind,
+          recipe: { version: 1, kind, settings: {} },
+        }),
+      ],
+    ),
+  );
 assert.equal(
   (
     await as("authenticated", b, () =>
@@ -109,5 +148,5 @@ assert.equal(old.width, 320);
 assert.equal(old.quality, 80);
 await db.close();
 console.log(
-  "PASS six recipe types, unchanged legacy image fields, anonymous rejection and cross-account preset RLS",
+  "PASS seven recipe types, design draft, chart/stamp kinds, legacy fields, anonymous rejection and cross-account RLS",
 );

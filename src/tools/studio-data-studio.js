@@ -166,6 +166,7 @@ export async function init() {
   }
   function stale() {
     dirty = true;
+    window.dispatchEvent(new Event("data-view-change"));
     exports.dataset.stale = "true";
     uiText(
       status,
@@ -642,6 +643,7 @@ export async function init() {
         return;
       }
       dirty = false;
+      window.dispatchEvent(new Event("data-view-change"));
       delete exports.dataset.stale;
       drawResult();
       uiText(status, uiMsg("Query complete. No source data was changed."));
@@ -708,5 +710,6 @@ export async function init() {
     validateAnalysisRecipe,
   );
   window.addEventListener("pagehide", stopWorker);
+  window.KenseiAnalysisView = () => (result && !dirty ? result : null);
   drawResult();
 }

@@ -46,26 +46,6 @@
       "sourceHash": "187762801da597a00db9ecdf882421f4985368ee1c22c70eb07c069c03f61742"
     },
     {
-      "route": "tools",
-      "locale": "en",
-      "file": "en/tools.png",
-      "width": 1200,
-      "height": 630,
-      "bytes": 261242,
-      "sha256": "b30fd795ad494189bc647d7f3cf548a9993936e6fa74da3bae033b60a62246bb",
-      "sourceHash": "6976b57a3ac8dc13a49cbafdd1a43064dbd5bd3ae508e1f970b9621dd5151648"
-    },
-    {
-      "route": "tools",
-      "locale": "zh-Hant",
-      "file": "zh-hant/tools.png",
-      "width": 1200,
-      "height": 630,
-      "bytes": 251328,
-      "sha256": "09c405f4d16dfb896d3337b9497f48ba32b624890c3e4b9e114986bd64dd4cbb",
-      "sourceHash": "222d3eef8402634437ff37bafe7036c7eac18cc33133a12e9e9c7ad1238ecc9b"
-    },
-    {
       "route": "tools/image-studio",
       "locale": "en",
       "file": "en/tools-image-studio.png",
@@ -1124,6 +1104,66 @@
       "bytes": 257263,
       "sha256": "3fdfc3c8e1799f7e340661b31c4dc045e86f8ce456b63d0b8a396d9a7a21f75d",
       "sourceHash": "b65c2caf4b5737e8d2612abd492afe0f0d07fa0865b6980ef4f657c6f6972d3c"
+    },
+    {
+      "route": "tools/design-studio",
+      "locale": "en",
+      "file": "en/tools-design-studio.png",
+      "width": 1200,
+      "height": 630,
+      "bytes": 269059,
+      "sha256": "f05b0f1fec4d45749c6d2405a9f900a682607ea53e3e50056a927b94c9505466",
+      "sourceHash": "1f90cb347462ea77181e95c4d9212b90a6148719aa12ad2d0cea993e51672d70"
+    },
+    {
+      "route": "tools/design-studio",
+      "locale": "zh-Hant",
+      "file": "zh-hant/tools-design-studio.png",
+      "width": 1200,
+      "height": 630,
+      "bytes": 254841,
+      "sha256": "80ddeb996a26dfd09b4d083ed59eb33e57348f8027d5c57e6c765d97e96110de",
+      "sourceHash": "197c058a7620e55281101bd09b0c49ac652b61a543c645c3c907a382550d462a"
+    },
+    {
+      "route": "tools/graph-studio",
+      "locale": "en",
+      "file": "en/tools-graph-studio.png",
+      "width": 1200,
+      "height": 630,
+      "bytes": 267663,
+      "sha256": "82ec978349aef717078df20c16f7a2d4c16ae7d38fc269d4aeaba061365dbe00",
+      "sourceHash": "cf222d2635f7bc21c5f0f9cb18b42c51ad979674a43bcd388167ee8d56185073"
+    },
+    {
+      "route": "tools/graph-studio",
+      "locale": "zh-Hant",
+      "file": "zh-hant/tools-graph-studio.png",
+      "width": 1200,
+      "height": 630,
+      "bytes": 259054,
+      "sha256": "c88ac59c586168d9ba3d79f9fc52a6f45bb33739e47ee4761cb60994bf3cdba8",
+      "sourceHash": "2656b983af975682de24afc112118a01f5ed1c9e02bff161963c15a996ef4724"
+    },
+    {
+      "route": "tools",
+      "locale": "en",
+      "file": "en/tools.png",
+      "width": 1200,
+      "height": 630,
+      "bytes": 259485,
+      "sha256": "3fa0be9def8ceb5584cb846a2a6bbe94022408a78d65ccce35566a2c2478ecad",
+      "sourceHash": "b328bc32c69c08469af42bf05c19a7a3a07d2f3ab0cbfa8f7bad667fa2ce6e87"
+    },
+    {
+      "route": "tools",
+      "locale": "zh-Hant",
+      "file": "zh-hant/tools.png",
+      "width": 1200,
+      "height": 630,
+      "bytes": 249218,
+      "sha256": "307d22a7e426979985d27cd6bcbe92f06c4fd0f6d8f858b20c8a5a1cb87ec2c0",
+      "sourceHash": "9f5e01feb7c89b80696b80421b9f6391713bbdf11e8aa36cc9a1aefee2f48730"
     }
   ]
 }

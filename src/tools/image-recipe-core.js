@@ -16,7 +16,10 @@ export function validateImageRecipe(s = {}) {
     flipX: !!s.flipX,
     flipY: !!s.flipY,
     crop: !!s.crop,
-    ratio: number(s.ratio, 0.1, 10, 1),
+    ratio: number(s.ratio, 1 / 12000, 12000, 1),
+    focusX: number(s.focusX, 0, 1, 0.5),
+    focusY: number(s.focusY, 0, 1, 0.5),
+    variants: validateImageVariants(s.variants),
     resize: s.resize !== false,
     width: Math.round(number(s.width, 1, 12000, 1600)),
     watermark: !!s.watermark,
@@ -32,6 +35,45 @@ export function validateImageRecipe(s = {}) {
     quality: number(s.quality, 0.1, 1, 0.8),
     targetKiB: number(s.targetKiB, 0, 20480, 0),
   };
+}
+
+function validateImageVariants(value = []) {
+  if (!Array.isArray(value) || value.length > 4)
+    throw Error("Choose up to four output sizes.");
+  const seen = new Set();
+  return value.map((v) => {
+    const width = Number(v.width),
+      height = Number(v.height),
+      key = width + "x" + height;
+    if (
+      !Number.isInteger(width) ||
+      !Number.isInteger(height) ||
+      width < 1 ||
+      height < 1 ||
+      width > 12000 ||
+      height > 12000 ||
+      width * height > 40000000 ||
+      seen.has(key)
+    )
+      throw Error("Use distinct whole output sizes, up to 40 megapixels each.");
+    seen.add(key);
+    return { width, height };
+  });
+}
+export function imageVariants(settings) {
+  const s = validateImageRecipe(settings);
+  return s.variants.length
+    ? s.variants.map((v, index) => ({
+        ...s,
+        crop: true,
+        ratio: v.width / v.height,
+        resize: true,
+        width: v.width,
+        height: v.height,
+        suffix: `-${v.width}x${v.height}`,
+        variant: index,
+      }))
+    : [{ ...s, suffix: "", variant: 0 }];
 }
 
 export function orientedCrop(
@@ -64,7 +106,17 @@ export function orientedCrop(
   cropped.height = h;
   cropped
     .getContext("2d")
-    .drawImage(c, (c.width - w) / 2, (c.height - h) / 2, w, h, 0, 0, w, h);
+    .drawImage(
+      c,
+      Math.max(0, Math.min(c.width - w, c.width * s.focusX - w / 2)),
+      Math.max(0, Math.min(c.height - h, c.height * s.focusY - h / 2)),
+      w,
+      h,
+      0,
+      0,
+      w,
+      h,
+    );
   c.width = c.height = 0;
   return cropped;
 }

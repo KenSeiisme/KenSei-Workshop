@@ -5,6 +5,8 @@ from icons import icon
 # Each tool gets a small, synthetic example in the catalog.
 # Rows contain a visual type and its sample values. No tool script runs here.
 PREVIEWS = {
+    "design-studio": (("picture", "POST", "palette"), ("lines", "Aa", "1080 × 1080")),
+    "graph-studio": (("icon", "graph"), ("lines", "y = sin(x)", "a = 1")),
     "grade-planner": (("lines", "GPA", "3.50", "CGPA"), ("bars",)),
     "video-studio": (("video", "00:24", "MP4 · WebM"), ("arrow",), ("wave",)),
     "document-scanner": (("ocr", "A4"), ("arrow",), ("page", "PDF", "pdf")),
