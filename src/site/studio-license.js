@@ -5,6 +5,10 @@ const {
   text: uiText,
   confirm: uiConfirm,
 } = window.KenseiI18n;
+const uiRender = (value) =>
+  window.KenseiI18n.render
+    ? window.KenseiI18n.render(uiFrom(value))
+    : String(uiFrom(value));
 const panel = root.querySelector(".studio-license-content"),
   feedback = root.querySelector(".studio-license-feedback");
 const statuses = {
@@ -13,7 +17,20 @@ const statuses = {
   suspended: uiMsg("Suspended"),
   revoked: uiMsg("Revoked"),
 };
+const requestStatuses = {
+  pending: uiMsg("Pending review"),
+  approved: uiMsg("Approved"),
+  rejected: uiMsg("Rejected"),
+  cancelled: uiMsg("Cancelled"),
+};
 const errors = {
+  conflict: uiMsg(
+    "This application changed in another window. Refresh before continuing.",
+  ),
+  already_authorized: uiMsg(
+    "This account already has access. Refresh its status.",
+  ),
+  invalid_request: uiMsg("Check the form values and try again."),
   unauthorized: uiMsg("Sign in again to continue."),
   google_required: uiMsg("Use a Google account to continue."),
   forbidden: uiMsg("Only a Studio administrator can open this page."),
@@ -44,6 +61,7 @@ const element = (tag, className = "") => {
 function button(msg, action, style = "secondary") {
   const b = txt(element("button", "button " + style), msg);
   b.type = "button";
+  b.dataset.locked = "false";
   b.onclick = () => run(action);
   return b;
 }
@@ -89,7 +107,8 @@ async function run(fn) {
   } finally {
     busy = false;
     root.removeAttribute("aria-busy");
-    for (const b of panel.querySelectorAll("button")) b.disabled = false;
+    for (const b of panel.querySelectorAll("button"))
+      b.disabled = b.dataset.locked === "true";
     if (refreshQueued) {
       refreshQueued = false;
       void refresh();
@@ -100,11 +119,13 @@ function line(name, caption) {
   const row = element("article", "studio-license-row"),
     info = element("div");
   const title = element("strong");
-  title.textContent = name;
+  if (typeof name === "string") title.dataset.uiOpaque = "";
+  uiText(title, name);
   info.append(title);
   if (caption) {
     const small = element("small");
-    small.textContent = caption;
+    if (typeof caption === "string") small.dataset.uiOpaque = "";
+    uiText(small, caption);
     info.append(small);
   }
   row.append(info);
@@ -114,6 +135,136 @@ function time(value) {
   return value
     ? new Date(value).toLocaleString(document.documentElement.lang)
     : uiFrom(uiMsg("Not verified yet"));
+}
+function labelled(label, input) {
+  const wrapper = txt(element("label"), label);
+  wrapper.append(input);
+  return wrapper;
+}
+function noteField(label, value = "") {
+  const input = element("textarea");
+  input.maxLength = 500;
+  input.rows = 3;
+  input.value = value;
+  input.setAttribute("aria-label", uiRender(label));
+  return input;
+}
+function quota(value) {
+  const input = element("input");
+  input.type = "number";
+  input.min = "1";
+  input.max = "10";
+  input.value = String(value ?? 2);
+  input.setAttribute("aria-label", uiRender(uiMsg("Computer limit")));
+  return input;
+}
+function choice(label, values, current) {
+  const input = element("select");
+  input.setAttribute("aria-label", uiRender(label));
+  for (const [key, name] of values) {
+    const o = txt(element("option"), name);
+    o.value = key;
+    input.append(o);
+  }
+  input.value = current;
+  return input;
+}
+function pageButtons(container, total, offset, load) {
+  const row = element("div", "studio-license-actions studio-license-pages"),
+    previous = button(uiMsg("Previous page"), () =>
+      load(Math.max(0, offset - 25)),
+    ),
+    next = button(uiMsg("Next page"), () => load(offset + 25));
+  previous.dataset.locked = String(offset === 0);
+  next.dataset.locked = String(offset + 25 >= total);
+  previous.disabled = offset === 0;
+  next.disabled = offset + 25 >= total;
+  row.append(
+    previous,
+    txt(
+      element("span"),
+      uiMsg("Showing {0}–{1} of {2}", [
+        total ? offset + 1 : 0,
+        Math.min(offset + 25, total),
+        total,
+      ]),
+    ),
+    next,
+  );
+  container.append(row);
+}
+function application(account) {
+  const section = element("section", "studio-license-request");
+  section.id = "access-request";
+  section.append(
+    txt(element("h2"), uiMsg("Access application")),
+    txt(
+      element("p"),
+      uiMsg(
+        "Google sign-in does not grant access. Submit an application for an administrator to review.",
+      ),
+    ),
+  );
+  const r = account.request;
+  if (r) {
+    section.append(
+      txt(element("strong"), requestStatuses[r.status]),
+      txt(element("small"), uiMsg("Updated: {0}", [time(r.updatedAt)])),
+    );
+    if (r.reply)
+      section.append(line(uiFrom(uiMsg("Administrator reply")), r.reply));
+  }
+  if (account.account.status !== "active") {
+    const label = uiMsg("Optional note (up to 500 characters)"),
+      input = noteField(label, r?.status === "pending" ? r.note : ""),
+      form = element("form", "studio-license-request-form"),
+      actions = element("div", "studio-license-actions");
+    const save = async () => {
+      await api("request.save", {
+        note: input.value,
+        ...(r?.status === "pending" ? { id: r.id, version: r.version } : {}),
+      });
+      await showAccount();
+    };
+    form.onsubmit = (e) => {
+      e.preventDefault();
+      void run(save);
+    };
+    actions.append(
+      button(
+        r?.status === "pending"
+          ? uiMsg("Update application")
+          : uiMsg("Submit application"),
+        save,
+        "primary",
+      ),
+    );
+    if (r?.status === "pending")
+      actions.append(
+        button(uiMsg("Cancel application"), async () => {
+          if (!uiConfirm(uiMsg("Cancel this pending application?"))) return;
+          await api("request.cancel", { id: r.id, version: r.version });
+          await showAccount();
+        }),
+      );
+    form.append(labelled(label, input), actions);
+    section.append(form);
+  }
+  if (account.requests?.length) {
+    const history = element("details");
+    history.append(txt(element("summary"), uiMsg("Application history")));
+    for (const entry of account.requests) {
+      history.append(
+        line(uiFrom(requestStatuses[entry.status]), time(entry.createdAt)),
+      );
+      if (entry.note)
+        history.append(line(uiFrom(uiMsg("Application note")), entry.note));
+      if (entry.reply)
+        history.append(line(uiFrom(uiMsg("Administrator reply")), entry.reply));
+    }
+    section.append(history);
+  }
+  panel.append(section);
 }
 async function showAccount() {
   const ticket = ++gen,
@@ -126,6 +277,7 @@ async function showAccount() {
     panel.append(box);
     try {
       const request = await api("pair.inspect", { id: pair });
+      if (ticket !== gen) return;
       box.append(txt(element("h2"), uiMsg("Confirm desktop sign-in")));
       const name = element("p");
       name.textContent = request.name;
@@ -153,17 +305,25 @@ async function showAccount() {
                 uiMsg("Sign-in approved. Return to KenSei Studio to continue."),
               ),
             );
-            history.replaceState(null, "", location.pathname);
+            const url = new URL(location.href);
+            url.searchParams.delete("pair");
+            history.replaceState(
+              null,
+              "",
+              url.pathname + url.search + url.hash,
+            );
           },
           "primary",
         ),
       );
     } catch (e) {
+      if (ticket !== gen) return;
       box.append(
         txt(element("p"), errors[e.message] || errors.service_unavailable),
       );
     }
   }
+  if (ticket !== gen) return;
   const heading = element("h2");
   heading.textContent = account.account.email;
   panel.append(heading);
@@ -198,14 +358,47 @@ async function showAccount() {
     actions.append(a);
   }
   panel.append(actions);
+  application(account);
+  panel.append(txt(element("h2"), uiMsg("Linked computers")));
   const list = element("div", "studio-license-list");
   panel.append(list);
   for (const device of account.devices) {
     const row = line(
         device.name,
-        String(uiMsg("Last verified: {0}", [time(device.lastVerified)])),
+        uiMsg("Last verified: {0}", [time(device.lastVerified)]),
       ),
       buttons = element("div", "studio-license-actions");
+    row.firstElementChild.append(
+      txt(
+        element("small"),
+        uiMsg("Installed: {0} · ID ending {1}", [
+          time(device.createdAt),
+          device.id.slice(-8),
+        ]),
+      ),
+    );
+    if (new URL(location.href).searchParams.get("current") === device.id)
+      row.firstElementChild.append(
+        txt(
+          element("strong", "studio-license-current"),
+          uiMsg("This computer"),
+        ),
+      );
+    const rename = element("input");
+    rename.type = "text";
+    rename.value = device.name;
+    rename.maxLength = 60;
+    rename.setAttribute("aria-label", uiRender(uiMsg("Computer name")));
+    buttons.append(
+      rename,
+      button(uiMsg("Rename computer"), async () => {
+        await api("self.rename", {
+          deviceId: device.id,
+          name: rename.value.trim(),
+        });
+        await showAccount();
+      }),
+    );
     row.append(buttons);
     const state = element("small");
     uiText(state, statuses[device.state] || statuses.pending);
@@ -232,79 +425,113 @@ async function showAccount() {
       txt(element("p"), uiMsg("No computers are linked to this account.")),
     );
   note(uiMsg("Authorization information loaded."));
+  if (location.hash === "#access-request")
+    document
+      .getElementById("access-request")
+      ?.scrollIntoView({ block: "start" });
+}
+
+const auditLabels = {
+  "request.save": uiMsg("Application submitted or updated"),
+  "request.cancel": uiMsg("Application cancelled"),
+  "request.rejected": uiMsg("Application rejected"),
+  "admin.approve": uiMsg("Application approved"),
+  "admin.reject": uiMsg("Application rejected"),
+  "admin.update": uiMsg("Authorization changed"),
+  "self.rename": uiMsg("Computer renamed"),
+  "self.unbind": uiMsg("Computer unbound by account owner"),
+  "admin.unbind": uiMsg("Computer unbound by administrator"),
+  "admin.reset": uiMsg("Transfer allowance reset"),
+  "pair.approve": uiMsg("Computer sign-in confirmed"),
+  "device.signout": uiMsg("Computer signed out"),
+};
+function auditValue(value) {
+  if (typeof value === "string") return value;
+  if (!value || typeof value !== "object") return "";
+  return ["status", "max_devices", "maxDevices", "name"]
+    .filter((k) => value[k] !== undefined)
+    .map((k) =>
+      k === "status"
+        ? uiFrom(statuses[value[k]] || statuses.revoked)
+        : String(value[k]),
+    )
+    .join(" · ");
 }
 async function showAdmin() {
-  const account = await api("account");
+  const ticket = ++gen,
+    account = await api("account");
+  if (ticket !== gen) return;
   if (!account.admin) throw Error("forbidden");
   panel.replaceChildren();
-  const form = element("form", "studio-license-actions"),
-    search = element("input");
+  let mode = "requests",
+    offset = 0;
+  const tabs = element("div", "studio-license-actions studio-license-tabs"),
+    form = element("form", "studio-license-actions"),
+    search = element("input"),
+    results = element("div", "studio-license-list");
   search.type = "search";
-  search.placeholder = uiFrom(uiMsg("Search Google email"));
+  search.placeholder = uiRender(uiMsg("Search Google email"));
   search.setAttribute("aria-label", search.placeholder);
-  const results = element("div", "studio-license-list");
-  form.append(search, button(uiMsg("Search"), load));
+  const filter = choice(
+      uiMsg("Filter status"),
+      [["pending", requestStatuses.pending]],
+      "pending",
+    ),
+    pending = txt(
+      element("span", "studio-license-count"),
+      uiMsg("Pending applications: {0}", [account.pendingRequestCount ?? 0]),
+    );
+  const requestsTab = button(uiMsg("Applications"), async () => {
+      mode = "requests";
+      configure();
+      await load(0);
+    }),
+    accountsTab = button(uiMsg("Accounts"), async () => {
+      mode = "accounts";
+      configure();
+      await load(0);
+    });
+  tabs.append(requestsTab, accountsTab, pending);
+  form.append(
+    search,
+    filter,
+    button(uiMsg("Search"), () => load(0)),
+  );
   form.onsubmit = (e) => {
     e.preventDefault();
-    run(load);
+    void run(() => load(0));
   };
-  panel.append(form, results);
-  async function load() {
-    const data = await api("admin.list", { search: search.value });
-    results.replaceChildren();
-    for (const user of data.users) {
-      const row = line(
-          user.email,
-          uiFrom(statuses[user.status] || statuses.pending),
-        ),
-        actions = element("div", "studio-license-actions");
-      row.append(actions);
-      const status = element("select");
-      status.setAttribute("aria-label", uiFrom(uiMsg("Authorization status")));
-      for (const key of ["revoked", "suspended", "active"]) {
-        const o = element("option");
-        o.value = key;
-        uiText(o, statuses[key]);
-        status.append(o);
-      }
-      // New, legacy pending and unknown accounts never preselect a grant.
-      status.value = ["active", "suspended", "revoked"].includes(user.status)
-        ? user.status
-        : "revoked";
-      const count = element("input");
-      count.type = "number";
-      count.min = "1";
-      count.max = "10";
-      count.value = String(user.max_devices);
-      count.setAttribute("aria-label", uiFrom(uiMsg("Computer limit")));
-      const detail = element("div", "studio-license-detail");
-      detail.hidden = true;
-      actions.append(
-        status,
-        count,
-        button(uiMsg("Save authorization"), async () => {
-          if (!uiConfirm(uiMsg("Apply this authorization change?"))) return;
-          await api("admin.update", {
-            userId: user.id,
-            status: status.value,
-            maxDevices: Number(count.value),
-          });
-          await load();
-        }),
-        button(uiMsg("Computers and history"), () => showDetail(user, detail)),
-      );
-      results.append(row, detail);
-    }
-    if (!data.users.length)
-      results.append(txt(element("p"), uiMsg("No matching Google accounts.")));
-    note(uiMsg("Authorization information loaded."));
+  filter.onchange = () => void run(() => load(0));
+  panel.append(tabs, form, results);
+  function configure() {
+    requestsTab.setAttribute("aria-pressed", String(mode === "requests"));
+    accountsTab.setAttribute("aria-pressed", String(mode === "accounts"));
+    const next = choice(
+      uiMsg("Filter status"),
+      mode === "requests"
+        ? [
+            ["pending", requestStatuses.pending],
+            ["approved", requestStatuses.approved],
+            ["rejected", requestStatuses.rejected],
+            ["cancelled", requestStatuses.cancelled],
+            ["", uiMsg("All statuses")],
+          ]
+        : [
+            ["", uiMsg("All statuses")],
+            ["revoked", statuses.revoked],
+            ["suspended", statuses.suspended],
+            ["active", statuses.active],
+          ],
+      mode === "requests" ? "pending" : "",
+    );
+    filter.replaceChildren(...next.children);
+    filter.value = mode === "requests" ? "pending" : "";
   }
   async function showDetail(user, detail) {
     const result = await api("admin.detail", { userId: user.id });
+    if (ticket !== gen) return;
     detail.hidden = false;
-    detail.replaceChildren();
-    const devices = txt(element("h3"), uiMsg("Linked computers"));
-    detail.append(devices);
+    detail.replaceChildren(txt(element("h3"), uiMsg("Linked computers")));
     for (const d of result.devices) {
       const row = line(d.name, time(d.lastVerified));
       if (d.state !== "revoked")
@@ -335,14 +562,157 @@ async function showAdmin() {
         await api("admin.reset", { userId: user.id });
         await showDetail(user, detail);
       }),
+      txt(element("h3"), uiMsg("Authorization history")),
     );
-    detail.append(txt(element("h3"), uiMsg("Authorization history")));
     for (const event of result.audit) {
-      const row = line(event.action, time(event.created_at));
+      const row = line(
+        uiFrom(auditLabels[event.action] || uiMsg("Account activity")),
+        time(event.created_at),
+      );
+      const before = auditValue(event.detail?.before),
+        after = auditValue(event.detail?.after);
+      if (before || after)
+        row.append(
+          txt(
+            element("small"),
+            uiMsg("Before: {0} → After: {1}", [before || "—", after || "—"]),
+          ),
+        );
       detail.append(row);
     }
   }
-  await load();
+  async function load(nextOffset = offset) {
+    const data = await api(
+      mode === "requests" ? "admin.requests" : "admin.list",
+      {
+        search: search.value,
+        filter: filter.value,
+        offset: nextOffset,
+        ...(mode === "accounts" ? { paged: true } : {}),
+      },
+    );
+    if (ticket !== gen) return;
+    offset = nextOffset;
+    results.replaceChildren();
+    if (data.pendingCount !== undefined)
+      uiText(pending, uiMsg("Pending applications: {0}", [data.pendingCount]));
+    const rows =
+      mode === "requests" ? (data.requests ?? []) : (data.users ?? []);
+    for (const user of rows) {
+      if (mode === "requests") {
+        const row = line(
+            user.email,
+            uiFrom(requestStatuses[user.status] || requestStatuses.pending),
+          ),
+          info = row.firstElementChild;
+        info.append(
+          txt(
+            element("small"),
+            uiMsg("Submitted: {0}", [time(user.createdAt)]),
+          ),
+        );
+        if (user.note)
+          info.append(line(uiFrom(uiMsg("Application note")), user.note));
+        if (user.status === "pending") {
+          const actions = element("div", "studio-license-review"),
+            count = quota(user.maxDevices),
+            reply = noteField(uiMsg("Reply (up to 500 characters)"));
+          actions.append(
+            labelled(uiMsg("Computer limit"), count),
+            labelled(uiMsg("Reply (up to 500 characters)"), reply),
+          );
+          const buttons = element("div", "studio-license-actions");
+          const review = async (decision) => {
+            const maxDevices = Number(count.value),
+              message = reply.value;
+            if (
+              !uiConfirm(
+                decision === "approve"
+                  ? uiMsg("Approve access for {0} with {1} computer slots?", [
+                      user.email,
+                      maxDevices,
+                    ])
+                  : uiMsg("Reject the application from {0}?", [user.email]),
+              )
+            )
+              return;
+            await api("admin.review", {
+              id: user.id,
+              version: user.version,
+              decision,
+              maxDevices,
+              reply: message,
+            });
+            await load(0);
+          };
+          buttons.append(
+            button(
+              uiMsg("Approve application"),
+              () => review("approve"),
+              "primary",
+            ),
+            button(uiMsg("Reject application"), () => review("reject")),
+          );
+          actions.append(buttons);
+          row.append(actions);
+        } else if (user.reply)
+          info.append(line(uiFrom(uiMsg("Administrator reply")), user.reply));
+        results.append(row);
+      } else {
+        const row = line(
+            user.email,
+            uiFrom(statuses[user.status] || statuses.pending),
+          ),
+          actions = element("div", "studio-license-actions"),
+          status = choice(
+            uiMsg("Authorization status"),
+            [
+              ["revoked", statuses.revoked],
+              ["suspended", statuses.suspended],
+              ["active", statuses.active],
+            ],
+            ["active", "suspended", "revoked"].includes(user.status)
+              ? user.status
+              : "revoked",
+          ),
+          count = quota(user.max_devices),
+          detail = element("div", "studio-license-detail");
+        detail.hidden = true;
+        actions.append(
+          status,
+          count,
+          button(uiMsg("Save authorization"), async () => {
+            const change = {
+              userId: user.id,
+              status: status.value,
+              maxDevices: Number(count.value),
+            };
+            if (!uiConfirm(uiMsg("Apply this authorization change?"))) return;
+            await api("admin.update", change);
+            await load(0);
+          }),
+          button(uiMsg("Computers and history"), () =>
+            showDetail(user, detail),
+          ),
+        );
+        row.append(actions);
+        results.append(row, detail);
+      }
+    }
+    if (!rows.length)
+      results.append(
+        txt(
+          element("p"),
+          mode === "requests"
+            ? uiMsg("No matching applications.")
+            : uiMsg("No matching Google accounts."),
+        ),
+      );
+    pageButtons(results, data.total ?? rows.length, offset, load);
+    note(uiMsg("Authorization information loaded."));
+  }
+  configure();
+  await load(0);
 }
 async function refresh() {
   const current = window.KenseiWorkspace?.user?.id;
@@ -351,7 +721,9 @@ async function refresh() {
       button(
         uiMsg("Sign in with Google"),
         async () =>
-          window.KenseiWorkspace?.openAuth(location.pathname + location.search),
+          window.KenseiWorkspace?.openAuth(
+            location.pathname + location.search + location.hash,
+          ),
         "primary",
       ),
     );

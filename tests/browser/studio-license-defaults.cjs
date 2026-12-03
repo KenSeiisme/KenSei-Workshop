@@ -66,6 +66,8 @@ const fs = require("node:fs/promises"),
         window.fetch = async (_url, opt) => {
           const body = JSON.parse(opt.body);
           if (body.action === "account") return Response.json({ admin: true });
+          if (body.action === "admin.requests")
+            return Response.json({ requests: [], total: 0, pendingCount: 0 });
           if (body.action === "admin.list")
             return Response.json({ users: window.__users });
           if (body.action === "admin.update") {
@@ -78,6 +80,7 @@ const fs = require("node:fs/promises"),
         };
       }, locale);
       await page.addScriptTag({ content: source });
+      await page.getByRole("button", { name: "Accounts", exact: true }).click();
       const rows = page.locator(".studio-license-row");
       await rows.nth(5).waitFor();
       assert.deepEqual(

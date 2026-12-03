@@ -55,6 +55,8 @@ export function makeHandler({ env, request = fetch }: Dependencies) {
           "not_found",
           "unbind_first",
           "invalid_request",
+          "conflict",
+          "already_authorized",
         ].find((k) => String(data.message).includes(k)) ??
           "service_unavailable",
       );
@@ -116,6 +118,7 @@ export function makeHandler({ env, request = fetch }: Dependencies) {
     const input = header + "." + payload;
     return {
       status: "active",
+      summary: value.summary,
       token:
         input +
         "." +
@@ -136,6 +139,31 @@ export function makeHandler({ env, request = fetch }: Dependencies) {
     const v = text(p, key, 36);
     if (!UUID.test(v)) throw Error("invalid_request");
     return v;
+  };
+  const optionalText = (p: any, key: string) => {
+    const value = p[key] ?? "";
+    if (
+      typeof value !== "string" ||
+      [...value].length > 500 ||
+      /[\x00-\x08\x0b\x0c\x0e-\x1f]/.test(value)
+    )
+      throw Error("invalid_request");
+    return value.trim();
+  };
+  const revision = (p: any) => {
+    if (!Number.isInteger(p.version) || p.version < 1)
+      throw Error("invalid_request");
+    return p.version;
+  };
+  const page = (p: any) => {
+    const offset = p.offset ?? 0;
+    if (!Number.isInteger(offset) || offset < 0 || offset > 100000)
+      throw Error("invalid_request");
+    return {
+      offset,
+      search: typeof p.search === "string" ? p.search.slice(0, 100) : "",
+      filter: typeof p.filter === "string" ? p.filter : "",
+    };
   };
   async function session(p: any) {
     const deviceId = uuid(p, "deviceId"),
@@ -320,12 +348,42 @@ export function makeHandler({ env, request = fetch }: Dependencies) {
         params.id = uuid(p, "id");
         params.code = text(p, "code", 6);
         params.email = user.email;
+      } else if (action === "request.save" || action === "request.cancel") {
+        params.email = user.email;
+        if (action === "request.save") params.note = optionalText(p, "note");
+        if (action === "request.cancel" || p.id !== undefined) {
+          params.id = uuid(p, "id");
+          params.version = revision(p);
+        }
+      } else if (action === "self.rename") {
+        params.deviceId = uuid(p, "deviceId");
+        params.name = text(p, "name", 60).trim();
+        if (!params.name) throw Error("invalid_request");
+      } else if (action === "admin.requests") {
+        Object.assign(params, page(p));
+      } else if (action === "admin.review") {
+        params.id = uuid(p, "id");
+        params.version = revision(p);
+        params.reply = optionalText(p, "reply");
+        if (!["approved", "rejected"].includes(p.decision))
+          throw Error("invalid_request");
+        params.decision = p.decision;
+        if (p.decision === "approved") {
+          if (
+            !Number.isInteger(p.maxDevices) ||
+            p.maxDevices < 1 ||
+            p.maxDevices > 10
+          )
+            throw Error("invalid_request");
+          params.maxDevices = p.maxDevices;
+        }
       } else if (action === "self.unbind")
         params.deviceId = uuid(p, "deviceId");
-      else if (action === "admin.list")
+      else if (action === "admin.list") {
         params.search =
           typeof p.search === "string" ? p.search.slice(0, 100) : "";
-      else if (
+        if (p.paged === true) Object.assign(params, page(p), { paged: true });
+      } else if (
         [
           "admin.detail",
           "admin.update",
@@ -359,6 +417,8 @@ export function makeHandler({ env, request = fetch }: Dependencies) {
         "not_found",
         "unbind_first",
         "invalid_request",
+        "conflict",
+        "already_authorized",
       ].includes(error)
         ? error
         : "service_unavailable";
@@ -370,9 +430,11 @@ export function makeHandler({ env, request = fetch }: Dependencies) {
             ? 401
             : code === "not_found"
               ? 404
-              : code === "service_unavailable"
-                ? 503
-                : 400,
+              : code === "conflict" || code === "already_authorized"
+                ? 409
+                : code === "service_unavailable"
+                  ? 503
+                  : 400,
       );
     }
   };

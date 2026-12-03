@@ -5,7 +5,7 @@ const fs = require("node:fs/promises"),
   assert = require("node:assert/strict");
 (async () => {
   const baseDir = path.resolve("dist"),
-    out = path.resolve("_qa/studio-license-ui");
+    out = path.resolve("_qa/authorization-0.13.0/legacy-browser");
   await fs.mkdir(out, { recursive: true });
   const server = http.createServer(async (req, res) => {
     try {
@@ -114,6 +114,13 @@ const fs = require("node:fs/promises"),
             "/?pair=11111111-1111-4111-8111-111111111111",
         );
         const panel = page.locator(".studio-license-content");
+        if (mode === "admin")
+          await panel
+            .getByRole("button", {
+              name: locale === "en" ? "Accounts" : "帳號清單",
+              exact: true,
+            })
+            .click();
         await panel
           .getByText("qa@example.invalid", { exact: true })
           .first()
@@ -145,7 +152,12 @@ const fs = require("node:fs/promises"),
               exact: true,
             })
             .click();
-          await panel.getByText("admin.update", { exact: true }).waitFor();
+          await panel
+            .getByText(
+              locale === "en" ? "Authorization changed" : "變更使用權",
+              { exact: true },
+            )
+            .waitFor();
         }
         await page.screenshot({
           path: path.join(out, locale + "-" + mode + ".png"),

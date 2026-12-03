@@ -70,6 +70,13 @@ assert.equal(
   ).rows[0].status,
   "pending",
 );
+const requestsMigration = (await fs.readdir("supabase/migrations")).find((n) =>
+  n.endsWith("_studio_access_requests_and_license_summary.sql"),
+);
+assert.ok(requestsMigration);
+await db.exec(
+  await fs.readFile("supabase/migrations/" + requestsMigration, "utf8"),
+);
 const rpc = async (operation, actor_id, body) =>
   db.transaction(async (tx) => {
     await tx.exec("set local role service_role");
