@@ -1,5 +1,56 @@
 [
   {
+    "version": "0.17.0",
+    "date": "2026-12-04",
+    "changes": {
+      "en": {
+        "added": [
+          "Loop image scans inside a clip, with adjustable sweep cycles and up to three dynamic VFX overlays.",
+          "Six offline VFX presets: flame, lightning, sparks, smoke, energy waves and light streaks."
+        ],
+        "improved": [
+          "Resize image clips without stretching the loop speed; trim phase is preserved and hand-painted frames are protected.",
+          "Cancellable Worker generation checks frame limits and complete target-program capacity before confirmation."
+        ],
+        "fixed": [
+          "The motion simulation can restart after reaching its end; preview loops are clearly separate from saved lighting loops.",
+          "Pixel keyframe seeking uses a binary search for longer baked image sequences.",
+          "Reopening generated images no longer mistakes reordered project fields for hand-painted pixel edits."
+        ]
+      },
+      "zh-CN": {
+        "added": [
+          "图片可在片段内循环扫图，调整每轮速度并叠加最多三层动态VFX。",
+          "六种离线VFX预设：火焰、闪电、火花、烟雾、能量波和流光。"
+        ],
+        "improved": [
+          "调整图片时长保持循环速度，裁剪保留相位，手绘关键帧修改受确认保护。",
+          "可取消的Worker生成在确认前检查帧数、样本和目标完整节目包容量。"
+        ],
+        "fixed": [
+          "运动模拟到达结尾后可以重新播放，预览循环与写入灯效的循环明确区分。",
+          "像素关键帧定位采用二分搜索，改善较长图片序列的预览。",
+          "图片保存重开后不再因项目字段顺序变化而被误判为手绘修改。"
+        ]
+      },
+      "zh-TW": {
+        "added": [
+          "圖片可在片段內循環掃圖，調整每輪速度並疊加最多三層動態VFX。",
+          "六種離線VFX預設：火焰、閃電、火花、煙霧、能量波和流光。"
+        ],
+        "improved": [
+          "調整圖片時長保持循環速度，裁切保留相位，手繪關鍵影格修改受確認保護。",
+          "可取消的Worker產生在確認前檢查影格、樣本和目標完整節目包容量。"
+        ],
+        "fixed": [
+          "運動模擬到達結尾後可以重新播放，預覽循環與寫入燈效的循環明確區分。",
+          "像素關鍵影格定位採用二分搜尋，改善較長圖片序列的預覽。",
+          "圖片儲存重開後不再因專案欄位順序改變而被誤判為手繪修改。"
+        ]
+      }
+    }
+  },
+  {
     "version": "0.16.0",
     "date": "2026-12-04",
     "changes": {
