@@ -1,5 +1,5 @@
 {
-  "version": "0.14.0",
+  "version": "0.15.0",
   "reviewed": "2026-12-03",
   "title": ["KenSei Studio user manual", "KenSei Studio 使用手冊"],
   "intro": [
@@ -338,6 +338,27 @@
           "text": [
             "The new clips are selected and brought into view; a message reports a shifted insertion time. The playhead/music stay in place, so repeated paste finds the next complete gap. One paste is one undo step. When copying between different LED counts, excess pixels are truncated and missing pixels are black.",
             "新片段會被選取並捲動至可見，順延時會提示實際起點。播放頭與音樂保持不動，可連續貼到下一個完整空位；一次貼上只需一次撤銷。跨不同燈珠數量複製時，多出部分截斷、不足補黑。"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": [
+            "From 0.15.0, drag a multi-selection across visible tracks while keeping relative timing and row gaps. Colliding clips and their following collisions move later only on the affected tracks. Source gaps stay open; if any destination is missing or the song would overflow, the complete operation is rejected. Escape or window blur cancels the draft.",
+            "從 0.15.0 起，可整組跨可見軌道拖動並保留相對時間與軌道間距。僅碰撞軌道的既有片段及其後續衝突向後推移；來源空位不收攏。目標不足或超出歌曲時整批還原；Escape 或視窗失焦取消預覽。"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": [
+            "The batch inspector changes colors, brightness and speed. Existing parameter animation is kept unless you explicitly apply the edited parameter to every keyframe. Pixel and image clips support movement, alignment and repetition; select effect clips only for parameter changes.",
+            "批次面板可調整顏色、亮度及速度；預設保留參數動畫，只有明確勾選才套用該參數到全部關鍵幀。像素與圖片支援移動、對齊及重複；修改參數前請僅選擇參數燈效。"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": [
+            "Align starts or ends to the primary selection, or distribute at least three clips on one track. Repeat adds 1–99 exact groups with a configurable gap (default zero); Ctrl+D adds one group. Repetition never pushes or overwrites existing clips. Each group operation is one undo step.",
+            "可依主選片段對齊起終點，或將同軌至少三個片段等距排列。連續重複增加 1–99 組，可設定間隔（預設零）；Ctrl+D 增加一組。重複不推開或覆蓋既有片段；整組操作一次撤銷即可還原。"
           ]
         }
       ]

@@ -179,6 +179,17 @@ const fs = require("node:fs/promises"),
         await text("Pending review").waitFor();
         await change(true);
         // Keep the stale-review protection while correcting the wire contract.
+        const reviewReply = page.getByRole("textbox", {
+          name: label("Reply (up to 500 characters)"),
+          exact: true,
+        });
+        await reviewReply.fill("Keep this review draft");
+        await page
+          .getByRole("spinbutton", {
+            name: label("Computer limit"),
+            exact: true,
+          })
+          .fill("3");
         const latest = (await account()).request;
         const edit = await f.call(
           "request.save",
@@ -195,7 +206,13 @@ const fs = require("node:fs/promises"),
         await text(
           "This application changed in another window. Refresh before continuing.",
         ).waitFor();
-        await click("Search");
+        await click("Reload application");
+        await page.waitForFunction(
+          () =>
+            document.querySelector(
+              "[data-studio-license] .studio-license-review textarea",
+            )?.value === "Keep this review draft",
+        );
         await page.waitForFunction(
           () =>
             !document
@@ -207,7 +224,7 @@ const fs = require("node:fs/promises"),
         await text("Approved").waitFor();
         const final = await account();
         assert.equal(final.account.status, "active");
-        assert.equal(final.account.max_devices, 2);
+        assert.equal(final.account.max_devices, 3);
         assert.equal(final.request.status, "approved");
         assert.equal(await input().count(), 0);
         const lease = await f.renew(device);

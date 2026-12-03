@@ -246,6 +246,7 @@
   "studio-authorization": [
     ["tests/database/studio-license.mjs"],
     ["tests/database/studio-authorization.mjs"],
+    ["tests/database/studio-reliability.mjs"],
     ["tests/browser/studio-license-defaults.cjs"],
     ["tests/browser/studio-license-switch.cjs"],
     ["tests/browser/studio-authorization.cjs"],

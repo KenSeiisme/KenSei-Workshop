@@ -66,7 +66,7 @@ function button(msg, action, style = "secondary") {
   return b;
 }
 function note(msg, error = false) {
-  uiText(feedback, msg);
+  feedback.replaceChildren(txt(element("span"), msg));
   feedback.dataset.error = String(error);
 }
 async function api(action, body = {}) {
@@ -75,24 +75,42 @@ async function api(action, body = {}) {
   if (!client) throw Error("unauthorized");
   const { data, error } = await client.auth.getSession();
   if (error || !data.session) throw Error("unauthorized");
-  const response = await fetch(
-    window.KENSEI_CONFIG.supabaseUrl + "/functions/v1/studio-license",
-    {
-      method: "POST",
-      headers: {
-        Authorization: "Bearer " + data.session.access_token,
-        "Content-Type": "application/json",
+  let response;
+  try {
+    response = await fetch(
+      window.KENSEI_CONFIG.supabaseUrl + "/functions/v1/studio-license",
+      {
+        method: "POST",
+        headers: {
+          Authorization: "Bearer " + data.session.access_token,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ action, ...body }),
+        signal: AbortSignal.timeout(16000),
+        cache: "no-store",
       },
-      body: JSON.stringify({ action, ...body }),
-      signal: AbortSignal.timeout(12000),
-      cache: "no-store",
-    },
-  );
-  const value = await response.json();
+    );
+  } catch (e) {
+    throw Object.assign(Error("service_unavailable"), {
+      uncertain: true,
+      cause: e,
+    });
+  }
+  let value;
+  try {
+    value = await response.json();
+  } catch {
+    throw Object.assign(Error("service_unavailable"), { uncertain: true });
+  }
   if (window.KenseiWorkspace?.user?.id !== expectedUser)
     throw Error("unauthorized");
   if (!response.ok || value.error)
-    throw Error(value.error || "service_unavailable");
+    throw Object.assign(Error(value.error || "service_unavailable"), {
+      requestId: value.requestId,
+      retryAfterMs: value.retryAfterMs,
+      fieldErrors: value.fieldErrors,
+      uncertain: response.status >= 500,
+    });
   return value;
 }
 async function run(fn) {
@@ -104,6 +122,13 @@ async function run(fn) {
     await fn();
   } catch (e) {
     note(errors[e.message] || errors.service_unavailable, true);
+    if (e.requestId)
+      feedback.append(document.createTextNode(" · " + e.requestId));
+    if (e.fieldErrors)
+      for (const key of Object.keys(e.fieldErrors))
+        root
+          .querySelector('[data-license-field="' + CSS.escape(key) + '"]')
+          ?.setAttribute("aria-invalid", "true");
   } finally {
     busy = false;
     root.removeAttribute("aria-busy");
@@ -147,6 +172,7 @@ function noteField(label, value = "") {
   input.rows = 3;
   input.value = value;
   input.setAttribute("aria-label", uiRender(label));
+  input.dataset.licenseField = "note";
   return input;
 }
 function quota(value) {
@@ -155,6 +181,7 @@ function quota(value) {
   input.min = "1";
   input.max = "10";
   input.value = String(value ?? 2);
+  input.dataset.licenseField = "maxDevices";
   input.setAttribute("aria-label", uiRender(uiMsg("Computer limit")));
   return input;
 }
@@ -463,6 +490,7 @@ async function showAdmin() {
   if (ticket !== gen) return;
   if (!account.admin) throw Error("forbidden");
   panel.replaceChildren();
+  const reviewDrafts = new Map();
   let mode = "requests",
     offset = 0;
   const tabs = element("div", "studio-license-actions studio-license-tabs"),
@@ -617,6 +645,19 @@ async function showAdmin() {
           const actions = element("div", "studio-license-review"),
             count = quota(user.maxDevices),
             reply = noteField(uiMsg("Reply (up to 500 characters)"));
+          reply.dataset.licenseField = "reply";
+          const draft = reviewDrafts.get(user.id);
+          if (draft) {
+            count.value = draft.count;
+            reply.value = draft.reply;
+          }
+          const remember = () =>
+            reviewDrafts.set(user.id, {
+              count: count.value,
+              reply: reply.value,
+            });
+          count.addEventListener("input", remember);
+          reply.addEventListener("input", remember);
           actions.append(
             labelled(uiMsg("Computer limit"), count),
             labelled(uiMsg("Reply (up to 500 characters)"), reply),
@@ -636,14 +677,50 @@ async function showAdmin() {
               )
             )
               return;
-            await api("admin.review", {
-              id: user.id,
-              version: user.version,
-              decision,
-              maxDevices,
-              reply: message,
-            });
-            await load(0);
+            if (
+              !Number.isInteger(maxDevices) ||
+              maxDevices < 1 ||
+              maxDevices > 10
+            ) {
+              count.setAttribute("aria-invalid", "true");
+              throw Error("invalid_request");
+            }
+            remember();
+            try {
+              await api("admin.review", {
+                id: user.id,
+                version: user.version,
+                decision,
+                maxDevices,
+                reply: message,
+              });
+              reviewDrafts.delete(user.id);
+              await load(0);
+            } catch (e) {
+              if (
+                e.message === "conflict" ||
+                e.uncertain ||
+                e.name === "TimeoutError" ||
+                e.name === "TypeError"
+              ) {
+                for (const b of buttons.querySelectorAll("button")) {
+                  b.dataset.locked = "true";
+                  b.disabled = true;
+                }
+                const reason = txt(
+                  element("p", "studio-license-review-warning"),
+                  uiMsg(
+                    "Your draft is kept. Reload the application to check the latest status before submitting again.",
+                  ),
+                );
+                if (!actions.querySelector(".studio-license-review-warning"))
+                  actions.append(
+                    reason,
+                    button(uiMsg("Reload application"), () => load(offset)),
+                  );
+              }
+              throw e;
+            }
           };
           buttons.append(
             button(

@@ -22,13 +22,17 @@ create view vault.decrypted_secrets as select id,secret decrypted_secret from va
 create function vault.create_secret(text,text,text) returns uuid language sql as $$insert into vault.secrets(secret)values($1)returning id$$;`);
   const files = (await fs.readdir("supabase/migrations"))
     .filter((name) =>
-      /_(?:kensei_studio_license|studio_new_accounts_revoked|studio_access_requests_and_license_summary|studio_release_policy)\.sql$/.test(
-        name,
-      ),
+      /^\d+_(?:kensei_studio_license|studio_[a-z0-9_]+)\.sql$/.test(name),
     )
     .sort();
-  if (files.length !== 4)
-    throw Error("All licensing migrations must be exercised");
+  for (const required of [
+    "kensei_studio_license",
+    "studio_new_accounts_revoked",
+    "studio_access_requests_and_license_summary",
+    "studio_release_policy",
+  ])
+    if (!files.some((name) => name.endsWith("_" + required + ".sql")))
+      throw Error("Missing required Studio migration: " + required);
   for (const file of files)
     await db.exec(await fs.readFile("supabase/migrations/" + file, "utf8"));
   const ids = [

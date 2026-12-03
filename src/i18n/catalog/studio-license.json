@@ -202,5 +202,13 @@
   "m_190e4008685a": {
     "en": "Studio uses your existing Google sign-in to request manually granted access. Authorization records contain your verified user ID and email, installation public key and computer name, active computer slots, last verification time, transfer counts and administrative audit history. Projects, music, images and device programs are not uploaded for authorization. The desktop installation private key and credentials are protected with Windows encryption. Licenses expire 48 hours after successful verification; revocation can take up to that time to affect an offline computer. Signing out retains the computer slot. Release it through My KenSei Studio; two self-service transfers are available per 30 days. Administrators manage access and limits but cannot obtain your Google password through this system.",
     "zh-Hant": "Studio 使用現有 Google 登入申請管理員開通。授權記錄包含已驗證使用者 ID、電郵、安裝公鑰、電腦名稱、使用中名額、最後驗證時間、換機次數及管理操作記錄。授權不會上傳專案、音樂、圖片或裝置節目。安裝私鑰及憑證受 Windows 加密保護。離線許可於成功驗證 48 小時後到期，撤銷對離線電腦最多亦需此時間才生效。登出保留電腦名額，請透過「我的 KenSei Studio」解除綁定；每 30 天可自行換機兩次。管理員可管理授權及名額，但無法透過此系統取得 Google 密碼。"
+  },
+  "m_19a57223c743": {
+    "en": "Your draft is kept. Reload the application to check the latest status before submitting again.",
+    "zh-Hant": "已保留您的輸入。請重新載入申請，核對最新狀態後再送出。"
+  },
+  "m_ed72f3dfd1b5": {
+    "en": "Reload application",
+    "zh-Hant": "重新載入申請"
   }
 }

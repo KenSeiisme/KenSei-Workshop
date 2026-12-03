@@ -27,20 +27,39 @@ export const proofTextV2 = (deviceId: string, nonce: string, version: string) =>
 type Dependencies = {
   env: (key: string) => string | undefined;
   request?: typeof fetch;
+  upstreamTimeoutMs?: number;
 };
-export function makeHandler({ env, request = fetch }: Dependencies) {
+export function makeHandler({
+  env,
+  request: upstream = fetch,
+  upstreamTimeoutMs = 4000,
+}: Dependencies) {
+  // A slow dependency must not leave a browser or desktop action pending forever.
+  const request: typeof fetch = async (input, init = {}) => {
+    const signal = AbortSignal.any([
+      ...(init.signal ? [init.signal] : []),
+      AbortSignal.timeout(upstreamTimeoutMs),
+    ]);
+    return upstream(input, { ...init, signal });
+  };
+  const invalidField = (field: string) =>
+    Object.assign(Error("invalid_request"), {
+      fieldErrors: { [field]: "invalid" },
+    });
   let signer:
     Promise<{ kid: string; publicKey: string; key: CryptoKey }> | undefined;
   async function rpc(
     operation: string,
     actor_id: string | null,
     body: unknown,
+    signal?: AbortSignal,
   ) {
     const base = env("SUPABASE_URL"),
       key = env("SUPABASE_SERVICE_ROLE_KEY");
     if (!base || !key) throw Error("service_unavailable");
     const response = await request(base + "/rest/v1/rpc/studio_license_rpc", {
       method: "POST",
+      signal,
       headers: {
         Authorization: "Bearer " + key,
         apikey: key,
@@ -134,12 +153,12 @@ export function makeHandler({ env, request = fetch }: Dependencies) {
   const text = (p: any, key: string, max: number) => {
     const v = p[key];
     if (typeof v !== "string" || !v || v.length > max || /[\x00-\x1f]/.test(v))
-      throw Error("invalid_request");
+      throw invalidField(key);
     return v;
   };
   const uuid = (p: any, key: string) => {
     const v = text(p, key, 36);
-    if (!UUID.test(v)) throw Error("invalid_request");
+    if (!UUID.test(v)) throw invalidField(key);
     return v;
   };
   const optionalText = (p: any, key: string) => {
@@ -149,12 +168,12 @@ export function makeHandler({ env, request = fetch }: Dependencies) {
       [...value].length > 500 ||
       /[\x00-\x08\x0b\x0c\x0e-\x1f]/.test(value)
     )
-      throw Error("invalid_request");
+      throw invalidField(key);
     return value.trim();
   };
   const revision = (p: any) => {
     if (!Number.isInteger(p.version) || p.version < 1)
-      throw Error("invalid_request");
+      throw invalidField("version");
     return p.version;
   };
   const page = (p: any) => {
@@ -174,6 +193,10 @@ export function makeHandler({ env, request = fetch }: Dependencies) {
     return { deviceId, sessionHash: await hash(secret) };
   }
   return async (req: Request) => {
+    const requestId = crypto.randomUUID();
+    const deadline = AbortSignal.any([req.signal, AbortSignal.timeout(10000)]);
+    const callRpc = (op: string, actor: string | null, body: unknown) =>
+      rpc(op, actor, body, deadline);
     const origin = req.headers.get("Origin") ?? "";
     const allowed =
       !origin ||
@@ -189,9 +212,20 @@ export function makeHandler({ env, request = fetch }: Dependencies) {
         "authorization,apikey,content-type,x-client-info",
       "Access-Control-Allow-Methods": "GET,POST,OPTIONS",
       Vary: "Origin",
+      "X-Request-ID": requestId,
+      "Access-Control-Expose-Headers": "X-Request-ID,Retry-After",
     };
     const send = (data: any, status = 200) =>
-      new Response(JSON.stringify(data), { status, headers });
+      new Response(
+        JSON.stringify(data?.error ? { ...data, requestId } : data),
+        {
+          status,
+          headers: {
+            ...headers,
+            ...(status === 429 ? { "Retry-After": "60" } : {}),
+          },
+        },
+      );
     if (!allowed) return send({ error: "forbidden" }, 403);
     if (req.method === "OPTIONS")
       return new Response(null, { status: 204, headers });
@@ -234,17 +268,22 @@ export function makeHandler({ env, request = fetch }: Dependencies) {
           "unknown"
         ).slice(0, 200),
       );
-      const rate = await rpc("rate", null, {
+      const rate = await callRpc("rate", null, {
         key: rateKey + ":" + action,
         limit: action === "pair.start" ? 6 : 90,
       });
-      if (!rate.allowed) return send({ error: "rate_limited" }, 429);
+      if (!rate.allowed)
+        return send({ error: "rate_limited", retryAfterMs: 60000 }, 429);
       if (action === "pair.start") {
         if (
-          !(await rpc("rate", null, { key: "global:pair.start", limit: 120 }))
-            .allowed
+          !(
+            await callRpc("rate", null, {
+              key: "global:pair.start",
+              limit: 120,
+            })
+          ).allowed
         )
-          return send({ error: "rate_limited" }, 429);
+          return send({ error: "rate_limited", retryAfterMs: 60000 }, 429);
         const installation = uuid(p, "installation"),
           publicKey = text(p, "publicKey", 100),
           claimHash = text(p, "claimHash", 64),
@@ -268,7 +307,7 @@ export function makeHandler({ env, request = fetch }: Dependencies) {
           crypto.getRandomValues(new Uint32Array(1))[0] % 1000000,
         ).padStart(6, "0");
         return send(
-          await rpc(action, null, {
+          await callRpc(action, null, {
             installation,
             publicKey,
             keyDigest: await hash(publicKey),
@@ -284,7 +323,7 @@ export function makeHandler({ env, request = fetch }: Dependencies) {
         if (!B64.test(secret) || secret.length < 40)
           throw Error("invalid_request");
         return send(
-          await rpc(action === "pair.poll" ? "pair.claim" : action, null, {
+          await callRpc(action === "pair.poll" ? "pair.claim" : action, null, {
             id,
             claimHash: await hash(secret),
           }),
@@ -292,10 +331,10 @@ export function makeHandler({ env, request = fetch }: Dependencies) {
       }
       if (["lease.challenge", "lease.finish", "signout"].includes(action)) {
         const s = await session(p);
-        const info = await rpc("device.info", null, s);
+        const info = await callRpc("device.info", null, s);
         if (info.error) return send(info);
         if (action !== "signout") {
-          const policy = await rpc("release.policy", null, {});
+          const policy = await callRpc("release.policy", null, {});
           const validVersion =
             typeof p.clientVersion === "string" &&
             /^\d+\.\d+\.\d+$/.test(p.clientVersion);
@@ -329,9 +368,9 @@ export function makeHandler({ env, request = fetch }: Dependencies) {
             );
         }
         if (action === "lease.challenge")
-          return send(await rpc("device.challenge", null, s));
+          return send(await callRpc("device.challenge", null, s));
         if (action === "signout")
-          return send(await rpc("device.signout", null, s));
+          return send(await callRpc("device.signout", null, s));
         const nonce = uuid(p, "nonce"),
           signature = text(p, "signature", 128);
         const key = await crypto.subtle.importKey(
@@ -354,7 +393,7 @@ export function makeHandler({ env, request = fetch }: Dependencies) {
           ))
         )
           return send({ error: "invalid_proof" }, 403);
-        const issued = await rpc("lease.issue", null, {
+        const issued = await callRpc("lease.issue", null, {
           ...s,
           nonce,
           clientVersion: p.clientVersion,
@@ -374,6 +413,7 @@ export function makeHandler({ env, request = fetch }: Dependencies) {
       )
         return send({ error: "unauthorized" }, 401);
       const response = await request(env("SUPABASE_URL") + "/auth/v1/user", {
+        signal: deadline,
         headers: {
           Authorization: authorization,
           apikey: env("SUPABASE_SERVICE_ROLE_KEY") ?? "",
@@ -452,7 +492,7 @@ export function makeHandler({ env, request = fetch }: Dependencies) {
         }
         if (action === "admin.unbind") params.deviceId = uuid(p, "deviceId");
       } else throw Error("invalid_request");
-      return send(await rpc(action, user.id, params));
+      return send(await callRpc(action, user.id, params));
     } catch (e) {
       const error =
         e instanceof SyntaxError
@@ -469,8 +509,18 @@ export function makeHandler({ env, request = fetch }: Dependencies) {
       ].includes(error)
         ? error
         : "service_unavailable";
+      if (code === "service_unavailable")
+        console.warn(
+          JSON.stringify({ requestId, code, stage: "studio-license" }),
+        );
       return send(
-        { error: code },
+        {
+          error: code,
+          ...(code === "invalid_request" && (e as any)?.fieldErrors
+            ? { fieldErrors: (e as any).fieldErrors }
+            : {}),
+          ...(code === "service_unavailable" ? { retryAfterMs: 5000 } : {}),
+        },
         code === "forbidden"
           ? 403
           : code === "unauthorized"
