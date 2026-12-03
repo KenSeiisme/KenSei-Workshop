@@ -27,15 +27,30 @@
     },
     {
       "source": "/tool-scripts/network-runner.html",
-      "headers": [{ "key": "X-Frame-Options", "value": "SAMEORIGIN" }]
+      "headers": [
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        }
+      ]
     },
     {
       "source": "/tool-scripts/network-runner",
-      "headers": [{ "key": "X-Frame-Options", "value": "SAMEORIGIN" }]
+      "headers": [
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        }
+      ]
     },
     {
       "source": "/tool-scripts/network-runner/",
-      "headers": [{ "key": "X-Frame-Options", "value": "SAMEORIGIN" }]
+      "headers": [
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        }
+      ]
     },
     {
       "source": "/assets/fonts/:file([A-Za-z0-9-]+-[0-9a-f]{12}\\.woff2)",
@@ -113,6 +128,34 @@
           "value": "same-origin"
         }
       ]
+    },
+    {
+      "source": "/downloads/kensei-studio/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store, max-age=0"
+        },
+        {
+          "key": "CDN-Cache-Control",
+          "value": "no-store, max-age=0"
+        },
+        {
+          "key": "Vercel-CDN-Cache-Control",
+          "value": "no-store, max-age=0"
+        }
+      ]
     }
-  ]
+  ],
+  "rewrites": [
+    {
+      "source": "/downloads/kensei-studio/windows/x64/KenSei-Studio-Setup.exe",
+      "destination": "/api/studio-download"
+    }
+  ],
+  "functions": {
+    "api/studio-download.mjs": {
+      "includeFiles": "data/kensei-studio/download.json"
+    }
+  }
 }

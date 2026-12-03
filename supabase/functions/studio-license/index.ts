@@ -22,6 +22,8 @@ export const hash = async (value: string) =>
   ).join("");
 export const proofText = (deviceId: string, nonce: string) =>
   `KENSEI-STUDIO-LEASE-V1\n${deviceId}\n${nonce}`;
+export const proofTextV2 = (deviceId: string, nonce: string, version: string) =>
+  `KENSEI-STUDIO-LEASE-V2\n${deviceId}\n${nonce}\n${version}\n2`;
 type Dependencies = {
   env: (key: string) => string | undefined;
   request?: typeof fetch;
@@ -292,6 +294,40 @@ export function makeHandler({ env, request = fetch }: Dependencies) {
         const s = await session(p);
         const info = await rpc("device.info", null, s);
         if (info.error) return send(info);
+        if (action !== "signout") {
+          const policy = await rpc("release.policy", null, {});
+          const validVersion =
+            typeof p.clientVersion === "string" &&
+            /^\d+\.\d+\.\d+$/.test(p.clientVersion);
+          if (p.protocolVersion !== undefined && p.protocolVersion !== 2)
+            throw Error("invalid_request");
+          if (p.clientVersion !== undefined && !validVersion)
+            throw Error("invalid_request");
+          const older =
+            validVersion &&
+            policy.minimumVersion &&
+            (() => {
+              const a = p.clientVersion.split(".").map(Number),
+                b = policy.minimumVersion.split(".").map(Number);
+              return a.some(
+                (n: number, i: number) =>
+                  n < b[i] &&
+                  a.slice(0, i).every((v: number, j: number) => v === b[j]),
+              );
+            })();
+          if (
+            policy.minimumVersion &&
+            Date.parse(policy.effectiveAt) <= Date.now() &&
+            (!validVersion || p.protocolVersion !== 2 || older)
+          )
+            return send(
+              {
+                error: "client_update_required",
+                requiredVersion: policy.latestVersion,
+              },
+              426,
+            );
+        }
         if (action === "lease.challenge")
           return send(await rpc("device.challenge", null, s));
         if (action === "signout")
@@ -310,12 +346,23 @@ export function makeHandler({ env, request = fetch }: Dependencies) {
             "Ed25519",
             key,
             unb64(signature),
-            encoder.encode(proofText(s.deviceId, nonce)),
+            encoder.encode(
+              p.protocolVersion === 2
+                ? proofTextV2(s.deviceId, nonce, text(p, "clientVersion", 32))
+                : proofText(s.deviceId, nonce),
+            ),
           ))
         )
           return send({ error: "invalid_proof" }, 403);
+        const issued = await rpc("lease.issue", null, {
+          ...s,
+          nonce,
+          clientVersion: p.clientVersion,
+          protocolVersion: p.protocolVersion,
+        });
         return send(
-          await lease(await rpc("lease.issue", null, { ...s, nonce })),
+          await lease(issued),
+          issued.error === "client_update_required" ? 426 : 200,
         );
       }
       // No browser/admin request is authorized by a UI flag or user_metadata.

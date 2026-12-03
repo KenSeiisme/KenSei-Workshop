@@ -1,5 +1,5 @@
 {
-  "version": "0.13.0",
+  "version": "0.14.0",
   "reviewed": "2026-12-03",
   "title": ["KenSei Studio user manual", "KenSei Studio 使用手冊"],
   "intro": [
@@ -985,15 +985,50 @@
         {
           "type": "paragraph",
           "text": [
-            "The Update Center contains offline release history and current update status. Startup checks once for a new version, but downloading and installing are your choices. You may cancel or retry a download; the existing app remains usable after network/checksum failure.",
-            "更新中心包含離線版本歷史與目前更新狀態，啟動會檢查一次新版，但下載與安裝由你決定。可取消或重試，網路／校驗失敗時原版仍可使用。"
+            "Download KenSei-Studio-Setup.exe from the Studio page. This fixed download entry always points to the latest complete Windows x64 installer; the page shows its actual version, date and SHA-256. Installing preserves the existing user directory, projects, recovery and compiler cache.",
+            "從 Studio 頁下載 KenSei-Studio-Setup.exe。固定入口會指向最新的完整 Windows x64 安裝包，頁面仍顯示實際版本、日期與 SHA-256。安裝會保留原使用者目錄、專案、復原資料與編譯快取。"
           ]
         },
         {
           "type": "paragraph",
           "text": [
-            "Before installing, stop preview and finish device/performance tasks. The app awaits a recovery snapshot, then installs/restarts; if saving fails, it stays open. On restart choose the preserved project/recovery in the project center. Version 0.2.0 predates the updater and needs one manual modern installation.",
-            "安裝前停止預覽並完成設備／演出任務，App 等待恢復快照寫入後安裝重啟，儲存失敗則保持開啟。重啟後在專案中心選擇保留的專案／恢復。0.2.0 尚無更新器，需要先手動安裝一次較新版本。"
+            "From 0.14.0, the app checks before entering the workspace, when connectivity returns, after wake, and every four hours while idle. A discovered release downloads automatically and is required to continue. Canceling a download, signing out or losing the network does not clear a known update requirement. Installation and restart still require your confirmation.",
+            "從 0.14.0 起，App 會在進入工作區前、恢復連線、喚醒及閒置時每四小時檢查。發現新版會自動下載，完成更新後才能繼續使用。取消下載、登出或斷線不會清除已知更新要求；安裝與重啟仍須由你確認。"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            [
+              "Choose Save project and update to write the current project file, or choose a location for an unsaved project. Canceling Save As keeps the app open and does not install.",
+              "選擇「儲存專案並更新」寫入目前專案，未儲存的專案會要求選擇位置。取消另存會保持 App 開啟，不會安裝。"
+            ],
+            [
+              "Alternatively, choose Keep recovery copy and update. This preserves unsaved work, its original path and unsaved state; it does not overwrite the original project file.",
+              "也可選擇「保留復原副本並更新」，保留未儲存內容、原路徑與未儲存狀態，不會覆寫原專案。"
+            ],
+            [
+              "Wait for the current performance/device write to finish safely; stop/blackout remains available and new output is blocked. A save or installation error keeps the app and memory open.",
+              "等待目前演出／裝置寫入安全結束；停止與熄燈仍可用，新的輸出會被阻擋。儲存或安裝失敗會保留 App 與記憶體內容。"
+            ],
+            [
+              "After restart, use the project center to restore the protected workspace. Preview stays paused. If you cannot update, Exit safely writes a recovery copy before closing.",
+              "重新啟動後，在專案中心復原保留的工作區，預覽保持暫停。如無法更新，可用「安全結束」寫入復原副本後關閉。"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "text": [
+            "Downloads retry automatically after 30 seconds, 2 minutes and 10 minutes, then wait for manual retry. Without a known update requirement, network failure follows the existing signed 48-hour offline license; after expiry, viewing, preview and safe saves remain available. The Update Center retains offline patch notes.",
+            "下載會在 30 秒、2 分鐘與 10 分鐘後自動重試，之後等待手動重試。沒有已知必要更新時，斷線沿用簽署的 48 小時離線許可；到期後仍可查看、預覽及安全儲存。更新中心保留離線版本說明。"
+          ]
+        },
+        {
+          "type": "note",
+          "text": [
+            "Older clients cannot acquire the new mandatory-exit screen remotely. After the new release is verified, older licensed clients stop receiving new leases; existing leases can last up to 48 hours. Programs without licensing, and already exported or flashed devices, are not remotely disabled.",
+            "舊程式不能被遠端加入新的強制結束視窗。新版驗證後，舊版授權客戶端會停止取得新許可，已有許可最多可維持 48 小時。未含授權的舊程式、已匯出工程及已燒錄道具不會被遠端停用。"
           ]
         }
       ]

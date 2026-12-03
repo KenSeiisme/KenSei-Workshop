@@ -77,6 +77,12 @@ assert.ok(requestsMigration);
 await db.exec(
   await fs.readFile("supabase/migrations/" + requestsMigration, "utf8"),
 );
+await db.exec(
+  await fs.readFile(
+    "supabase/migrations/20261203115035_studio_release_policy.sql",
+    "utf8",
+  ),
+);
 const rpc = async (operation, actor_id, body) =>
   db.transaction(async (tx) => {
     await tx.exec("set local role service_role");

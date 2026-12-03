@@ -12,7 +12,7 @@ export async function licensingFixture() {
     format: "esm",
     target: "es2022",
   });
-  const { makeHandler, b64, hash, proofText } =
+  const { makeHandler, b64, hash, proofText, proofTextV2 } =
     await import("../../_qa/authorization-0.13.0/edge.mjs");
   const db = new PGlite();
   await db.exec(`create role anon;create role authenticated;create role service_role bypassrls;
@@ -22,12 +22,12 @@ create view vault.decrypted_secrets as select id,secret decrypted_secret from va
 create function vault.create_secret(text,text,text) returns uuid language sql as $$insert into vault.secrets(secret)values($1)returning id$$;`);
   const files = (await fs.readdir("supabase/migrations"))
     .filter((name) =>
-      /_(?:kensei_studio_license|studio_new_accounts_revoked|studio_access_requests_and_license_summary)\.sql$/.test(
+      /_(?:kensei_studio_license|studio_new_accounts_revoked|studio_access_requests_and_license_summary|studio_release_policy)\.sql$/.test(
         name,
       ),
     )
     .sort();
-  if (files.length !== 3)
+  if (files.length !== 4)
     throw Error("All licensing migrations must be exercised");
   for (const file of files)
     await db.exec(await fs.readFile("supabase/migrations/" + file, "utf8"));
@@ -121,10 +121,12 @@ create function vault.create_secret(text,text,text) returns uuid language sql as
     });
     return { pair, deviceId: claimed.deviceId, sessionSecret: secret };
   }
-  async function renew(device) {
+  async function renew(device, clientVersion) {
+    if (typeof clientVersion !== "string") clientVersion = undefined;
     const base = {
       deviceId: device.deviceId,
       sessionSecret: device.sessionSecret,
+      ...(clientVersion ? { clientVersion, protocolVersion: 2 } : {}),
     };
     const challenge = await call("lease.challenge", base);
     if (!challenge.nonce) return challenge;
@@ -133,7 +135,11 @@ create function vault.create_secret(text,text,text) returns uuid language sql as
         await crypto.subtle.sign(
           "Ed25519",
           device.pair.privateKey,
-          new TextEncoder().encode(proofText(device.deviceId, challenge.nonce)),
+          new TextEncoder().encode(
+            clientVersion
+              ? proofTextV2(device.deviceId, challenge.nonce, clientVersion)
+              : proofText(device.deviceId, challenge.nonce),
+          ),
         ),
       ),
     );

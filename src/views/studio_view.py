@@ -81,7 +81,7 @@ def view():
         if modern
         else ""
     )
-    url = escape(info["downloadUrl"], quote=True)
+    url = "/downloads/kensei-studio/windows/x64/KenSei-Studio-Setup.exe"
     version = escape(info["version"])
     size = round(info["bytes"] / 1048576, 1)
     digest = escape(info["sha256"])
