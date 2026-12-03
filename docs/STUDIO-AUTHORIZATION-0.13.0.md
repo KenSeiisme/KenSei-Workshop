@@ -28,3 +28,11 @@ Pre/post migration account fingerprints and count (four accounts) matched. The a
 Supabase issue checks completed for security, performance and health. The new private-table “RLS with no policy” informational finding is intentional; its absence of browser policy denies access. Newly added indexes are initially unused. Existing unrelated platform findings were preserved, not silently changed. See [RLS linter guidance](https://supabase.com/docs/guides/database/database-linter?lint=0008_rls_enabled_no_policy).
 
 The App installer/update-feed release follows its separate controlled release process after live acceptance. Website source deployment does not itself publish a desktop installer.
+
+## Review request contract fix — 2026-12-03
+
+The first website implementation sent `approve` / `reject` while the production Edge validator and SQL RPC accept `approved` / `rejected`. Both review buttons therefore returned HTTP 400 `invalid_request`. This was a website request-value mismatch; account switching was not the cause, and existing pending requests remain intact.
+
+Both buttons and their confirmation branch now use the existing backend contract. The previous browser mock also used the incorrect verbs, allowing its isolated UI checks to pass. It now rejects unsupported decisions. A new `tests/browser/studio-authorization-integration.cjs` forwards browser requests through the production Edge handler and all three real SQL migrations in isolated PGlite, mocking only Google identity. It reproduced the old failure (`reject` → 400) before the fix and then passed both languages for rejection, explicit approval, stale-review conflict, preserved revoked status until approval, and issuance of a signed 48-hour lease.
+
+Run the registered regression group with `node scripts/test.mjs studio-authorization`. Every integration run writes a new `_qa/studio-approval-integration-<timestamp>` directory. No schema, access checks, quotas, account grants, application versions or desktop binaries are changed by this website fix. After deployment, reload the administrator page before retrying the existing application.

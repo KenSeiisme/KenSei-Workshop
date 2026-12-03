@@ -627,7 +627,7 @@ async function showAdmin() {
               message = reply.value;
             if (
               !uiConfirm(
-                decision === "approve"
+                decision === "approved"
                   ? uiMsg("Approve access for {0} with {1} computer slots?", [
                       user.email,
                       maxDevices,
@@ -648,10 +648,10 @@ async function showAdmin() {
           buttons.append(
             button(
               uiMsg("Approve application"),
-              () => review("approve"),
+              () => review("approved"),
               "primary",
             ),
-            button(uiMsg("Reject application"), () => review("reject")),
+            button(uiMsg("Reject application"), () => review("rejected")),
           );
           actions.append(buttons);
           row.append(actions);

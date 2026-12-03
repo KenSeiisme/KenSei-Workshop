@@ -242,5 +242,13 @@
     ["tests/database/media-projects.mjs"],
     ["tests/browser/media-workflows.cjs"],
     ["tests/browser/media-project-account.cjs"]
+  ],
+  "studio-authorization": [
+    ["tests/database/studio-license.mjs"],
+    ["tests/database/studio-authorization.mjs"],
+    ["tests/browser/studio-license-defaults.cjs"],
+    ["tests/browser/studio-license-switch.cjs"],
+    ["tests/browser/studio-authorization.cjs"],
+    ["tests/browser/studio-authorization-integration.cjs"]
   ]
 }

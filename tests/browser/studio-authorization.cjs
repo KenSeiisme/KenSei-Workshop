@@ -15,7 +15,7 @@ const fs = require("node:fs/promises"),
       channel: process.env.BROWSER_CHANNEL || "msedge",
       headless: true,
     }),
-    out = "_qa/authorization-0.13.0/browser";
+    out = "_qa/studio-approval-ui-" + Date.now();
   await fs.mkdir(out, { recursive: true });
   const errors = [];
   try {
@@ -143,17 +143,22 @@ const fs = require("node:fs/promises"),
                   })
                 : Response.json({ error: "forbidden" }, { status: 403 });
             if (b.action === "admin.review") {
+              if (!["approved", "rejected"].includes(b.decision))
+                return Response.json(
+                  { error: "invalid_request" },
+                  { status: 400 },
+                );
               if (!admin)
                 return Response.json({ error: "forbidden" }, { status: 403 });
               if (b.version !== window.__request.version)
                 return Response.json({ error: "conflict" }, { status: 409 });
               window.__request = {
                 ...window.__request,
-                status: b.decision === "approve" ? "approved" : "rejected",
+                status: b.decision,
                 reply: b.reply,
                 version: b.version + 1,
               };
-              if (b.decision === "approve") window.__account.status = "active";
+              if (b.decision === "approved") window.__account.status = "active";
               return Response.json({ updated: true });
             }
             throw Error("Unexpected mock action " + b.action);
