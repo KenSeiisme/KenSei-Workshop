@@ -1,27 +1,35 @@
-version: 0.15.0
+version: 0.16.0
 files:
-  - url: https://2nuoywu6nupmxirk.public.blob.vercel-storage.com/kensei-studio/windows/x64/0.15.0/final-20261203/KenSei-Studio-Setup.exe
-    sha512: z+OBNnJ2IXroKjY45V8TwMep8pplcviSL0E5F6fZimzUhHl8ETH0DHZ3LCcZ/Z2j4rAi2yyREUdr7TslF11FNw==
-    size: 125907596
-path: https://2nuoywu6nupmxirk.public.blob.vercel-storage.com/kensei-studio/windows/x64/0.15.0/final-20261203/KenSei-Studio-Setup.exe
-sha512: z+OBNnJ2IXroKjY45V8TwMep8pplcviSL0E5F6fZimzUhHl8ETH0DHZ3LCcZ/Z2j4rAi2yyREUdr7TslF11FNw==
-releaseDate: 2026-12-03T14:37:55.547Z
-releaseName: KenSei Studio 0.15.0
+  - url: https://2nuoywu6nupmxirk.public.blob.vercel-storage.com/kensei-studio/windows/x64/0.16.0/final-20261204/KenSei-Studio-Setup.exe
+    sha512: plMcxdcyK3jCb18+M0O9zafgezKsON74WWIkVG3dTst8wStlrf3gGPjGOjMwZqUru2r9gIhQXr+iDdxXNWG+Tg==
+    size: 125920658
+path: https://2nuoywu6nupmxirk.public.blob.vercel-storage.com/kensei-studio/windows/x64/0.16.0/final-20261204/KenSei-Studio-Setup.exe
+sha512: plMcxdcyK3jCb18+M0O9zafgezKsON74WWIkVG3dTst8wStlrf3gGPjGOjMwZqUru2r9gIhQXr+iDdxXNWG+Tg==
+releaseDate: 2026-12-03T18:13:07.365Z
+releaseName: KenSei Studio 0.16.0
 releaseNotes: >
   ADDED
 
-  - Move selections across tracks with a preview of forward collision pushes.
+  - Persistent, redacted diagnostic history with operation IDs and recovery
+  guidance.
 
-  - Batch parameters, align starts or ends, distribute clips and repeat complete
-  groups.
+  - Resizable sidebar, inspector and timeline with independent saved layout
+  preferences.
 
 
   IMPROVED
 
-  - Viewport-indexed timelines and atomic, revision-checked edit transactions.
+  - Project lists load and retry independently; firmware steps explain
+  configuration, registration and current build receipts.
+
+  - Authorization errors include correlation and retry information. Review
+  conflicts keep the administrator’s draft.
 
 
   FIXED
 
-  - Clicking a selected clip preserves the group. Batch parameter edits keep
-  existing animation by default.
+  - Unavailable storage no longer discards current diagnostic events. Busy
+  operations reject duplicate submissions.
+
+  - Opening device registration before preparing the runtime now shows a
+  recoverable message instead of an unhandled serial error.

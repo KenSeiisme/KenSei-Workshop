@@ -1,9 +1,9 @@
 {
-  "version": "0.15.0",
-  "date": "2026-12-03",
-  "downloadUrl": "https://2nuoywu6nupmxirk.public.blob.vercel-storage.com/kensei-studio/windows/x64/0.15.0/final-20261203/KenSei-Studio-Setup.exe",
-  "bytes": 125907596,
-  "sha256": "347f13faacdcf52e81f6dc2d340e2e4d91de59b1b39e86569e2f24ff6b32e0a3",
-  "sha512": "z+OBNnJ2IXroKjY45V8TwMep8pplcviSL0E5F6fZimzUhHl8ETH0DHZ3LCcZ/Z2j4rAi2yyREUdr7TslF11FNw==",
+  "version": "0.16.0",
+  "date": "2026-12-04",
+  "downloadUrl": "https://2nuoywu6nupmxirk.public.blob.vercel-storage.com/kensei-studio/windows/x64/0.16.0/final-20261204/KenSei-Studio-Setup.exe",
+  "bytes": 125920658,
+  "sha256": "6f5f1cfd889327d12b7872e0f2c9c9ea3fb6b91ba7419b594801208468ce844a",
+  "sha512": "plMcxdcyK3jCb18+M0O9zafgezKsON74WWIkVG3dTst8wStlrf3gGPjGOjMwZqUru2r9gIhQXr+iDdxXNWG+Tg==",
   "filename": "KenSei-Studio-Setup.exe"
 }
