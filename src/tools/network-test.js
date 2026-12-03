@@ -626,6 +626,10 @@ function stop(message) {
   clearInterval(ticker);
   running = false;
   run = null;
+  if (phase === "loading") {
+    phase = "ready";
+    paintMetrics(current);
+  }
   $("#network-start").disabled = false;
   $("#network-cancel").disabled = true;
   if (message) uiText($("#network-status"), uiFrom(message));

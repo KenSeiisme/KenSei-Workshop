@@ -115,6 +115,7 @@ const engine = `export default class Engine {
     await page.click("#network-start");
     await page.clock.fastForward(15001);
     assert.match(await status(), /test engine could not load/);
+    assert.doesNotMatch(await page.textContent("#network-phase"), /loading/i);
     assert.equal(await page.locator("#network-start").isEnabled(), true);
     assert.equal(await page.locator("#network-cancel").isDisabled(), true);
     await page.evaluate(() => KenseiI18n.setLocale("zh-Hant"));
