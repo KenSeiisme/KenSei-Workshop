@@ -1,3 +1,10 @@
+import {
+  clipRate,
+  duckSettings,
+  duckGain,
+  soundRole,
+  voiceRanges,
+} from "./media-edit-core.js";
 import { clipSpan, kindOf } from "./video-assembly.js";
 import {
   exactMs,
@@ -56,7 +63,9 @@ export function audioCut(clip, frame, step) {
   if (step)
     return frame - clip.at >= step - 1e-6 &&
       clipSpan(clip) - (frame - clip.at) >= step - 1e-6
-      ? Math.round((clip.start + exactMs(frame - clip.at)) * 3) / 3
+      ? Math.round(
+          (clip.start + exactMs(frame - clip.at) * clipRate(clip)) * 3,
+        ) / 3
       : undefined;
   return timelineCut(
     {
@@ -67,7 +76,7 @@ export function audioCut(clip, frame, step) {
   )?.at;
 }
 
-export function videoMix(plan, clips, levels, sources) {
+export function videoMix(plan, clips, levels, sources, duck) {
   const limit = plan?.frames ?? 0;
   const ids = plan?.layers
     ? [
@@ -110,6 +119,7 @@ export function videoMix(plan, clips, levels, sources) {
         ...clip,
         stop: Math.min(limit, clip.at + clip.frames),
         gain: level.muted ? 0 : (level.volume * clip.volume) / 10000,
+        role: soundRole(level.role),
       }));
   });
   const edges = lanes.flatMap((lane) =>
@@ -126,6 +136,17 @@ export function videoMix(plan, clips, levels, sources) {
     peak = Math.max(peak, total);
   }
   return {
+    ...(duck === undefined
+      ? {}
+      : {
+          duck: duckSettings(duck),
+          voice: voiceRanges(
+            lanes
+              .flat()
+              .filter((c) => c.role === "voice" && c.gain > 0)
+              .map((c) => [exactMs(c.at) / 1000, exactMs(c.stop) / 1000]),
+          ),
+        }),
     lanes,
     ids,
     scale: 1 / peak,
@@ -167,3 +188,9 @@ export function editHistory(limit = 50) {
     },
   };
 }
+
+export const videoGain = (mix, clip, frame) =>
+  (clip?.gain || 0) *
+  (clip?.role === "music"
+    ? duckGain(exactMs(frame) / 1000, mix.voice || [], mix.duck)
+    : 1);

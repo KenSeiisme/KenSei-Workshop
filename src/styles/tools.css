@@ -1992,3 +1992,71 @@ progress {
   flex-basis: 100%;
   margin: 0;
 }
+
+.media-project-panel {
+  margin-block: 1rem;
+  min-width: 0;
+}
+.media-project-panel > summary {
+  font-weight: 600;
+}
+.media-project-panel > label {
+  display: grid;
+  gap: 0.4rem;
+  margin-block: 0.8rem;
+  max-width: 40rem;
+}
+.media-project-panel :is(input, select) {
+  max-width: 100%;
+}
+.media-project-panel .action-row {
+  flex-wrap: wrap;
+}
+.mix-timeline {
+  position: relative;
+}
+.mix-playhead {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--accent);
+  pointer-events: none;
+  z-index: 4;
+}
+.mix-clip-wave {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.35;
+}
+.subtitle-wave-workspace canvas {
+  width: 100%;
+  height: 120px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  touch-action: none;
+}
+.subtitle-wave-workspace :is(input, button),
+.media-project-panel button {
+  min-height: 44px;
+}
+@media (max-width: 600px) {
+  .media-project-panel .action-row,
+  .subtitle-wave-workspace .action-row {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .media-project-panel label,
+  .subtitle-wave-workspace label {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .media-project-panel input,
+  .subtitle-wave-workspace input {
+    font-size: 16px;
+  }
+}

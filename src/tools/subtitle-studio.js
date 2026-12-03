@@ -1,3 +1,5 @@
+import { mountSubtitleEditing } from "./subtitle-edit-workspace.js";
+import { editHistory } from "./video-mix.js";
 import { $, status, downloadText } from "./common.js";
 import {
   parseSubtitles,
@@ -7,16 +9,26 @@ import {
   validateCue,
   shiftCues,
 } from "./subtitle-core.js";
-import { uiMsg, uiJoin, uiError, uiText } from "../site/ui.js";
+import { uiMsg, uiJoin, uiError, uiText, uiConfirm } from "../site/ui.js";
 
 let cues = [],
   selected = null,
   page = 0,
   url = null,
-  dirty = false;
+  dirty = false,
+  expectedSlot = null,
+  sourceRevision = 0,
+  baseline = [],
+  restoring = false;
+const history = editHistory();
 const video = $("#sub-video"),
   pageSize = 50;
 function draw() {
+  if (JSON.stringify(cues) !== JSON.stringify(baseline)) {
+    if (!restoring) history.push(baseline);
+    baseline = structuredClone(cues);
+  }
+  window.dispatchEvent(new Event("subtitle-changed"));
   window.dispatchEvent(new Event("tool-content-changed"));
   const list = $("#sub-list");
   list.replaceChildren();
@@ -181,6 +193,8 @@ $("#sub-next").onclick = () => {
 };
 let videoFile = null;
 function showVideo(file, nextUrl = URL.createObjectURL(file)) {
+  sourceRevision++;
+  expectedSlot = null;
   videoFile = file;
   window.dispatchEvent(new Event("tool-content-changed"));
   if (url) URL.revokeObjectURL(url);
@@ -192,16 +206,21 @@ function showVideo(file, nextUrl = URL.createObjectURL(file)) {
     uiMsg("Local video ready. Browser codec support determines playback."),
   );
 }
-$("#sub-video-file").onchange = (event) => {
+$("#sub-video-file").onchange = async (event) => {
   const file = event.target.files[0];
   event.target.value = "";
   if (!file) return;
   if (file.size > 500000000)
     return status(uiMsg("Choose a video no larger than 500 MB."), true);
-  showVideo(file);
+  try {
+    await receiveVideo(file, () => true);
+  } catch (e) {
+    status(uiError(e), true);
+  }
 };
 
 async function receiveVideo(file, current) {
+  const revision = ++sourceRevision;
   const candidate = URL.createObjectURL(file);
   const probe = document.createElement("video");
   let committed = false,
@@ -216,7 +235,21 @@ async function receiveVideo(file, current) {
       timer = setTimeout(unavailable, 10000);
       probe.src = candidate;
     });
-    if (!current()) return false;
+    if (!current() || revision !== sourceRevision) return false;
+    if (expectedSlot) {
+      if (
+        expectedSlot.duration > 0 &&
+        (!Number.isFinite(probe.duration) ||
+          probe.duration * 1000 + 1 < expectedSlot.duration)
+      )
+        throw Error("Confirm a source mapping that covers every clip range.");
+      if (
+        !uiConfirm(
+          uiMsg("Use {0} for media slot {1}?", [file.name, expectedSlot.name]),
+        )
+      )
+        return false;
+    }
     showVideo(file, candidate);
     committed = true;
   } finally {
@@ -229,6 +262,7 @@ async function receiveVideo(file, current) {
 }
 video.ontimeupdate = overlay;
 video.onerror = () =>
+  video.getAttribute("src") &&
   status(
     uiMsg(
       "This video format cannot play here. Subtitle editing and downloads remain available.",
@@ -262,6 +296,60 @@ export function restoreRecovery(text) {
 window.KenseiAdvancedContexts ||= {};
 window.KenseiAdvancedContexts["subtitle-studio"] = {
   receiveVideo,
+  get selected() {
+    return selected;
+  },
+  get canUndo() {
+    return history.canUndo;
+  },
+  get canRedo() {
+    return history.canRedo;
+  },
+  undo() {
+    const saved = history.undo(structuredClone(cues));
+    if (!saved) return;
+    restoring = true;
+    cues = saved;
+    selected = null;
+    page = 0;
+    dirty = true;
+    draw();
+    restoring = false;
+  },
+  redo() {
+    const saved = history.redo(structuredClone(cues));
+    if (!saved) return;
+    restoring = true;
+    cues = saved;
+    selected = null;
+    page = 0;
+    dirty = true;
+    draw();
+    restoring = false;
+  },
+  get missingSlot() {
+    return expectedSlot;
+  },
+  restoreProject(state) {
+    sourceRevision++;
+    video.pause();
+    video.removeAttribute("src");
+    video.load();
+    video.hidden = true;
+    if (url) URL.revokeObjectURL(url);
+    url = null;
+    videoFile = null;
+    expectedSlot = state?.slots[0] || null;
+    while (history.canUndo) history.trim();
+    while (history.canRedo) history.trim();
+    restoring = true;
+    cues = state?.cues || [];
+    selected = null;
+    page = 0;
+    dirty = !!cues.length;
+    draw();
+    restoring = false;
+  },
   get videoFile() {
     return videoFile;
   },
@@ -278,3 +366,8 @@ window.KenseiAdvancedContexts["subtitle-studio"] = {
     draw();
   },
 };
+
+mountSubtitleEditing(
+  document.querySelector("[data-tool]"),
+  window.KenseiAdvancedContexts["subtitle-studio"],
+);

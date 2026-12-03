@@ -1,3 +1,5 @@
+import { clipRate } from "./media-edit-core.js";
+import { videoGain } from "./video-mix.js";
 import { audioContextType } from "./audio-context.js";
 import { frameRate } from "./video-timeline.js";
 
@@ -62,7 +64,7 @@ export function createVideoMonitor(videos, report, target = globalThis) {
     for (const video of videos) setGain(video, 0);
     for (const [id, video] of fronts) {
       const clip = find(laneFor(id));
-      setGain(video, (clip?.gain || 0) * mix.scale);
+      setGain(video, videoGain(mix, clip, frame) * mix.scale);
     }
     for (const [i, lane] of lanes.entries()) {
       const clip = find(laneFor(i + 1)),
@@ -75,7 +77,8 @@ export function createVideoMonitor(videos, report, target = globalThis) {
         continue;
       }
       const asset = sources[clip.source];
-      const time = clip.start / 1000 + (frame - clip.at) / frameRate;
+      const time =
+        clip.start / 1000 + ((frame - clip.at) / frameRate) * clipRate(clip);
       if (lane.url !== asset.url) {
         lane.url = media.src = asset.url;
         lane.requested = false;
@@ -88,6 +91,8 @@ export function createVideoMonitor(videos, report, target = globalThis) {
           );
       }
       if (!media.readyState) continue;
+      media.playbackRate = clipRate(clip);
+      media.preservesPitch = false;
       const offset = media.seekable.length ? media.seekable.start(0) : 0;
       const position = Math.max(
         offset,
@@ -100,7 +105,10 @@ export function createVideoMonitor(videos, report, target = globalThis) {
         media.currentTime = position;
         lane.clip = clip;
       }
-      setGain(media, media.seeking ? 0 : clip.gain * mix.scale);
+      setGain(
+        media,
+        media.seeking ? 0 : videoGain(mix, clip, frame) * mix.scale,
+      );
       if (media.paused && !media.seeking && !lane.requested) {
         lane.requested = true;
         media.play().catch((error) => {

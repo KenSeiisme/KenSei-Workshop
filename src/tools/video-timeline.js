@@ -1,3 +1,9 @@
+import {
+  clipRate,
+  clipDuration,
+  validateEffects,
+  cutBlack,
+} from "./media-edit-core.js";
 export const videoLimits = Object.freeze({
   sources: 6,
   fileBytes: 250_000_000,
@@ -20,7 +26,9 @@ export function makeTimeline(clips, sources, exact = false) {
   if (!clips.length || clips.length > videoLimits.clips)
     throw Error("Keep between one and twelve video clips.");
   let cursor = 0;
-  const segments = clips.map(({ source, start, end }) => {
+  const segments = clips.map((clip) => {
+    const { source, start, end } = clip;
+    validateEffects(clip);
     const duration = sources[source]?.duration;
     if (
       !Number.isFinite(duration) ||
@@ -31,8 +39,11 @@ export function makeTimeline(clips, sources, exact = false) {
       end <= start
     )
       throw Error("Each clip needs a valid start and end within its video.");
-    const frames = exact ? units(end - start) : frameCount(end - start);
+    const durationMs = clipDuration(clip);
+    const frames = exact ? units(durationMs) : frameCount(durationMs);
     const item = { source, start, end, firstFrame: cursor, frames };
+    for (const key of ["rate", "fadeInMs", "fadeOutMs", "dipMs"])
+      if (clip[key] !== undefined) item[key] = clip[key];
     cursor = exact
       ? (mediaTick(cursor) + mediaTick(frames)) / 100
       : cursor + frames;
@@ -40,10 +51,11 @@ export function makeTimeline(clips, sources, exact = false) {
   });
   if (
     frameMs(cursor) > videoLimits.outputMs ||
-    segments.reduce((total, clip) => total + clip.end - clip.start, 0) >
+    segments.reduce((total, clip) => total + clipDuration(clip), 0) >
       videoLimits.outputMs
   )
     throw Error("Keep the finished video to five minutes.");
+  cutBlack(segments, 0);
   return {
     segments,
     frames: cursor,
@@ -63,7 +75,8 @@ export function timelinePosition(plan, frame) {
   const segment = plan.segments[index];
   const sourceMs = Math.min(
     segment.end - 0.001,
-    segment.start + ((frame - segment.firstFrame) * 1000) / frameRate,
+    segment.start +
+      (((frame - segment.firstFrame) * 1000) / frameRate) * clipRate(segment),
   );
   return { index, segment, frame, sourceMs };
 }
@@ -88,8 +101,9 @@ export function timelineCut(plan, frame) {
     (ms) =>
       ms > segment.start &&
       ms < segment.end &&
-      frameCount(ms - segment.start) === framesBefore &&
-      frameCount(segment.end - ms) === segment.frames - framesBefore,
+      frameCount((ms - segment.start) / clipRate(segment)) === framesBefore &&
+      frameCount((segment.end - ms) / clipRate(segment)) ===
+        segment.frames - framesBefore,
   );
   return at === undefined ? null : { index: position.index, at };
 }
@@ -99,8 +113,18 @@ export function cutClips(clips, cut, rightId) {
   return clips.toSpliced(
     cut.index,
     1,
-    { ...clip, end: cut.at },
-    { ...clip, id: rightId, start: cut.at },
+    {
+      ...clip,
+      end: cut.at,
+      ...(clip.fadeOutMs !== undefined ? { fadeOutMs: 0 } : {}),
+      ...(clip.dipMs !== undefined ? { dipMs: 0 } : {}),
+    },
+    {
+      ...clip,
+      id: rightId,
+      start: cut.at,
+      ...(clip.fadeInMs !== undefined ? { fadeInMs: 0 } : {}),
+    },
   );
 }
 
@@ -125,11 +149,11 @@ export function timelineCues(timeline, sources) {
       return (sources[segment.source].cues || []).flatMap((cue) => {
         const start = Math.max(segment.start, cue.start);
         const stop = Math.min(segment.end, cue.end);
-        const from = begin + start - segment.start;
+        const from = begin + (start - segment.start) / clipRate(segment);
         const to =
           stop === segment.end
             ? end
-            : Math.min(end, begin + stop - segment.start);
+            : Math.min(end, begin + (stop - segment.start) / clipRate(segment));
         const startMs = Math.round(from),
           endMs = Math.round(to);
         if (stop <= start || endMs <= startMs) return [];

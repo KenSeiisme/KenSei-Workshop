@@ -88,7 +88,8 @@
     "test:xiangqi:live": "node scripts/verify-xiangqi-online.cjs",
     "vendor:xiangqi": "node scripts/vendor-xiangqi.mjs",
     "test:xiangqi:matchmaking": "node scripts/verify-xiangqi-matchmaking.cjs",
-    "test:visual-studios": "node scripts/test.mjs visual-studios"
+    "test:visual-studios": "node scripts/test.mjs visual-studios",
+    "test:media-workflows": "node scripts/test.mjs media-workflows"
   },
   "devDependencies": {
     "@electric-sql/pglite": "0.5.10",

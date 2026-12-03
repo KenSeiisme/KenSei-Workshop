@@ -503,3 +503,41 @@
   overflow: hidden;
   overflow-wrap: anywhere;
 }
+
+.video-black-transition {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+.video-timing-settings {
+  margin-block: 0.75rem;
+  border-top: 1px solid var(--line);
+  padding-top: 0.5rem;
+}
+.video-duck-settings {
+  display: grid;
+  gap: 0.5rem;
+}
+.video-transition-mark {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, transparent, #131019bb);
+  pointer-events: none;
+}
+
+.video-rate-badge {
+  position: absolute;
+  right: 20px;
+  top: 2px;
+  font-size: 11px;
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: #241c31cc;
+  color: #f3deff;
+  pointer-events: none;
+  z-index: 2;
+}

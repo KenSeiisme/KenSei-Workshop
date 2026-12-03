@@ -1,3 +1,9 @@
+import {
+  soundRole,
+  duckSettings,
+  voiceRanges,
+  duckGain,
+} from "./media-edit-core.js";
 import { audioContextType } from "./audio-context.js";
 export function validateMixRecipe(value) {
   if (
@@ -21,6 +27,7 @@ export function validateMixRecipe(value) {
     eq: (t.eq || [0, 0, 0]).map((x) => number(x, -12, 12)),
     mute: !!t.mute,
     solo: !!t.solo,
+    ...(t.role === undefined ? {} : { role: soundRole(t.role) }),
   }));
   if (tracks.some((t) => t.eq.length !== 3)) throw Error("Use three EQ bands.");
   if (
@@ -59,6 +66,7 @@ export function validateMixRecipe(value) {
   );
   return {
     version: 1,
+    ...(value.duck === undefined ? {} : { duck: duckSettings(value.duck) }),
     format: value.format === "mp3" ? "mp3" : "wav",
     bitrate: [128, 192, 320].includes(+value.bitrate) ? +value.bitrate : 192,
     tracks,
@@ -104,6 +112,16 @@ export async function renderMix(
     ctx = create(2, frames, 44100),
     anySolo = settings.tracks.some((t) => t.solo),
     nodes = [];
+  const speech = voiceRanges(
+    settings.clips
+      .filter((c) => {
+        const t = settings.tracks[c.track];
+        return (
+          t.role === "voice" && t.volume > 0 && !t.mute && (!anySolo || t.solo)
+        );
+      })
+      .map((c) => [c.at, c.at + c.end - c.start]),
+  );
   settings.tracks.forEach((track, index) => {
     const low = ctx.createBiquadFilter(),
       mid = ctx.createBiquadFilter(),
@@ -122,7 +140,19 @@ export async function renderMix(
     gain.gain.value = track.mute || (anySolo && !track.solo) ? 0 : track.volume;
     low.connect(mid);
     mid.connect(high);
-    high.connect(pan);
+    const duck = ctx.createGain();
+    if (track.role === "music" && settings.duck?.enabled) {
+      const count = Math.ceil((frames / 44100) * 200) + 1;
+      duck.gain.setValueCurveAtTime(
+        Float32Array.from({ length: count }, (_, i) =>
+          duckGain(i / 200, speech, settings.duck),
+        ),
+        0,
+        (count - 1) / 200,
+      );
+    }
+    high.connect(duck);
+    duck.connect(pan);
     pan.connect(gain);
     gain.connect(ctx.destination);
     nodes[index] = low;

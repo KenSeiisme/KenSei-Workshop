@@ -1,5 +1,7 @@
 {
   "browser-smoke": [
+    ["tests/browser/media-workflows.cjs"],
+    ["tests/browser/media-project-account.cjs"],
     ["tests/browser/network-startup.cjs"],
     ["tests/browser/visual-studios.cjs"],
     ["tests/browser/archive-package.cjs"],
@@ -234,5 +236,11 @@
   "visual-studios": [
     ["tests/unit/visual-studios.mjs"],
     ["tests/browser/visual-studios.cjs"]
+  ],
+  "media-workflows": [
+    ["tests/unit/media-workflows.mjs"],
+    ["tests/database/media-projects.mjs"],
+    ["tests/browser/media-workflows.cjs"],
+    ["tests/browser/media-project-account.cjs"]
   ]
 }

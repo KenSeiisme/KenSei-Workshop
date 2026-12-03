@@ -1,0 +1,378 @@
+{
+  "m_7f28b1979dd3": {
+    "en": "A clip references a missing track.",
+    "zh-Hant": "片段參照了不存在的軌道。"
+  },
+  "m_4991424c0f47": {
+    "en": "Account changed.",
+    "zh-Hant": "帳號已變更。"
+  },
+  "m_02ec7dbb8ba3": {
+    "en": "An earlier version was saved. Save again to include your latest edits.",
+    "zh-Hant": "已儲存先前版本。請再次儲存以包含最新編輯。"
+  },
+  "m_c6eb9023f2ac": {
+    "en": "Audio playhead",
+    "zh-Hant": "音訊播放游標"
+  },
+  "m_64d7fdb2ec7b": {
+    "en": "Audio role",
+    "zh-Hant": "音軌角色"
+  },
+  "m_d378776adce0": {
+    "en": "Cancel waveform",
+    "zh-Hant": "取消波形讀取"
+  },
+  "m_da58bd7db3c0": {
+    "en": "Cancelled. Previous waveform and subtitles are retained.",
+    "zh-Hant": "已取消，保留先前的波形與字幕。"
+  },
+  "m_cb850cdd8c91": {
+    "en": "Choose a saved project",
+    "zh-Hant": "選擇已儲存的剪輯方案"
+  },
+  "m_2b6615d7d9e4": {
+    "en": "Choose a valid preview region within the mix.",
+    "zh-Hant": "請選擇混音範圍內有效的試聽區段。"
+  },
+  "m_56a47bc8e88e": {
+    "en": "Choose a video before loading its waveform.",
+    "zh-Hant": "請先選擇影片，再載入波形。"
+  },
+  "m_074b36135651": {
+    "en": "Choose a video, then load a 30-second waveform window.",
+    "zh-Hant": "選擇影片後，可載入 30 秒的波形區段。"
+  },
+  "m_3b33672008ea": {
+    "en": "Choose a waveform window inside the video.",
+    "zh-Hant": "請選擇影片範圍內的波形區段。"
+  },
+  "m_f0e9f7f8bf91": {
+    "en": "Choose source files within the existing file and total size limits.",
+    "zh-Hant": "請選擇符合單檔及總容量限制的素材。"
+  },
+  "m_248b90007c7d": {
+    "en": "Clip identifiers must be unique.",
+    "zh-Hant": "片段識別碼不得重複。"
+  },
+  "m_b1ccaadaf12a": {
+    "en": "Continue local project",
+    "zh-Hant": "繼續本機剪輯方案"
+  },
+  "m_8a83f7e1913d": {
+    "en": "Download previous mix",
+    "zh-Hant": "下載先前混音"
+  },
+  "m_6ebc377ec755": {
+    "en": "Download project JSON",
+    "zh-Hant": "下載剪輯方案 JSON"
+  },
+  "m_e032b3dca8d0": {
+    "en": "Each clip needs a valid source range.",
+    "zh-Hant": "每個片段都需要有效的素材範圍。"
+  },
+  "m_973990ee3e91": {
+    "en": "Editing project · select original media again",
+    "zh-Hant": "剪輯方案 · 需重新選取原始影音"
+  },
+  "m_5e6297d3d6e8": {
+    "en": "Editing projects",
+    "zh-Hant": "剪輯方案"
+  },
+  "m_21e5fea96948": {
+    "en": "Export a mix first.",
+    "zh-Hant": "請先匯出混音。"
+  },
+  "m_a299375d5ad0": {
+    "en": "Fade-black at next cut (seconds)",
+    "zh-Hant": "下一切點淡黑（秒）"
+  },
+  "m_09f5ccf8370d": {
+    "en": "Fades must be at most two seconds and fit within half the clip.",
+    "zh-Hant": "淡化最多兩秒，且不得超過片段長度的一半。"
+  },
+  "m_548f6015b3c2": {
+    "en": "Finish or cancel processing before changing projects.",
+    "zh-Hant": "請先完成或取消處理，再切換剪輯方案。"
+  },
+  "m_4efc9a916c95": {
+    "en": "Give the project a name.",
+    "zh-Hant": "請為剪輯方案命名。"
+  },
+  "m_45564467a954": {
+    "en": "Import project JSON",
+    "zh-Hant": "匯入剪輯方案 JSON"
+  },
+  "m_7aea9b5cbba1": {
+    "en": "Invalid media slot or clip identifier.",
+    "zh-Hant": "素材槽位或片段識別碼無效。"
+  },
+  "m_6609469cf736": {
+    "en": "Invalid media track.",
+    "zh-Hant": "影音軌道無效。"
+  },
+  "m_dfa2d2d8e6a4": {
+    "en": "Layouts, subtitles and settings only. Select your original media again when reopening.",
+    "zh-Hant": "僅保存編輯配置、字幕與設定。重新開啟時請再次選取原始影音。"
+  },
+  "m_49b9d5f8f151": {
+    "en": "Load waveform window",
+    "zh-Hant": "載入波形區段"
+  },
+  "m_5492338ebbeb": {
+    "en": "Loop preview region",
+    "zh-Hant": "循環試聽區段"
+  },
+  "m_663039e687f9": {
+    "en": "Loop selected cue",
+    "zh-Hant": "循環播放所選字幕"
+  },
+  "m_ea21bec29e65": {
+    "en": "Media slot identifiers must be unique.",
+    "zh-Hant": "素材槽位識別碼不得重複。"
+  },
+  "m_d817aa3a1fa1": {
+    "en": "Media track identifiers must be unique.",
+    "zh-Hant": "影音軌道識別碼不得重複。"
+  },
+  "m_f4e6c34e3526": {
+    "en": "Missing media · choose and confirm the source for this slot.",
+    "zh-Hant": "缺少素材 · 請選擇並確認此槽位的來源。"
+  },
+  "m_fd6669c19e67": {
+    "en": "Move or shorten independent audio and subtitles beyond the video end before export.",
+    "zh-Hant": "獨立音訊或字幕超出影片尾端，請移動或裁短後再匯出。"
+  },
+  "m_6eb00b4b2614": {
+    "en": "Music",
+    "zh-Hant": "配樂"
+  },
+  "m_91b3be36c7cb": {
+    "en": "Music lowers while Voice clips play, including silence within those clips.",
+    "zh-Hant": "人聲片段播放時會降低配樂音量，包括片段中的靜音部分。"
+  },
+  "m_ce92898ea80c": {
+    "en": "Music reduction (dB)",
+    "zh-Hant": "配樂衰減（dB）"
+  },
+  "m_369cd256eca9": {
+    "en": "Music reduction must be between 6 and 24 dB.",
+    "zh-Hant": "配樂衰減必須介於 6 至 24 dB。"
+  },
+  "m_a41eb2bf7245": {
+    "en": "New project",
+    "zh-Hant": "新增剪輯方案"
+  },
+  "m_80cd8d862d2f": {
+    "en": "No local project is available for this identity.",
+    "zh-Hant": "目前身份沒有可恢復的本機剪輯方案。"
+  },
+  "m_5e5eba7f41ab": {
+    "en": "Open project",
+    "zh-Hant": "開啟剪輯方案"
+  },
+  "m_5134a2ff56b8": {
+    "en": "Place the playhead inside the selected clip.",
+    "zh-Hant": "請將播放游標放在所選片段內。"
+  },
+  "m_4d3fdc2d47ae": {
+    "en": "Play selected cue",
+    "zh-Hant": "播放所選字幕區段"
+  },
+  "m_afec2b22114c": {
+    "en": "Playback speed",
+    "zh-Hant": "播放速度"
+  },
+  "m_7c8577c03f82": {
+    "en": "Preview region end (seconds)",
+    "zh-Hant": "試聽區段終點（秒）"
+  },
+  "m_3f30012ff91a": {
+    "en": "Preview region start (seconds)",
+    "zh-Hant": "試聽區段起點（秒）"
+  },
+  "m_9e4b4f3d3341": {
+    "en": "Private project saved to your account. Original media was not uploaded.",
+    "zh-Hant": "已將私人剪輯方案儲存至帳號，未上傳原始影音。"
+  },
+  "m_970158c9b216": {
+    "en": "Project JSON exceeds 6 MB.",
+    "zh-Hant": "剪輯方案 JSON 超過 6 MB。"
+  },
+  "m_fb9e75429ad5": {
+    "en": "Project exceeds 400 KB. Keep editing or download a JSON backup; nothing was truncated.",
+    "zh-Hant": "剪輯方案超過 400 KB，仍可繼續編輯或下載 JSON 備份；內容未被截斷。"
+  },
+  "m_25498193b898": {
+    "en": "Project name",
+    "zh-Hant": "剪輯方案名稱"
+  },
+  "m_a8c6ac592376": {
+    "en": "Project opened. Confirm the missing media slots before preview or export.",
+    "zh-Hant": "已開啟剪輯方案。預覽或匯出前請確認缺少的素材槽位。"
+  },
+  "m_518d507fbc88": {
+    "en": "Project saved on this device. Original media was not saved.",
+    "zh-Hant": "剪輯方案已儲存在此裝置，未保存原始影音。"
+  },
+  "m_0ccba9badd44": {
+    "en": "Reading the visible waveform window…",
+    "zh-Hant": "正在讀取可見區段的波形…"
+  },
+  "m_02755d42c52e": {
+    "en": "Relink media slot",
+    "zh-Hant": "重新連結素材槽位"
+  },
+  "m_df1e1ffebf43": {
+    "en": "Replace the current editing project? Original files are not saved with projects.",
+    "zh-Hant": "要取代目前的剪輯方案嗎？方案不包含原始檔案。"
+  },
+  "m_08330ed07cfe": {
+    "en": "Save project",
+    "zh-Hant": "儲存剪輯方案"
+  },
+  "m_ead96328e551": {
+    "en": "Saved media projects",
+    "zh-Hant": "已儲存的影音方案"
+  },
+  "m_f85c7cc8d6cd": {
+    "en": "Saved projects",
+    "zh-Hant": "已儲存方案"
+  },
+  "m_c6c89ed64b2c": {
+    "en": "Saving project…",
+    "zh-Hant": "正在儲存剪輯方案…"
+  },
+  "m_c591de9a682d": {
+    "en": "Select a clip and keep at most 60 clips.",
+    "zh-Hant": "請選擇片段，並維持最多 60 個片段。"
+  },
+  "m_2fccffa5fc6c": {
+    "en": "Select a cue and choose a video first.",
+    "zh-Hant": "請先選擇字幕及影片。"
+  },
+  "m_45902cecf87e": {
+    "en": "Select a subtitle track to replace, then retry receiving.",
+    "zh-Hant": "請先選擇要取代的字幕軌，再重試接收。"
+  },
+  "m_396f64a8c61d": {
+    "en": "Select the missing media before previewing or exporting.",
+    "zh-Hant": "預覽或匯出前請補上缺少的素材。"
+  },
+  "m_6fc13b509f19": {
+    "en": "Set end at playhead",
+    "zh-Hant": "以游標設定終點"
+  },
+  "m_1cec0e54044d": {
+    "en": "Set start at playhead",
+    "zh-Hant": "以游標設定起點"
+  },
+  "m_2fed93958507": {
+    "en": "Shorten the fade-black transition to fit the adjacent clips.",
+    "zh-Hant": "請縮短淡黑轉場，使其符合相鄰片段的長度。"
+  },
+  "m_8b7e49f370f9": {
+    "en": "Speed & fades",
+    "zh-Hant": "變速與淡化"
+  },
+  "m_fb91fe7e09ff": {
+    "en": "Speed changes audio pitch. Fades keep the timeline duration.",
+    "zh-Hant": "變速會連同音高一起改變。淡化不改變時間軸總長。"
+  },
+  "m_2656dc3c8dd4": {
+    "en": "Split clip at playhead",
+    "zh-Hant": "在游標處分割片段"
+  },
+  "m_b7db0b813486": {
+    "en": "Start a new project? Download or save your current project first.",
+    "zh-Hant": "要新增剪輯方案嗎？請先下載或儲存目前的方案。"
+  },
+  "m_17b420f81581": {
+    "en": "Subtitle waveform playhead",
+    "zh-Hant": "字幕波形播放游標"
+  },
+  "m_d79afdd5626e": {
+    "en": "The account changed. Use Save as new to copy this project explicitly.",
+    "zh-Hant": "帳號已變更。如需複製此方案，請明確選擇「另存新檔」。"
+  },
+  "m_7b57cf4f47b2": {
+    "en": "The main video track needs video sources.",
+    "zh-Hant": "主影片軌需要影片素材。"
+  },
+  "m_f0141578ab95": {
+    "en": "The media project contains an invalid range.",
+    "zh-Hant": "剪輯方案包含無效的範圍。"
+  },
+  "m_d6bdaa20bf78": {
+    "en": "The media project has too many items.",
+    "zh-Hant": "剪輯方案的項目數量超過限制。"
+  },
+  "m_70b1c0b2c833": {
+    "en": "This media project is not compatible with this tool.",
+    "zh-Hant": "此剪輯方案不適用於目前工具。"
+  },
+  "m_2829fb9965ea": {
+    "en": "This project is missing or cannot be accessed.",
+    "zh-Hant": "此剪輯方案已不存在或無法存取。"
+  },
+  "m_b8901aa9b489": {
+    "en": "Untitled media project",
+    "zh-Hant": "未命名剪輯方案"
+  },
+  "m_39db3b8980e6": {
+    "en": "Use a speed from 0.5 to 2 in steps of 0.05.",
+    "zh-Hant": "播放速度須為 0.5 至 2 倍，每次調整 0.05。"
+  },
+  "m_2258f922c0bb": {
+    "en": "Use {0} ({1} seconds) for media slot {2}?",
+    "zh-Hant": "要使用 {0}（{1} 秒）作為素材槽位 {2} 的來源嗎？"
+  },
+  "m_50dba8313ba5": {
+    "en": "Use {0} for media slot {1}?",
+    "zh-Hant": "要使用 {0} 作為素材槽位 {1} 的來源嗎？"
+  },
+  "m_87bf2bc08589": {
+    "en": "Voice",
+    "zh-Hant": "人聲"
+  },
+  "m_b7843992c71e": {
+    "en": "Voice priority",
+    "zh-Hant": "配音優先"
+  },
+  "m_7b1004153fd5": {
+    "en": "Waveform & timing",
+    "zh-Hant": "波形與校時"
+  },
+  "m_a6289da8d683": {
+    "en": "Waveform ready. Drag to seek; original video and subtitles stay unchanged.",
+    "zh-Hant": "波形已就緒。可拖動定位，原影片與字幕內容維持不變。"
+  },
+  "m_40181f5296f2": {
+    "en": "Waveform unavailable. Subtitle editing and timing remain available.",
+    "zh-Hant": "無法讀取波形，仍可編輯字幕與校時。"
+  },
+  "m_0e082b56de62": {
+    "en": "Waveform window start (seconds)",
+    "zh-Hant": "波形區段起點（秒）"
+  },
+  "m_6634b47ee299": {
+    "en": "{0} role",
+    "zh-Hant": "{0}角色"
+  },
+  "m_3b1129f7a98c": {
+    "en": "Expected: {0} seconds · {1} · {2}",
+    "zh-Hant": "原素材：{0} 秒 · {1} · {2}"
+  },
+  "m_6cd6146ee9c3": {
+    "en": "Use {0} ({1} seconds · {2} · {3}) for media slot {4}?",
+    "zh-Hant": "要使用 {0}（{1} 秒 · {2} · {3}）作為素材槽位 {4} 的來源嗎？"
+  },
+  "m_2a4ae0549f97": {
+    "en": "Project save timed out. Your edit is kept; retry or download JSON.",
+    "zh-Hant": "儲存剪輯方案逾時，已保留目前編輯。請重試或下載 JSON。"
+  },
+  "m_22155d6c8110": {
+    "en": "Send a video with optional subtitles, one audio file, or one SRT or VTT file.",
+    "zh-Hant": "請傳送影片與可選字幕、一份音訊檔，或一份 SRT／VTT 字幕檔。"
+  }
+}

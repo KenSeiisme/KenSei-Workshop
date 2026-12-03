@@ -1,3 +1,4 @@
+import { clipRate, clipDuration } from "./media-edit-core.js";
 import { $ } from "./common.js";
 import { el } from "./advanced-ui.js";
 import { uiAttr, uiMsg, uiText } from "../site/ui.js";
@@ -288,7 +289,11 @@ export function createVideoTrack({
         const min = exactMs(Math.min(step(), length));
         const low =
           kindOf(clip.lane) === "captions" ? clip.start - exactMs(clip.at) : 0;
-        const start = clamp(clip.start + exactMs(shift), low, clip.end - min);
+        const start = clamp(
+          clip.start + exactMs(shift) * clipRate(clip),
+          low,
+          clip.end - min,
+        );
         if (kindOf(clip.lane) === "captions")
           updated = {
             ...clip,
@@ -305,7 +310,7 @@ export function createVideoTrack({
       } else {
         const stop = snapped(clip.at + length + delta, clip.id);
         const end = clamp(
-          clip.end + exactMs(stop - clip.at - length),
+          clip.end + exactMs(stop - clip.at - length) * clipRate(clip),
           clip.start + exactMs(Math.min(step(), length)),
           sources[clip.source]?.duration ?? exactMs(maxFrames - clip.at),
         );
@@ -360,7 +365,7 @@ export function createVideoTrack({
     const direction = type === "start" ? -1 : 1;
     const change =
       (snapped(end + delta * direction, clip.id) - end) * direction;
-    const next = clip[type] + exactMs(change);
+    const next = clip[type] + exactMs(change) * clipRate(clip);
     const minLength = Math.min(exactMs(step()), clip.end - clip.start);
     const time =
       type === "start"
@@ -652,6 +657,34 @@ export function createVideoTrack({
       };
       item.dataset.clipId = clip.id;
       item.append(left, body, grip, right);
+      if (type === "video") {
+        const badge = el("span", "", {
+          class: "video-rate-badge",
+          "aria-hidden": "true",
+        });
+        badge.textContent = clipRate(clip) + "×";
+        item.append(badge);
+        const before = !isAudio ? (clips[i - 1]?.dipMs || 0) / 2 : 0;
+        const spans = [
+          [0, Math.max(clip.fadeInMs || 0, before)],
+          [
+            1,
+            Math.max(clip.fadeOutMs || 0, !isAudio ? (clip.dipMs || 0) / 2 : 0),
+          ],
+        ];
+        for (const [end, ms] of spans)
+          if (ms) {
+            const shade = el("span", "", {
+              class: "video-transition-mark",
+              "aria-hidden": "true",
+            });
+            shade.style.width =
+              Math.min(100, (ms / clipDuration(clip)) * 100) + "%";
+            shade.style[end ? "right" : "left"] = "0";
+            if (!end) shade.style.transform = "scaleX(-1)";
+            item.append(shade);
+          }
+      }
       (isAudio ? rows.get(clip.lane) : lane).append(item);
       clipNodes.set(clip.id, item);
       if (isAudio && type === "audio") {

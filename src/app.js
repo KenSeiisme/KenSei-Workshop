@@ -121,6 +121,86 @@
     const ownerAtStart = user?.id || "guest";
     const item = { id, type, data, updated_at: new Date().toISOString() };
     if (user && client) {
+      if (type === "draft" && data.mediaProject && expected) {
+        const owner = user.id;
+        const fields = "id,type,data,updated_at";
+        const { data: updated, error } = await client
+          .from("workspace_items")
+          .update({ data, updated_at: item.updated_at })
+          .eq("id", id)
+          .eq("user_id", owner)
+          .eq("updated_at", expected)
+          .select(fields)
+          .maybeSingle();
+        if (error) throw error;
+        if (ownerAtStart !== (user?.id || "guest"))
+          throw Error("Account changed.");
+        let saved = updated;
+        if (!saved) {
+          const { data: remote, error: readError } = await client
+            .from("workspace_items")
+            .select(fields)
+            .eq("id", id)
+            .eq("user_id", owner)
+            .maybeSingle();
+          if (readError) throw readError;
+          if (ownerAtStart !== (user?.id || "guest"))
+            throw Error("Account changed.");
+          const canonical = (v) =>
+            v && typeof v === "object"
+              ? Array.isArray(v)
+                ? v.map(canonical)
+                : Object.fromEntries(
+                    Object.keys(v)
+                      .sort()
+                      .map((k) => [k, canonical(v[k])]),
+                  )
+              : v;
+          if (
+            remote &&
+            JSON.stringify(canonical(remote.data)) ===
+              JSON.stringify(canonical(data))
+          )
+            saved = remote;
+          else {
+            const digest = await crypto.subtle.digest(
+              "SHA-256",
+              new TextEncoder().encode(
+                id + expected + JSON.stringify(canonical(data)),
+              ),
+            );
+            const copyId =
+              "media-conflict-" +
+              Array.from(new Uint8Array(digest).slice(0, 16), (b) =>
+                b.toString(16).padStart(2, "0"),
+              ).join("");
+            if (ownerAtStart !== (user?.id || "guest"))
+              throw Error("Account changed.");
+            const copy = {
+              ...item,
+              id: copyId,
+              user_id: owner,
+              data: { ...data, name: data.name + " (conflict copy)" },
+            };
+            const response = await client
+              .from("workspace_items")
+              .upsert(copy)
+              .select(fields)
+              .single();
+            if (response.error) throw response.error;
+            saved = response.data;
+            toast(
+              uiMsg(
+                "This draft changed on another device. Saved your work as a separate copy.",
+              ),
+            );
+          }
+        }
+        if (ownerAtStart !== (user?.id || "guest"))
+          throw Error("Account changed.");
+        localSave(saved);
+        return saved;
+      }
       if (type === "draft" && expected) {
         const { data: remote, error } = await client
           .from("workspace_items")
@@ -430,6 +510,33 @@
     return cloudPending;
   }
 
+  function keepMediaEditor() {
+    if (
+      !["video-studio", "audio-studio", "subtitle-studio"].includes(
+        document.querySelector("[data-tool]")?.dataset.tool,
+      )
+    )
+      return false;
+    linkedItem = null;
+    renderAccount();
+    renderWorkspace();
+    paintAuth();
+    announceWorkspace();
+    if (user) {
+      const owner = user.id;
+      Promise.resolve(cloudPending)
+        .then(async () => {
+          if (user?.id !== owner) return;
+          await Promise.allSettled([syncWorkspace(), loadLinkedItem()]);
+          if (user?.id === owner) announceWorkspace();
+        })
+        .catch(() => {});
+      import("/tool-scripts/profile-service.js")
+        .then((m) => m.ensureProfile())
+        .catch(() => {});
+    }
+    return true;
+  }
   function subscribeAuth() {
     if (authSubscribed) return;
     authSubscribed = true;
@@ -439,6 +546,7 @@
         profile = null;
         user = session.user;
         window.dispatchEvent(new Event("auth-identity-change"));
+        if (keepMediaEditor()) return;
         location.replace(location.pathname + location.search);
         return;
       }
@@ -451,6 +559,7 @@
         user = null;
         profile = null;
         window.dispatchEvent(new Event("auth-identity-change"));
+        if (keepMediaEditor()) return;
         location.replace(window.KenseiI18n.localePath("/workspace/"));
       }
     });
@@ -1430,8 +1539,8 @@
         .map((x) =>
           row(
             x,
-            `${tools[x.data.tool || "text-toolkit"]?.name || "Text Toolkit"} · ${x.data.tool === "design-studio" ? uiRender(uiMsg("{0} × {1} · {2} layers", [x.data.design?.width || 0, x.data.design?.height || 0, x.data.design?.elements?.length || 0])) : String(x.data.text || "").slice(0, 90)}`,
-            uiHtml`<a class="text-link" href="/tools/${["text-toolkit", "markdown-studio", "image-to-text", "design-studio"].includes(x.data.tool) ? x.data.tool : "text-toolkit"}/?draft=${encodeURIComponent(x.id)}">Open →</a>`,
+            `${tools[x.data.tool || "text-toolkit"]?.name || "Text Toolkit"} · ${x.data.mediaProject ? uiRender(uiMsg("Editing project · select original media again")) : x.data.tool === "design-studio" ? uiRender(uiMsg("{0} × {1} · {2} layers", [x.data.design?.width || 0, x.data.design?.height || 0, x.data.design?.elements?.length || 0])) : String(x.data.text || "").slice(0, 90)}`,
+            uiHtml`<a class="text-link" href="/tools/${["text-toolkit", "markdown-studio", "image-to-text", "design-studio", "video-studio", "audio-studio", "subtitle-studio"].includes(x.data.tool) ? x.data.tool : "text-toolkit"}/?draft=${encodeURIComponent(x.id)}">Open →</a>`,
           ),
         )
         .join("") ||
@@ -1517,6 +1626,8 @@
     } catch {}
     user = null;
     profile = null;
+    window.dispatchEvent(new Event("auth-identity-change"));
+    if (keepMediaEditor()) return;
     location.replace(window.KenseiI18n.localePath("/workspace/"));
   }
   $("#sign-out")?.addEventListener("click", signOut);

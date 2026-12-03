@@ -110,14 +110,22 @@ export function validateHandoff(target, payload) {
       throw Error(
         "These files exceed the receiving tool limits. Choose fewer or smaller files.",
       );
-    if (
-      target === "video-studio" &&
-      (!/\.(mp4|webm)$/i.test(fs[0].name || "") ||
-        fs[0].size > 250000000 ||
-        (fs[1] &&
-          (!/\.(srt|vtt)$/i.test(fs[1].name || "") || fs[1].size > 5000000)))
-    )
-      throw Error("Send one MP4 or WebM video with an optional SRT or VTT.");
+    if (target === "video-studio") {
+      const first = fs[0],
+        video = /\.(mp4|webm)$/i.test(first.name || ""),
+        captions = /\.(srt|vtt)$/i.test(first.name || ""),
+        audio = /\.(mp3|wav|m4a)$/i.test(first.name || "");
+      const valid = video
+        ? first.size <= 250000000 &&
+          (!fs[1] ||
+            (/\.(srt|vtt)$/i.test(fs[1].name || "") && fs[1].size <= 5000000))
+        : fs.length === 1 &&
+          (captions ? first.size <= 5000000 : audio && first.size <= 250000000);
+      if (!valid)
+        throw Error(
+          "Send a video with optional subtitles, one audio file, or one SRT or VTT file.",
+        );
+    }
     if (target === "zip-studio") plannedPackage(fs, payload.paths);
     if (rule.mimes && fs.some((f) => !rule.mimes.includes(f.type)))
       throw Error("This file format is not supported by the receiving tool.");

@@ -1,3 +1,6 @@
+import { mountMediaProjects } from "./media-projects.js";
+import { sourceSlot } from "./media-project-core.js";
+import { clipRate, clipDuration, duckSettings } from "./media-edit-core.js";
 import { $, size, downloadText, status, busy } from "./common.js";
 import { button, el, field, row } from "./advanced-ui.js";
 import { receiveHandoff } from "./handoff.js";
@@ -86,7 +89,9 @@ let audioClips = [],
   mix,
   activeLane = 0,
   snapEnabled = true,
-  monitorMuted = false;
+  monitorMuted = false,
+  duck = { enabled: false, reductionDb: 12 },
+  projects = null;
 const history = editHistory(),
   mediaCache = new Map();
 let waveWorker,
@@ -127,6 +132,7 @@ const settings = () => ({
   quality: quality.value,
   orientation: orientation.value,
   fps: Number(fps.value),
+  duck,
 });
 const isBusy = () => importing || !!running;
 const newId = () => crypto.randomUUID();
@@ -337,6 +343,11 @@ function transferVideo(id, to, at) {
   const moving = clips.find((clip) => clip.id === id) || whichAudio(id);
   if (!moving) return;
   const { source, start, end } = moving;
+  const effect = Object.fromEntries(
+    ["rate", "fadeInMs", "fadeOutMs", "dipMs"]
+      .filter((k) => moving[k] !== undefined)
+      .map((k) => [k, moving[k]]),
+  );
   let next = clips.filter((clip) => clip.id !== id);
   let positioned = audioClips.filter((clip) => clip.id !== id);
   try {
@@ -345,13 +356,23 @@ function transferVideo(id, to, at) {
         next,
         plan?.primary,
         at,
-        { id, source, start, end },
+        { id, source, start, end, ...effect },
         newId(),
       );
     else
       positioned = [
         ...positioned,
-        { id, source, start, end, at, lane: to, volume: 100, box: defaultBox },
+        {
+          id,
+          source,
+          start,
+          end,
+          at,
+          lane: to,
+          volume: 100,
+          box: defaultBox,
+          ...effect,
+        },
       ];
     if (next.length) makeTimeline(next, sources, true);
     validatePositioned(positioned, sources, tracks);
@@ -455,13 +476,16 @@ function snapshot() {
     activeLane,
     cursor,
     orientation: orientation.value,
+    duck,
   };
 }
 function collectMedia() {
   function referenced() {
     return new Set(
       [snapshot(), ...history.states()].flatMap((state) =>
-        Object.values(state.sources).map((asset) => asset.url),
+        Object.values(state.sources)
+          .map((asset) => asset.url)
+          .filter(Boolean),
       ),
     );
   }
@@ -497,6 +521,7 @@ function restore(action) {
     selected,
     activeLane,
     cursor,
+    duck = { enabled: false, reductionDb: 12 },
   } = saved);
   orientation.value = saved.orientation;
   collectMedia();
@@ -510,7 +535,8 @@ function restore(action) {
 function scanWaveforms() {
   if (waveWorker || isBusy() || leaving) return;
   const entry = Object.entries(sources).find(
-    ([, asset]) => asset.kind === "audio" && !asset.peaks && !asset.waveFailed,
+    ([, asset]) =>
+      asset.kind === "audio" && asset.url && !asset.peaks && !asset.waveFailed,
   );
   if (!entry) return;
   const [id, asset] = entry;
@@ -631,13 +657,125 @@ function updateMix(next) {
   const previous = snapshot();
   history.push(previous);
   levels = next;
-  mix = videoMix(plan, audioClips, levels, sources);
+  mix = videoMix(plan, audioClips, levels, sources, duck);
   invalidate();
   updateSummary();
   updateFormats();
   collectMedia();
 }
+
+function missingMedia() {
+  return [...clips, ...audioClips].some(
+    (c) => c.source && !sources[c.source]?.url,
+  );
+}
+function hasOverflow() {
+  return (
+    !!plan &&
+    audioClips.some(
+      (c) => kindOf(c.lane) !== "video" && clipEnd(c) > plan.frames + 0.001,
+    )
+  );
+}
+function timingFields(clip, apply) {
+  const box = el("details", "", { class: "video-timing-settings" });
+  box.open = true;
+  box.append(el("summary", "Speed & fades"));
+  for (const [key, label, value, max, step] of [
+    ["rate", "Playback speed", clipRate(clip), 2, 0.05],
+    ["fadeInMs", "Fade in (seconds)", (clip.fadeInMs || 0) / 1000, 2, 0.1],
+    ["fadeOutMs", "Fade out (seconds)", (clip.fadeOutMs || 0) / 1000, 2, 0.1],
+    ...(clip.lane
+      ? []
+      : [
+          [
+            "dipMs",
+            "Fade-black at next cut (seconds)",
+            (clip.dipMs || 0) / 1000,
+            2,
+            0.1,
+          ],
+        ]),
+  ]) {
+    const input = el("input", "", {
+      type: "number",
+      min: key === "rate" ? 0.5 : 0,
+      max,
+      step,
+      value,
+    });
+    input.onchange = () => {
+      const v = input.valueAsNumber;
+      if (!apply({ [key]: key === "rate" ? v : Math.round(v * 1000) })) {
+        input.value = value;
+        input.setAttribute("aria-invalid", "true");
+      }
+    };
+    box.append(field(label, input));
+  }
+  const presets = row();
+  for (const rate of [0.5, 0.75, 1, 1.25, 1.5, 2])
+    presets.append(button(rate + "×", () => apply({ rate })));
+  box.append(
+    presets,
+    el("p", "Speed changes audio pitch. Fades keep the timeline duration.", {
+      class: "muted small",
+    }),
+  );
+  return box;
+}
+const duckPanel = el("div", "", { class: "video-duck-settings" });
+const duckEnabled = el("input", "", {
+  type: "checkbox",
+  id: "video-duck-enabled",
+});
+const duckAmount = el("input", "", {
+  type: "number",
+  min: 6,
+  max: 24,
+  value: 12,
+  id: "video-duck-db",
+});
+function changeDuck() {
+  const previous = duck;
+  try {
+    const next = duckSettings({
+      enabled: duckEnabled.checked,
+      reductionDb: duckAmount.valueAsNumber,
+    });
+    history.push(snapshot());
+    duck = next;
+    mix = videoMix(plan, audioClips, levels, sources, duck);
+    invalidate();
+  } catch (e) {
+    duck = previous;
+    editStatus(uiError(e), true);
+  }
+  duckEnabled.checked = duck.enabled;
+  duckAmount.value = duck.reductionDb;
+}
+duckEnabled.onchange = duckAmount.onchange = changeDuck;
+duckPanel.append(
+  field("Voice priority", duckEnabled),
+  field("Music reduction (dB)", duckAmount),
+  el(
+    "p",
+    "Music lowers while Voice clips play, including silence within those clips.",
+    { class: "muted small" },
+  ),
+);
+$("#video-track-mixer").before(duckPanel);
+const integrity = el("p", "", {
+  id: "video-integrity",
+  role: "status",
+  class: "error-text",
+  hidden: true,
+});
+$("#video-availability").after(integrity);
+
 function renderMixer() {
+  duckEnabled.checked = duck.enabled;
+  duckAmount.value = duck.reductionDb;
   const mixer = $("#video-track-mixer");
   mixer.replaceChildren();
   for (const index of [
@@ -687,6 +825,7 @@ function renderMixer() {
           [index]: { ...level, ...levels[index], volume: +input.value },
         },
         sources,
+        duck,
       );
     };
     input.onchange = () => {
@@ -699,10 +838,24 @@ function renderMixer() {
     styleMute();
     const name = el("span");
     uiText(name, label);
-    mixer.append(row(name, b, input, percent));
+    const role = el("select");
+    role.append(
+      ...[
+        ["normal", "Normal"],
+        ["voice", "Voice"],
+        ["music", "Music"],
+      ].map(([id, label]) => uiOption(uiMsg(label), id)),
+    );
+    role.value = level.role || "normal";
+    uiAttr(role, "aria-label", uiMsg("{0} role", [label]));
+    role.onchange = () => {
+      updateMix({ ...levels, [index]: { ...level, role: role.value } });
+    };
+    mixer.append(row(name, b, input, percent), field("Audio role", role));
   }
 }
 function invalidate() {
+  projects?.changed();
   $("#video-result-previous").hidden = !resultUrl;
 }
 function request(task, receive) {
@@ -735,6 +888,7 @@ async function importFiles(
   current = () => true,
   replace = false,
   kind = "video",
+  addToTimeline = true,
 ) {
   if (!files.length || isBusy()) return false;
   const prior = replace ? {} : sources;
@@ -825,7 +979,7 @@ async function importFiles(
     sources = { ...prior, ...imported };
     if (kind === "audio") {
       let added = false;
-      for (const id of Object.keys(imported)) {
+      for (const id of addToTimeline ? Object.keys(imported) : []) {
         const clip = findAddedAudio(id);
         if (!clip) continue;
         audioClips = [...audioClips, clip];
@@ -865,12 +1019,13 @@ async function importFiles(
 }
 
 function updateControls() {
-  const enabled = !!plan && !isBusy();
+  const enabled = !!plan && !isBusy() && !missingMedia();
   const active = clips.find((clip) => clip.id === selected) ?? whichAudio();
   prepare.disabled =
     !enabled ||
     !available.includes(format.value) ||
-    estimatedBytes() > outputLimit;
+    estimatedBytes() > outputLimit ||
+    hasOverflow();
   $("#video-fps-note").hidden = !(
     fps.value === "60" &&
     Object.values(sources).some(
@@ -916,6 +1071,20 @@ function estimatedBytes() {
 }
 function updateSummary() {
   updateControls();
+  const integrity = $("#video-integrity");
+  if (integrity) {
+    uiText(
+      integrity,
+      missingMedia()
+        ? uiMsg("Select the missing media before previewing or exporting.")
+        : hasOverflow()
+          ? uiMsg(
+              "Move or shorten independent audio and subtitles beyond the video end before export.",
+            )
+          : "",
+    );
+    integrity.hidden = !missingMedia() && !hasOverflow();
+  }
   const bytes = estimatedBytes();
   $("#video-export-budget").hidden = bytes <= outputLimit;
   uiText(
@@ -940,7 +1109,7 @@ async function updateFormats() {
   available = [];
   updateSummary();
   formatWorker?.cancel();
-  if (!plan) {
+  if (!plan || missingMedia()) {
     format.replaceChildren();
     uiText($("#video-availability"), "");
     return;
@@ -998,7 +1167,7 @@ function showFrame(frame) {
   cursor = Math.max(0, Math.min(frame, plan?.frames || 0));
   track.paintPosition(cursor, plan);
   updateControls();
-  if (plan) {
+  if (plan && !missingMedia()) {
     transport.show(plan, sources, cues, cursor);
   } else {
     transport.discard();
@@ -1009,7 +1178,7 @@ function showFrame(frame) {
 function refreshTimeline(frame = cursor, keepFields = false) {
   plan = makeAssembly(clips, sources, order(), audioClips);
   setCaptionChoices();
-  mix = videoMix(plan, audioClips, levels, sources);
+  mix = videoMix(plan, audioClips, levels, sources, duck);
   if (![...clips, ...audioClips].some((c) => c.id === selected))
     selected = activeLane
       ? audioClips.find((c) => c.lane === activeLane)?.id
@@ -1083,6 +1252,41 @@ function renderSources() {
     const card = el("div", "", { class: "video-item" });
     const title = el("strong");
     title.textContent = asset.file.name;
+    if (!asset.url) {
+      const input = el("input", "", {
+        type: "file",
+        accept: asset.kind === "audio" ? "audio/*" : "video/mp4,video/webm",
+        "data-lock": "",
+      });
+      input.onchange = () => {
+        const file = input.files[0];
+        input.value = "";
+        if (file)
+          relinkSource(id, file).catch((e) => editStatus(uiError(e), true));
+      };
+      card.append(
+        title,
+        el(
+          "p",
+          uiMsg("Expected: {0} seconds · {1} · {2}", [
+            (asset.duration / 1000).toFixed(2),
+            asset.width
+              ? asset.width + " × " + asset.height
+              : uiRender(uiMsg("Audio")),
+            size(asset.file.size),
+          ]),
+          { class: "muted small" },
+        ),
+        el(
+          "p",
+          "Missing media · choose and confirm the source for this slot.",
+          { class: "muted small" },
+        ),
+        field("Relink media slot", input),
+      );
+      sourceList.append(card);
+      continue;
+    }
     const remove = button("Remove source", () => {
       if (isBusy()) return;
       history.push(snapshot());
@@ -1147,7 +1351,7 @@ function renderSources() {
         videoLimits.outputMs -
         Math.max(
           plan?.duration || 0,
-          clips.reduce((sum, c) => sum + c.end - c.start, 0),
+          clips.reduce((sum, c) => sum + clipDuration(c), 0),
         );
       if (remaining <= 0) {
         editStatus(uiMsg("Keep the finished video to five minutes."), true);
@@ -1262,7 +1466,7 @@ function renderClips() {
       input.oninput = () => {
         if (isBusy()) return;
         try {
-          const { draft, frame } = parseTrim(i, edge, input);
+          const { draft, frame, next } = parseTrim(i, edge, input);
           transport.show(
             makeAssembly(next, sources, order(), audioClips),
             sources,
@@ -1310,7 +1514,12 @@ function renderClips() {
         trimField("start", "Clip start (seconds)"),
         trimField("end", "Clip end (seconds)"),
       );
-      card.append(trim);
+      card.append(
+        trim,
+        timingFields(clip, (patch) =>
+          commit(clips.with(i, { ...clip, ...patch }), clip.id),
+        ),
+      );
       card.append(
         row(
           move(-1, "Move clip earlier"),
@@ -1451,6 +1660,7 @@ function renderAudioProperties(clip) {
     })),
   );
   if (type === "video") {
+    area.append(timingFields(clip, edit));
     area.append(
       button("Move to main video track", () =>
         transferVideo(clip.id, 0, clip.at),
@@ -1654,8 +1864,51 @@ $("#video-audio-files").onchange = async ({ target }) => {
 };
 receiveHandoff(
   "video-studio",
-  (payload, current) =>
-    importFiles([payload.files[0]], payload.files[1], current, true),
+  async (payload, current) => {
+    const first = payload.files[0];
+    if (/\.(srt|vtt)$/i.test(first.name)) {
+      if (first.size > 5000000) throw Error("Subtitle file exceeds 5 MB.");
+      const cues = parseSubtitles(await first.text());
+      if (!current()) return false;
+      let id = ["s1", "s2", "s3", "s4"].find(
+        (id) => !tracks.some((t) => t.id === id),
+      );
+      if (!id) {
+        if (kindOf(activeLane) !== "captions")
+          throw Error(
+            "Select a subtitle track to replace, then retry receiving.",
+          );
+        id = activeLane;
+        if (!uiConfirm(uiMsg("Replace this track's existing subtitles?")))
+          return false;
+      }
+      const nextTracks = tracks.some((t) => t.id === id)
+        ? tracks
+        : [...tracks, { id, kind: "captions" }];
+      const items = cues.map((c) => ({
+        id: c.id,
+        lane: id,
+        at: units(c.start),
+        start: 0,
+        end: c.end - c.start,
+        text: c.text,
+      }));
+      const next = [...audioClips.filter((c) => c.lane !== id), ...items];
+      validatePositioned(next, sources, nextTracks);
+      history.push(snapshot());
+      tracks = nextTracks;
+      audioClips = next;
+      previewCaptions = [id];
+      activeLane = id;
+      selected = items[0]?.id;
+      invalidate();
+      refreshTimeline();
+      return true;
+    }
+    if (/\.(mp3|wav|m4a)$/i.test(first.name))
+      return importFiles(payload.files, null, current, false, "audio", false);
+    return importFiles([first], payload.files[1], current, true);
+  },
   () => Object.keys(sources).length > 0,
 );
 
@@ -1718,7 +1971,9 @@ prepare.onclick = () => {
     isBusy() ||
     !plan ||
     !available.includes(format.value) ||
-    estimatedBytes() > outputLimit
+    estimatedBytes() > outputLimit ||
+    missingMedia() ||
+    hasOverflow()
   )
     return;
   transport.pause();
@@ -1805,5 +2060,148 @@ window.addEventListener("pagehide", (event) => {
   mediaCache.forEach((asset) => URL.revokeObjectURL(asset.url));
   if (resultUrl) URL.revokeObjectURL(resultUrl);
 });
+
+async function relinkSource(id, file) {
+  if (isBusy()) return;
+  const old = sources[id];
+  if (!old) return;
+  if (
+    file.size > videoLimits.fileBytes ||
+    Object.values(sources).reduce(
+      (n, a) => n + (a === old ? file.size : a.file.size),
+      0,
+    ) > videoLimits.totalBytes
+  )
+    throw Error(
+      "Choose source files within the existing file and total size limits.",
+    );
+  const token = ++generation;
+  importing = true;
+  busy(true);
+  const task = request(
+    { action: old.kind === "audio" ? "audio-probe" : "probe", file },
+    "metadata",
+  );
+  probeWorker = { cancel: task.cancel };
+  try {
+    const metadata = await task.promise;
+    if (token !== generation || sources[id] !== old) return;
+    const minimum = Math.max(
+      0,
+      ...[...clips, ...audioClips]
+        .filter((c) => c.source === id)
+        .map((c) => c.end),
+    );
+    if (metadata.duration + 0.1 < minimum)
+      throw Error("Confirm a source mapping that covers every clip range.");
+    if (
+      !uiConfirm(
+        uiMsg("Use {0} ({1} seconds · {2} · {3}) for media slot {4}?", [
+          file.name,
+          (metadata.duration / 1000).toFixed(2),
+          metadata.width
+            ? metadata.width + " × " + metadata.height
+            : uiRender(uiMsg("Audio")),
+          size(file.size),
+          old.file.name,
+        ]),
+      )
+    )
+      return;
+    history.push(snapshot());
+    const asset = {
+      ...metadata,
+      file,
+      kind: old.kind,
+      cues: old.cues,
+      url: URL.createObjectURL(file),
+    };
+    mediaCache.set(asset.url, asset);
+    sources = { ...sources, [id]: asset };
+    formatKey = "";
+    invalidate();
+  } finally {
+    task.job.terminate();
+    if (token === generation) {
+      importing = false;
+      probeWorker = null;
+      busy(false);
+      renderSources();
+      refreshTimeline();
+      updateFormats();
+      scanWaveforms();
+    }
+  }
+}
+projects = mountMediaProjects(
+  document.querySelector("#video-studio") ||
+    document.querySelector("[data-tool]"),
+  "video-studio",
+  {
+    read: () => ({
+      slots: Object.entries(sources).map(([id, a]) => sourceSlot(a, id)),
+      clips,
+      audioClips,
+      tracks,
+      levels,
+      duck,
+      previewCaptions,
+      burnCaptions,
+      cursor,
+      settings: { ...settings(), format: format.value },
+    }),
+    hasContent: () => Object.keys(sources).length > 0 || audioClips.length > 0,
+    isBusy,
+    apply: async (state) => {
+      const next = state
+        ? Object.fromEntries(
+            state.slots.map((slot) => [
+              slot.id,
+              {
+                ...slot,
+                file: { name: slot.name, size: slot.size },
+                url: null,
+                cues: slot.cues || [],
+              },
+            ]),
+          )
+        : {};
+      if (state) {
+        validatePositioned(state.audioClips, next, state.tracks);
+        makeAssembly(state.clips, next, state.tracks, state.audioClips);
+      }
+      history.push(snapshot());
+      transport.discard();
+      generation++;
+      probeWorker?.cancel();
+      waveWorker?.cancel();
+      clipboard = null;
+      sources = next;
+      clips = state?.clips || [];
+      audioClips = state?.audioClips || [];
+      tracks = state?.tracks || initialTracks();
+      levels = state?.levels || defaultLevels();
+      duck = state?.duck || { enabled: false, reductionDb: 12 };
+      previewCaptions = state?.previewCaptions || ["source"];
+      burnCaptions = state?.burnCaptions || ["source"];
+      selected = null;
+      activeLane = 0;
+      cursor = state?.cursor || 0;
+      if (state) {
+        resolution.value = state.settings.resolution;
+        quality.value = state.settings.quality;
+        orientation.value = state.settings.orientation;
+        fps.value = state.settings.fps;
+      }
+      formatKey = "";
+      invalidate();
+      renderSources();
+      refreshTimeline();
+      updateFormats();
+      collectMedia();
+    },
+  },
+);
+
 renderSources();
 refreshTimeline();

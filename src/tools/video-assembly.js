@@ -1,3 +1,4 @@
+import { clipRate, clipDuration, validateEffects } from "./media-edit-core.js";
 import { validateCue } from "./subtitle-core.js";
 import {
   exactMs,
@@ -17,7 +18,7 @@ export const kindOf = (id) =>
     : typeof id === "number"
       ? "audio"
       : "captions";
-export const clipSpan = (clip) => mediaTick(units(clip.end - clip.start)) / 100;
+export const clipSpan = (clip) => mediaTick(units(clipDuration(clip))) / 100;
 export const clipEnd = (clip) =>
   (mediaTick(clip.at) + mediaTick(clipSpan(clip))) / 100;
 export const defaultBox = { x: 0.65, y: 0.65, size: 0.31 };
@@ -46,6 +47,7 @@ export function fitBox(box, width, height, sourceWidth, sourceHeight) {
 }
 export function validatePositioned(clips, sources, tracks) {
   for (const clip of clips) {
+    validateEffects(clip);
     const track = tracks.find(({ id }) => id === clip.lane);
     if (
       !track ||
@@ -155,7 +157,10 @@ export function layersAt(plan, frame) {
         id,
         clip,
         sourceMs: clip
-          ? Math.min(clip.end - 0.001, clip.start + exactMs(frame - clip.at))
+          ? Math.min(
+              clip.end - 0.001,
+              clip.start + exactMs(frame - clip.at) * clipRate(clip),
+            )
           : 0,
       };
     });

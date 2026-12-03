@@ -1,3 +1,8 @@
+import { mountMediaProjects } from "./media-projects.js";
+import { sourceSlot } from "./media-project-core.js";
+import { sendControl } from "./handoff.js";
+import { editHistory } from "./video-mix.js";
+import { videoIcon } from "./video-icons.js";
 import { el, field, row, button, select } from "./advanced-ui.js";
 import {
   audioContextType,
@@ -7,7 +12,7 @@ import {
 import { workspaceTabs, recipeControls } from "./studio-recipes.js";
 import { validateMixRecipe, mixBudget, renderMix } from "./audio-mix-core.js";
 import { download } from "./common.js";
-import { uiMsg, uiText } from "../site/ui.js";
+import { uiMsg, uiText, uiAttr } from "../site/ui.js";
 export async function init() {
   const root = document.querySelector("[data-tool]"),
     single = el("div", "", { id: "audio-trim-workspace" }),
@@ -42,7 +47,37 @@ export async function init() {
     generation = 0,
     encoder = null,
     pendingRecipe = null,
-    mappingReady = true;
+    mappingReady = true,
+    projects = null,
+    slotFiles = [],
+    savedSlots = [],
+    cursor = 0,
+    playbackStart = 0,
+    playbackOrigin = 0,
+    playbackAnimation,
+    encoded = null,
+    encodedRevision = -1,
+    wavePeaks = null,
+    baseline = null,
+    restoring = false,
+    cancelDrag = null;
+  const history = editHistory();
+  const duck = { enabled: false, reductionDb: 12 };
+  const regionStart = el("input", "", {
+    type: "number",
+    min: 0,
+    max: 300,
+    step: 0.01,
+    value: 0,
+  });
+  const regionEnd = el("input", "", {
+    type: "number",
+    min: 0,
+    max: 300,
+    step: 0.01,
+    value: 0,
+  });
+  const loop = el("input", "", { type: "checkbox" });
   const input = el("input", "", {
       type: "file",
       multiple: true,
@@ -113,8 +148,50 @@ export async function init() {
       playing?.stop();
     } catch {}
     playing = null;
+    cancelAnimationFrame(playbackAnimation);
   };
+  const snap = () => ({
+    tracks: structuredClone(tracks),
+    clips: structuredClone(clips),
+    duck: { ...duck },
+    crossfade: crossfade.value,
+    normalize: normalize.checked,
+    format: format.value,
+    bitrate: bitrate.value,
+    selected,
+  });
+  function restoreEdit(action) {
+    const saved = history[action](snap());
+    if (!saved) return;
+    restoring = true;
+    tracks = saved.tracks;
+    clips = saved.clips;
+    Object.assign(duck, saved.duck);
+    duckToggle.checked = duck.enabled;
+    duckDb.value = duck.reductionDb;
+    crossfade.value = saved.crossfade;
+    normalize.checked = saved.normalize;
+    format.value = saved.format;
+    bitrate.value = saved.bitrate;
+    selected = saved.selected;
+    stale();
+    draw();
+    ((restoring = false), (cancelDrag = null));
+    baseline = snap();
+  }
   function stale() {
+    const next = snap();
+    if (
+      !restoring &&
+      baseline &&
+      JSON.stringify({ ...next, selected: null }) !==
+        JSON.stringify({ ...baseline, selected: null })
+    )
+      history.push(baseline);
+    baseline = next;
+    projects?.changed();
+    undo.disabled = !history.canUndo;
+    redo.disabled = !history.canRedo;
     revision++;
     generation++;
     encoder?.terminate();
@@ -133,6 +210,7 @@ export async function init() {
       clips,
       crossfade: +crossfade.value,
       normalize: normalize.checked,
+      duck,
     });
   }
   function fresh() {
@@ -146,6 +224,7 @@ export async function init() {
     eq: [0, 0, 0],
     mute: false,
     solo: false,
+    role: "normal",
   });
   async function audioContext() {
     context ||= new (audioContextType())();
@@ -235,6 +314,8 @@ export async function init() {
         const value = await renderMix(s, sources);
         if (token !== generation || rev !== revision) return;
         rendered = value.buffer;
+        wavePeaks = null;
+        regionEnd.value = value.buffer.duration.toFixed(3);
         renderRevision = rev;
         paintWave();
         uiText(
@@ -269,12 +350,46 @@ export async function init() {
         const buffer = fresh(),
           ctx = await audioContext();
         await ctx.resume();
+        const a = +regionStart.value,
+          b = +regionEnd.value || buffer.duration;
+        if (
+          !Number.isFinite(a) ||
+          !Number.isFinite(b) ||
+          a < 0 ||
+          b <= a ||
+          b > buffer.duration + 0.001
+        )
+          throw Error("Choose a valid preview region within the mix.");
         window.KenseiAdvancedContexts["audio-studio"].stopPlayback();
         stop();
+        const from = cursor >= a && cursor < b ? cursor : a;
         playing = ctx.createBufferSource();
         playing.buffer = buffer;
         playing.connect(ctx.destination);
-        playing.start();
+        playing.loop = loop.checked;
+        playing.loopStart = a;
+        playing.loopEnd = b;
+        playbackStart = from;
+        playbackOrigin = ctx.currentTime;
+        const update = () => {
+          if (!playing) return;
+          const elapsed = ctx.currentTime - playbackOrigin;
+          cursor = loop.checked
+            ? a + ((from - a + elapsed) % (b - a))
+            : Math.min(b, from + elapsed);
+          paintWave();
+          paintNeedle();
+          playbackAnimation = requestAnimationFrame(update);
+        };
+        playing.onended = () => {
+          if (!loop.checked) {
+            playing = null;
+            cancelAnimationFrame(playbackAnimation);
+          }
+        };
+        if (loop.checked) playing.start(0, from);
+        else playing.start(0, from, b - from);
+        update();
       }),
       action("Stop playback", stop),
       action("Cancel rendering", () => {
@@ -298,6 +413,104 @@ export async function init() {
     prepare.closest(".action-row"),
     wave,
   );
+  const undo = videoIcon(
+      action("Undo edit", () => restoreEdit("undo")),
+      "undo",
+      "Undo edit",
+    ),
+    redo = videoIcon(
+      action("Redo edit", () => restoreEdit("redo")),
+      "redo",
+      "Redo edit",
+    );
+  const split = videoIcon(
+    action("Split clip at playhead", () => {
+      const c = clips[selected];
+      if (!c || clips.length >= 60)
+        throw Error("Select a clip and keep at most 60 clips.");
+      const at = c.start + cursor - c.at;
+      if (at <= c.start + 0.01 || at >= c.end - 0.01)
+        throw Error("Place the playhead inside the selected clip.");
+      clips.splice(
+        selected,
+        1,
+        { ...c, end: at, fadeOut: 0 },
+        { ...c, start: at, at: cursor, fadeIn: 0 },
+      );
+      stale();
+      draw();
+    }),
+    "scissors",
+    "Split clip at playhead",
+  );
+  const duckToggle = el("input", "", {
+      type: "checkbox",
+      id: "mix-duck-enabled",
+    }),
+    duckDb = el("input", "", {
+      type: "number",
+      min: 6,
+      max: 24,
+      value: 12,
+      id: "mix-duck-db",
+    });
+  duckToggle.onchange = () => {
+    duck.enabled = duckToggle.checked;
+    stale();
+  };
+  duckDb.onchange = () => {
+    const v = +duckDb.value;
+    if (!Number.isFinite(v) || v < 6 || v > 24) {
+      duckDb.value = duck.reductionDb;
+      return;
+    }
+    duck.reductionDb = v;
+    stale();
+  };
+  main.prepend(
+    row(undo, redo, split),
+    row(
+      field("Voice priority", duckToggle),
+      field("Music reduction (dB)", duckDb),
+    ),
+  );
+  main.append(
+    row(
+      field("Preview region start (seconds)", regionStart),
+      field("Preview region end (seconds)", regionEnd),
+      field("Loop preview region", loop),
+    ),
+  );
+  wave.onpointerdown = (e) => {
+    if (!rendered) return;
+    stop();
+    cursor = Math.max(
+      0,
+      Math.min(
+        rendered.duration,
+        ((e.clientX - wave.getBoundingClientRect().left) /
+          wave.getBoundingClientRect().width) *
+          rendered.duration,
+      ),
+    );
+    paintWave();
+    paintNeedle();
+  };
+  sendControl(
+    main,
+    () =>
+      encoded && encodedRevision === revision
+        ? { kind: "files", files: [encoded] }
+        : null,
+    ["video-studio"],
+  );
+  main.append(
+    action("Download previous mix", () => {
+      if (!encoded) throw Error("Export a mix first.");
+      download(encoded, encoded.name);
+    }),
+  );
+  undo.disabled = redo.disabled = true;
   crossfade.oninput = normalize.onchange = stale;
   input.onchange = async () => {
     const files = [...input.files];
@@ -330,6 +543,11 @@ export async function init() {
       raw = files;
       buffers = next;
       sources = next;
+      slotFiles = files;
+      savedSlots = [];
+      baseline = null;
+      while (history.canUndo) history.trim();
+      while (history.canRedo) history.trim();
       if (pendingRecipe) {
         mappingReady = false;
         drawMapping();
@@ -455,6 +673,19 @@ export async function init() {
           box.append(field(label, n));
         },
       );
+      const role = select(
+        [
+          ["normal", "Normal"],
+          ["voice", "Voice"],
+          ["music", "Music"],
+        ],
+        t.role || "normal",
+      );
+      role.onchange = () => {
+        t.role = role.value;
+        stale();
+      };
+      box.append(field("Audio role", role));
       trackList.append(box);
     });
   }
@@ -474,6 +705,51 @@ export async function init() {
       n.textContent = ((duration * i) / 5).toFixed(1) + " s";
       ruler.append(n);
     }
+    const seek = (event) => {
+      stop();
+      const rect = ruler.getBoundingClientRect();
+      cursor = Math.max(
+        0,
+        Math.min(
+          duration,
+          ((event.clientX - rect.left) / rect.width) * duration,
+        ),
+      );
+      paintWave();
+      paintNeedle();
+    };
+    ruler.tabIndex = 0;
+    ruler.setAttribute("role", "slider");
+    uiAttr(ruler, "aria-label", uiMsg("Audio playhead"));
+    ruler.setAttribute("aria-valuemin", "0");
+    ruler.setAttribute("aria-valuemax", duration);
+    ruler.setAttribute("aria-valuenow", cursor);
+    ruler.onpointerdown = (e) => {
+      ruler.setPointerCapture(e.pointerId);
+      seek(e);
+      ruler.onpointermove = seek;
+    };
+    ruler.onpointerup = ruler.onpointercancel = () =>
+      (ruler.onpointermove = null);
+    ruler.onkeydown = (e) => {
+      if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
+      e.preventDefault();
+      stop();
+      cursor =
+        e.key === "Home"
+          ? 0
+          : e.key === "End"
+            ? duration
+            : Math.max(
+                0,
+                Math.min(
+                  duration,
+                  cursor + (e.key === "ArrowLeft" ? -0.1 : 0.1),
+                ),
+              );
+      paintWave();
+      paintNeedle();
+    };
     timeline.append(ruler);
     tracks.forEach((_, track) => {
       const lane = el("div", "", { class: "mix-lane" });
@@ -491,7 +767,39 @@ export async function init() {
         b.style.width = ((clip.end - clip.start) / duration) * 100 + "%";
         const a = el("span", "‹", { class: "mix-trim-start" }),
           z = el("span", "›", { class: "mix-trim-end" });
-        b.append(a, z);
+        const picture = el("canvas", "", {
+          width: 256,
+          height: 32,
+          class: "mix-clip-wave",
+          "aria-hidden": "true",
+        });
+        const samples = sources[clip.slot]?.getChannelData(0);
+        if (samples) {
+          const x = picture.getContext("2d");
+          x.fillStyle = "#d6b4e9";
+          const rate = sources[clip.slot].sampleRate;
+          for (let px = 0; px < 256; px++) {
+            const first = Math.floor(
+                (clip.start + ((clip.end - clip.start) * px) / 256) * rate,
+              ),
+              last = Math.min(
+                samples.length,
+                Math.ceil(
+                  (clip.start + ((clip.end - clip.start) * (px + 1)) / 256) *
+                    rate,
+                ),
+              );
+            let peak = 0;
+            for (
+              let j = first;
+              j < last;
+              j += Math.max(1, Math.floor((last - first) / 128))
+            )
+              peak = Math.max(peak, Math.abs(samples[j]));
+            x.fillRect(px, 16 - peak * 15, 1, Math.max(1, peak * 30));
+          }
+        }
+        b.append(picture, a, z);
         b.onclick = () => {
           selected = index;
           drawProperties();
@@ -533,7 +841,18 @@ export async function init() {
             b.style.left = (clip.at / duration) * 100 + "%";
             b.style.width = ((clip.end - clip.start) / duration) * 100 + "%";
           };
-          b.onpointerup = b.onpointercancel = () => {
+          cancelDrag = () => {
+            Object.assign(clip, start);
+            b.onpointermove = null;
+            drawTimeline();
+            drawProperties();
+          };
+          b.onpointercancel = () => {
+            cancelDrag?.();
+            cancelDrag = null;
+          };
+          b.onpointerup = () => {
+            cancelDrag = null;
             b.onpointermove = null;
             stale();
             drawTimeline();
@@ -544,6 +863,7 @@ export async function init() {
       });
       timeline.append(lane);
     });
+    paintNeedle();
   }
   function drawProperties() {
     properties.replaceChildren(el("h3", "Clip properties"));
@@ -611,18 +931,39 @@ export async function init() {
       }),
     );
   }
+  function paintNeedle() {
+    let n = timeline.querySelector(".mix-playhead");
+    if (!n) {
+      n = el("div", "", { class: "mix-playhead", "aria-hidden": "true" });
+      timeline.append(n);
+    }
+    n.style.left =
+      (cursor / Math.max(10, ...clips.map((c) => c.at + c.end - c.start))) *
+        100 +
+      "%";
+    const ruler = timeline.querySelector(".mix-ruler");
+    ruler?.setAttribute("aria-valuenow", cursor);
+  }
   function paintWave() {
+    if (!rendered) return;
     const x = wave.getContext("2d");
     x.clearRect(0, 0, wave.width, wave.height);
-    x.fillStyle = "#d3a5ed";
-    const a = rendered.getChannelData(0),
-      step = Math.max(1, Math.floor(a.length / wave.width));
-    for (let i = 0; i < wave.width; i++) {
-      let peak = 0;
-      for (let j = i * step; j < Math.min(a.length, (i + 1) * step); j++)
-        peak = Math.max(peak, Math.abs(a[j]));
-      x.fillRect(i, 65 - peak * 60, 1, Math.max(1, peak * 120));
+    if (!wavePeaks) {
+      const a = rendered.getChannelData(0),
+        step = Math.max(1, Math.floor(a.length / wave.width));
+      wavePeaks = Array.from({ length: wave.width }, (_, i) => {
+        let p = 0;
+        for (let j = i * step; j < Math.min(a.length, (i + 1) * step); j++)
+          p = Math.max(p, Math.abs(a[j]));
+        return p;
+      });
     }
+    x.fillStyle = "#d3a5ed";
+    wavePeaks.forEach((peak, i) =>
+      x.fillRect(i, 65 - peak * 60, 1, Math.max(1, peak * 120)),
+    );
+    x.fillStyle = "#f0badb";
+    x.fillRect((cursor / rendered.duration) * wave.width, 0, 2, wave.height);
   }
   async function exportMix() {
     const b = fresh();
@@ -637,6 +978,10 @@ export async function init() {
     encoder.onmessage = ({ data }) => {
       if (token !== generation) return;
       if (data.type === "complete") {
+        encoded = new File([data.blob], "mix." + format.value, {
+          type: data.blob.type,
+        });
+        encodedRevision = revision;
         download(data.blob, "mix." + format.value);
         uiText(
           state,
@@ -676,10 +1021,12 @@ export async function init() {
         const next = selectors.map((n) => buffers[+n.value]);
         if (next.some((x) => !x))
           throw Error("Choose a file for every source slot.");
-        mixBudget(pendingRecipe, next);
+        mixBudget(settings(), next);
         sources = next;
-        tracks = structuredClone(pendingRecipe.tracks);
-        clips = structuredClone(pendingRecipe.clips);
+        slotFiles = selectors.map((n) => raw[+n.value]);
+        baseline = null;
+        while (history.canUndo) history.trim();
+        while (history.canRedo) history.trim();
         mappingReady = true;
         mapping.open = false;
         selected = 0;
@@ -695,6 +1042,9 @@ export async function init() {
     settings,
     (s) => {
       pendingRecipe = s;
+      Object.assign(duck, s.duck || { enabled: false, reductionDb: 12 });
+      duckToggle.checked = duck.enabled;
+      duckDb.value = duck.reductionDb;
       tracks = structuredClone(s.tracks);
       clips = structuredClone(s.clips);
       crossfade.value = s.crossfade;
@@ -732,6 +1082,82 @@ export async function init() {
     stop();
     encoder?.terminate();
     context?.close();
+  });
+  projects = mountMediaProjects(pane, "audio-studio", {
+    read: () => ({
+      slots: mappingReady
+        ? sources.map((b, i) =>
+            sourceSlot(
+              {
+                file: slotFiles[i] || raw[i],
+                duration: b.duration * 1000,
+                kind: "audio",
+                hasAudio: true,
+              },
+              String(i),
+            ),
+          )
+        : savedSlots,
+      mix: settings(),
+      duck,
+    }),
+    hasContent: () => clips.length > 0,
+    isBusy: () => prepare.disabled,
+    apply: async (value) => {
+      generation++;
+      stop();
+      encoder?.terminate();
+      encoder = null;
+      raw = [];
+      buffers = [];
+      sources = [];
+      slotFiles = [];
+      savedSlots = value?.slots || [];
+      baseline = null;
+      while (history.canUndo) history.trim();
+      while (history.canRedo) history.trim();
+      if (value) {
+        pendingRecipe = value.mix;
+        tracks = structuredClone(value.mix.tracks);
+        clips = structuredClone(value.mix.clips);
+        crossfade.value = value.mix.crossfade;
+        normalize.checked = value.mix.normalize;
+        format.value = value.mix.format;
+        bitrate.value = value.mix.bitrate;
+        Object.assign(duck, value.duck);
+        mappingReady = false;
+        drawMapping();
+      } else {
+        pendingRecipe = null;
+        tracks = [];
+        clips = [];
+        mappingReady = true;
+        Object.assign(duck, { enabled: false, reductionDb: 12 });
+        mapping.replaceChildren(el("summary", "Audio source slot mapping"));
+      }
+      duckToggle.checked = duck.enabled;
+      duckDb.value = duck.reductionDb;
+      selected = clips.length ? 0 : -1;
+      cursor = 0;
+      draw();
+      stale();
+    },
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && cancelDrag) {
+      e.preventDefault();
+      cancelDrag();
+      cancelDrag = null;
+    }
+    if (
+      (e.ctrlKey || e.metaKey) &&
+      e.key.toLowerCase() === "z" &&
+      pane.contains(document.activeElement) &&
+      !document.activeElement.matches("input,textarea,select,[contenteditable]")
+    ) {
+      e.preventDefault();
+      restoreEdit(e.shiftKey ? "redo" : "undo");
+    }
   });
   draw();
   if (!supportsAudioEditing()) {

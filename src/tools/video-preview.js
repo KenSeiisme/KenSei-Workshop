@@ -1,3 +1,4 @@
+import { clipRate, pictureOpacity, cutBlack } from "./media-edit-core.js";
 import { exactMs, units } from "./video-timeline.js";
 import { layersAt, captionText, paintCaptions } from "./video-assembly.js";
 
@@ -124,6 +125,24 @@ export function createVideoPreview(
       paintText(texts);
   };
 
+  const black = document.createElement("div");
+  black.className = "video-black-transition";
+  black.setAttribute("aria-hidden", "true");
+  caption.before(black);
+  function paintEffects(plan, frame) {
+    for (const { id, clip } of layersAt(plan, frame)) {
+      const slot = banks.get(id)?.front;
+      if (clip && slot)
+        slot.video.style.opacity = pictureOpacity(
+          clip,
+          exactMs(frame - clip.at),
+        );
+    }
+    black.style.opacity = cutBlack(
+      plan.primary?.segments || [],
+      exactMs(frame),
+    );
+  }
   function pause() {
     revision++;
     clearTimeout(loading);
@@ -197,6 +216,8 @@ export function createVideoPreview(
       style.width = size * 100 + "%";
       style.height = size * 100 + "%";
       style.zIndex = positions.findIndex((p) => p.id === id) + 1;
+      slot.video.playbackRate = clipRate(clip);
+      slot.video.preservesPitch = false;
       slot.video.dataset.front = "";
       slot.video.dataset.layer = id;
       if (play && slot.video.paused) await slot.video.play();
@@ -204,6 +225,7 @@ export function createVideoPreview(
     }
     empty.hidden = true;
     subtitles(tracks, frame);
+    paintEffects(plan, frame);
     onLayers?.(positions);
     if (play) {
       for (const { id, clips } of plan.layers) {
@@ -322,6 +344,7 @@ export function createVideoPreview(
             Math.floor(units(performance.now() - origin) / step()) * step();
           onFrame(Math.min(frame, plan.frames));
           subtitles(tracks, frame);
+          paintEffects(plan, frame);
           if (
             [...fronts.values()].some(
               (video) => video.readyState < 2 || video.seeking,

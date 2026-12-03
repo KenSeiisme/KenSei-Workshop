@@ -1,4 +1,10 @@
 import {
+  clipRate,
+  pictureOpacity,
+  cutBlack,
+  duckGain,
+} from "./media-edit-core.js";
+import {
   Input,
   BlobSource,
   MP4,
@@ -129,7 +135,7 @@ function* sourceTimes(clip, first, count, fps, offset) {
     yield offset +
       Math.min(
         clip.end / 1000 - 0.000001,
-        clip.start / 1000 + Math.max(0, timeline),
+        clip.start / 1000 + Math.max(0, timeline) * clipRate(clip),
       );
   }
 }
@@ -145,7 +151,7 @@ async function* pictures(layer, media, fps) {
       sourceTimes(clip, first, last - first, fps, source.first),
     )) {
       try {
-        yield { frame: frame++, sample, box: clip.box };
+        yield { frame: frame++, sample, box: clip.box, clip };
       } finally {
         sample?.close();
       }
@@ -165,7 +171,11 @@ async function exportPicture(plan, settings, media, destination, ctx, cues) {
       ctx.fillRect(0, 0, width, height);
       for (const head of heads) {
         if (head.value?.frame !== frame || !head.value.sample) continue;
-        const { sample, box } = head.value;
+        const { sample, box, clip } = head.value;
+        ctx.globalAlpha = pictureOpacity(
+          clip,
+          (frame * 1000) / fps - exactMs(clip.at),
+        );
         const { x, y, w, h } = fitBox(
           box,
           width,
@@ -181,6 +191,13 @@ async function exportPicture(plan, settings, media, destination, ctx, cues) {
         );
         sample.draw(ctx, x, y, w, h);
       }
+      ctx.globalAlpha = cutBlack(
+        plan.primary?.segments || [],
+        (frame * 1000) / fps,
+      );
+      ctx.fillStyle = "#000";
+      ctx.fillRect(0, 0, width, height);
+      ctx.globalAlpha = 1;
       if (cues.length)
         paintCaptions(
           ctx,
@@ -201,15 +218,16 @@ async function exportPicture(plan, settings, media, destination, ctx, cues) {
   }
 }
 
-async function* audioBlocks(lane, media) {
+async function* audioBlocks(lane, media, mix) {
   for (const clip of lane) {
     if (!clip.gain) continue;
     const source = media[clip.source];
     const start = source.first + clip.start / 1000;
     const length = Math.round((clip.stop - clip.at) * framesPerSampleBlock);
+    const rate = clipRate(clip);
     const end = Math.min(
       source.first + clip.end / 1000,
-      start + length / sampleRate,
+      start + (length / sampleRate) * rate,
     );
     let consumed = 0;
     const sink = new AudioSampleSink(source.audio);
@@ -217,13 +235,14 @@ async function* audioBlocks(lane, media) {
       try {
         const from = Math.max(
           consumed,
-          Math.round((sample.timestamp - start) * sampleRate),
+          Math.round(((sample.timestamp - start) * sampleRate) / rate),
         );
         const to = Math.min(
           length,
           Math.round(
-            (Math.min(end, sample.timestamp + sample.duration) - start) *
-              sampleRate,
+            ((Math.min(end, sample.timestamp + sample.duration) - start) *
+              sampleRate) /
+              rate,
           ),
         );
         if (to <= from) continue;
@@ -240,7 +259,7 @@ async function* audioBlocks(lane, media) {
               0,
               Math.min(
                 decoded.length - 1,
-                (start + (from + i) / sampleRate - sample.timestamp) *
+                (start + ((from + i) / sampleRate) * rate - sample.timestamp) *
                   sample.sampleRate,
               ),
             );
@@ -248,7 +267,14 @@ async function* audioBlocks(lane, media) {
               right = Math.min(left + 1, decoded.length - 1);
             copy[i] =
               (decoded[left] + (decoded[right] - decoded[left]) * (at - left)) *
-              clip.gain;
+              clip.gain *
+              (clip.role === "music"
+                ? duckGain(
+                    clip.at / frameRate + (from + i) / sampleRate,
+                    mix.voice || [],
+                    mix.duck,
+                  )
+                : 1);
           }
           return copy;
         });
@@ -264,7 +290,7 @@ async function* audioBlocks(lane, media) {
 }
 
 async function exportMix(mix, media, frames, destination) {
-  const iterators = mix.lanes.map((lane) => audioBlocks(lane, media));
+  const iterators = mix.lanes.map((lane) => audioBlocks(lane, media, mix));
   try {
     const heads = await Promise.all(iterators.map((i) => i.next()));
     for (let at = 0; at < frames * framesPerSampleBlock; at += 4096) {
@@ -309,9 +335,30 @@ async function exportMix(mix, media, frames, destination) {
   }
 }
 
-async function waveform({ audio, first, duration }) {
+async function waveform(
+  { audio, first, duration },
+  startSeconds,
+  windowSeconds,
+) {
+  const requested = startSeconds !== undefined;
+  const start = requested ? Number(startSeconds) : 0;
+  if (
+    !Number.isFinite(start) ||
+    start < 0 ||
+    start >= duration / 1000 ||
+    (requested && windowSeconds !== 30)
+  )
+    throw Error("Choose a waveform window inside the video.");
+  const span = requested
+    ? Math.min(30, duration / 1000 - start)
+    : duration / 1000;
+  first += start;
+  duration = span * 1000;
   const peaks = new Float32Array(512);
-  for await (const sample of new AudioSampleSink(audio).samples()) {
+  for await (const sample of new AudioSampleSink(audio).samples(
+    first,
+    first + duration / 1000,
+  )) {
     try {
       for (
         let channel = 0;
@@ -358,6 +405,7 @@ async function encode({
   ],
   burnTracks = burn ? ["source"] : [],
   fps = 30,
+  duck,
 }) {
   const inputs = [];
   let output;
@@ -391,7 +439,7 @@ async function encode({
     validatePositioned(audioClips, media, laneDefs);
     const timeline = makeAssembly(clips, media, laneDefs, audioClips);
     if (!timeline) throw Error("Add a clip to begin.");
-    const mix = videoMix(timeline, audioClips, levels, media);
+    const mix = videoMix(timeline, audioClips, levels, media, duck);
     if (
       ((settings.bitrate + (mix.audible ? audioBitrate : 0)) *
         timeline.duration) /
@@ -506,7 +554,10 @@ onmessage = async ({ data }) => {
       try {
         const track = await audioTrack(input);
         if (data.action === "waveform")
-          postMessage({ type: "waveform", peaks: await waveform(track) });
+          postMessage({
+            type: "waveform",
+            peaks: await waveform(track, data.startSeconds, data.windowSeconds),
+          });
         else
           postMessage({
             type: "metadata",
