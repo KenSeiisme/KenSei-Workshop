@@ -1,35 +1,27 @@
-version: 0.14.0
+version: 0.15.0
 files:
-  - url: https://2nuoywu6nupmxirk.public.blob.vercel-storage.com/kensei-studio/windows/x64/0.14.0/final-20261203/KenSei-Studio-Setup.exe
-    sha512: OVo2lYwJD0jlVyZvv9u5LtdwZO/VU0C4dhaAWVZiUDEgaL2exdgL1SqqlmTmEeJJA0SdtAOCtGKPEcyI7WUoCg==
-    size: 125899325
-path: https://2nuoywu6nupmxirk.public.blob.vercel-storage.com/kensei-studio/windows/x64/0.14.0/final-20261203/KenSei-Studio-Setup.exe
-sha512: OVo2lYwJD0jlVyZvv9u5LtdwZO/VU0C4dhaAWVZiUDEgaL2exdgL1SqqlmTmEeJJA0SdtAOCtGKPEcyI7WUoCg==
-releaseDate: 2026-12-03T12:20:47.211Z
-releaseName: KenSei Studio 0.14.0
+  - url: https://2nuoywu6nupmxirk.public.blob.vercel-storage.com/kensei-studio/windows/x64/0.15.0/final-20261203/KenSei-Studio-Setup.exe
+    sha512: z+OBNnJ2IXroKjY45V8TwMep8pplcviSL0E5F6fZimzUhHl8ETH0DHZ3LCcZ/Z2j4rAi2yyREUdr7TslF11FNw==
+    size: 125907596
+path: https://2nuoywu6nupmxirk.public.blob.vercel-storage.com/kensei-studio/windows/x64/0.15.0/final-20261203/KenSei-Studio-Setup.exe
+sha512: z+OBNnJ2IXroKjY45V8TwMep8pplcviSL0E5F6fZimzUhHl8ETH0DHZ3LCcZ/Z2j4rAi2yyREUdr7TslF11FNw==
+releaseDate: 2026-12-03T14:37:55.547Z
+releaseName: KenSei Studio 0.15.0
 releaseNotes: >
   ADDED
 
-  - A single latest Windows installer download and a required-update screen with
-  automatic downloads.
+  - Move selections across tracks with a preview of forward collision pushes.
 
-  - Release-policy checks bind the client version and protocol to the
-  installation signature.
+  - Batch parameters, align starts or ends, distribute clips and repeat complete
+  groups.
 
 
   IMPROVED
 
-  - Save the project, keep a recovery copy, or exit safely before installation;
-  startup recovery is preserved.
-
-  - Failed downloads retry after 30 seconds, 2 minutes and 10 minutes. Active
-  performances and device writes finish safely.
-
-  - Includes the unpublished 0.13.0 account applications, account switching and
-  offline-license reliability improvements.
+  - Viewport-indexed timelines and atomic, revision-checked edit transactions.
 
 
   FIXED
 
-  - Known update requirements survive cancellation, network failure and account
-  sign-out. The target release is checked again before installation.
+  - Clicking a selected clip preserves the group. Batch parameter edits keep
+  existing animation by default.

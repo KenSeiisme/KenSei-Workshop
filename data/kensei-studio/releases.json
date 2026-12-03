@@ -1,5 +1,39 @@
 [
   {
+    "version": "0.15.0",
+    "date": "2026-12-03",
+    "changes": {
+      "en": {
+        "added": [
+          "Move selections across tracks with a preview of forward collision pushes.",
+          "Batch parameters, align starts or ends, distribute clips and repeat complete groups."
+        ],
+        "improved": [
+          "Viewport-indexed timelines and atomic, revision-checked edit transactions."
+        ],
+        "fixed": [
+          "Clicking a selected clip preserves the group. Batch parameter edits keep existing animation by default."
+        ]
+      },
+      "zh-CN": {
+        "added": [
+          "整组跨轨拖动，预览碰撞片段及后续连锁推移。",
+          "批量参数、起终点对齐、等距排列与整组连续重复。"
+        ],
+        "improved": ["按可见区域查询时间轴，批量修改一次提交并检查项目修订。"],
+        "fixed": ["点击已选片段保留整组选中；批量参数默认保留关键帧动画。"]
+      },
+      "zh-TW": {
+        "added": [
+          "整組跨軌拖動，預覽碰撞片段及後續連鎖推移。",
+          "批次參數、起終點對齊、等距排列與整組連續重複。"
+        ],
+        "improved": ["按可見區域查詢時間軸，批次修改一次提交並檢查專案修訂。"],
+        "fixed": ["點擊已選片段保留整組選取；批次參數預設保留關鍵幀動畫。"]
+      }
+    }
+  },
+  {
     "version": "0.14.0",
     "date": "2026-12-03",
     "changes": {
