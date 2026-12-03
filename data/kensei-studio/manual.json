@@ -1,6 +1,6 @@
 {
-  "version": "0.12.0",
-  "reviewed": "2026-12-02",
+  "version": "0.13.0",
+  "reviewed": "2026-12-03",
   "title": ["KenSei Studio user manual", "KenSei Studio 使用手冊"],
   "intro": [
     "From your first project to a rehearsed show: editing, hardware, deployment and recovery in one guide.",
@@ -65,6 +65,10 @@
             [
               "Return to the app. New accounts start as Revoked (no access); this is the default until an administrator explicitly authorizes you. Google sign-in alone does not enable editing.",
               "返回 App。新帳號預設為「已撤銷」（沒有使用權），需管理員明確開通；Google 登入本身不會啟用編輯。"
+            ],
+            [
+              "Choose Apply for access, enter an optional note (up to 500 characters) and submit it on My KenSei Studio. You can update or cancel a pending application. Read the administrator reply and resubmit after a rejection if needed.",
+              "選擇「申請使用權」，於「我的 KenSei Studio」填寫補充說明（選填，最多 500 字）後提交。待審申請可修改或取消；收到拒絕後可閱讀管理員回覆，再視需要重新申請。"
             ]
           ]
         },
@@ -87,6 +91,27 @@
           "text": [
             "Without a valid license you may open, view and preview projects and safely save existing work. Editing, compilation, exports, flashing, wireless updates and new performances are blocked. Stop/blackout, recovery, diagnostics and app updates remain available. Already flashed props are not remotely locked.",
             "未取得有效授權仍可開啟、查看、預覽專案及安全儲存已有工作；編輯、編譯、匯出、燒錄、無線更新及新演出會受限。停止／全場熄燈、恢復、診斷及 App 更新仍可使用，已燒錄道具不會被遠端鎖定。"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": [
+            "The authorization window shows your computer name, used/max slots, last verification, expiry and remaining offline time. Renew the license before going offline. Reminders appear at 12 hours, 1 hour and expiry; build dependencies must already be downloaded.",
+            "授權視窗會顯示電腦名稱、已用／總名額、上次驗證、到期時間及離線剩餘時間。離線前先更新許可；剩餘 12 小時、1 小時及到期時會提醒，編譯依賴仍須事先下載。"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": [
+            "Rename computers on My KenSei Studio. Switching Google accounts asks for confirmation in the App; cancelling keeps the old account. Signing out does not release a computer slot.",
+            "可於「我的 KenSei Studio」重新命名電腦。切換 Google 帳號時須在 App 確認，取消會保留原帳號；登出不會釋出電腦名額。"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": [
+            "Administrators open Manage Studio authorization, review the application queue, then explicitly approve with a slot limit or reject with a reply. Application decisions are visible on the website and in the App; no email is sent.",
+            "管理員可開啟「管理 Studio 授權」，檢查待審清單，明確批准並設定名額，或附回覆拒絕。申請結果顯示於網站與 App，不寄送郵件。"
           ]
         }
       ]

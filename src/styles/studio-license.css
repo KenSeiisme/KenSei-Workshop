@@ -98,3 +98,57 @@
     padding: 0.6rem;
   }
 }
+
+.studio-license-request {
+  scroll-margin-top: 100px;
+  margin: 24px 0;
+  padding: 20px;
+  border: 1px solid #d6b5ed44;
+  border-radius: 16px;
+  background: #19171e;
+}
+.studio-license-request small {
+  display: block;
+  color: #96909f;
+  margin: 6px 0;
+}
+.studio-license-request-form,
+.studio-license-review {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.studio-license-review {
+  flex: 1 1 350px;
+}
+.studio-license-request label,
+.studio-license-review label {
+  display: grid;
+  gap: 8px;
+}
+.studio-license-page textarea {
+  resize: vertical;
+  min-height: 90px;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.studio-license-request details {
+  margin-top: 16px;
+}
+.studio-license-tabs {
+  margin: 24px 0;
+}
+.studio-license-tabs [aria-pressed="true"] {
+  border-color: #d6b5ed;
+  color: #d6b5ed;
+  background: #d6b5ed12;
+}
+.studio-license-count,
+.studio-license-current {
+  color: #d6b5ed;
+}
+.studio-license-pages {
+  margin-top: 24px;
+  justify-content: space-between;
+}

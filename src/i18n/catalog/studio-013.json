@@ -1,0 +1,202 @@
+{
+  "m_f1c45f3f1314": {
+    "en": "Pending review",
+    "zh-Hant": "待審核"
+  },
+  "m_87b42e40c2a2": {
+    "en": "Approved",
+    "zh-Hant": "已批准"
+  },
+  "m_aea4a04a8042": {
+    "en": "Rejected",
+    "zh-Hant": "已拒絕"
+  },
+  "m_d353a99eb455": {
+    "en": "Cancelled",
+    "zh-Hant": "已取消"
+  },
+  "m_3f2232ceab49": {
+    "en": "This application changed in another window. Refresh before continuing.",
+    "zh-Hant": "此申請已在其他視窗變更，請重新整理後再操作。"
+  },
+  "m_f216000dc3d9": {
+    "en": "This account already has access. Refresh its status.",
+    "zh-Hant": "此帳號已有使用權，請重新整理狀態。"
+  },
+  "m_e3b1e56c7121": {
+    "en": "Check the form values and try again.",
+    "zh-Hant": "請檢查表單內容後重試。"
+  },
+  "m_edd841c90f71": {
+    "en": "Access application",
+    "zh-Hant": "使用權申請"
+  },
+  "m_54caee0e3470": {
+    "en": "Google sign-in does not grant access. Submit an application for an administrator to review.",
+    "zh-Hant": "Google 登入不會自動取得使用權，請提交申請供管理員審核。"
+  },
+  "m_f13f56f8933f": {
+    "en": "Updated: {0}",
+    "zh-Hant": "更新時間：{0}"
+  },
+  "m_3a1896a98151": {
+    "en": "Administrator reply",
+    "zh-Hant": "管理員回覆"
+  },
+  "m_88191832e892": {
+    "en": "Optional note (up to 500 characters)",
+    "zh-Hant": "補充說明（選填，最多 500 字）"
+  },
+  "m_c24f1ba41004": {
+    "en": "Update application",
+    "zh-Hant": "修改申請"
+  },
+  "m_e977bbb06831": {
+    "en": "Submit application",
+    "zh-Hant": "提交申請"
+  },
+  "m_703defe5d7f1": {
+    "en": "Cancel application",
+    "zh-Hant": "取消申請"
+  },
+  "m_ff8fd0e7a596": {
+    "en": "Cancel this pending application?",
+    "zh-Hant": "確定取消此待審申請？"
+  },
+  "m_f1118649b2e2": {
+    "en": "Application history",
+    "zh-Hant": "申請紀錄"
+  },
+  "m_39e996a51a51": {
+    "en": "Application note",
+    "zh-Hant": "申請說明"
+  },
+  "m_c3ccbf9f496e": {
+    "en": "Installed: {0} · ID ending {1}",
+    "zh-Hant": "安裝時間：{0} · ID 末碼 {1}"
+  },
+  "m_26f9f95a152f": {
+    "en": "This computer",
+    "zh-Hant": "目前電腦"
+  },
+  "m_3abf61b383a3": {
+    "en": "Computer name",
+    "zh-Hant": "電腦名稱"
+  },
+  "m_ef703a5df66d": {
+    "en": "Rename computer",
+    "zh-Hant": "重新命名電腦"
+  },
+  "m_1208ec01f223": {
+    "en": "Previous page",
+    "zh-Hant": "上一頁"
+  },
+  "m_c08ac736a5e2": {
+    "en": "Next page",
+    "zh-Hant": "下一頁"
+  },
+  "m_0629c2549ade": {
+    "en": "Showing {0}–{1} of {2}",
+    "zh-Hant": "第 {0}–{1} 筆，共 {2} 筆"
+  },
+  "m_98e33b0f3104": {
+    "en": "Applications",
+    "zh-Hant": "申請清單"
+  },
+  "m_8a7c8b67fe8b": {
+    "en": "Accounts",
+    "zh-Hant": "帳號清單"
+  },
+  "m_ea57d6f6fc8f": {
+    "en": "Pending applications: {0}",
+    "zh-Hant": "待審申請：{0}"
+  },
+  "m_5adb288134e7": {
+    "en": "Filter status",
+    "zh-Hant": "篩選狀態"
+  },
+  "m_8ee57323a6f2": {
+    "en": "All statuses",
+    "zh-Hant": "全部狀態"
+  },
+  "m_313cc5fdaa9e": {
+    "en": "Submitted: {0}",
+    "zh-Hant": "提交時間：{0}"
+  },
+  "m_e2c173725de7": {
+    "en": "Reply (up to 500 characters)",
+    "zh-Hant": "回覆（最多 500 字）"
+  },
+  "m_ac512b219041": {
+    "en": "Approve access for {0} with {1} computer slots?",
+    "zh-Hant": "確定開通 {0} 的使用權，提供 {1} 台電腦名額？"
+  },
+  "m_ee9938148007": {
+    "en": "Reject the application from {0}?",
+    "zh-Hant": "確定拒絕 {0} 的申請？"
+  },
+  "m_76312313076a": {
+    "en": "Approve application",
+    "zh-Hant": "批准申請"
+  },
+  "m_cdc921da16ba": {
+    "en": "Reject application",
+    "zh-Hant": "拒絕申請"
+  },
+  "m_1093ee67a6f4": {
+    "en": "No matching applications.",
+    "zh-Hant": "沒有符合條件的申請。"
+  },
+  "m_6938825e0c1b": {
+    "en": "Application submitted or updated",
+    "zh-Hant": "提交或修改申請"
+  },
+  "m_a3d98968dad9": {
+    "en": "Application cancelled",
+    "zh-Hant": "取消申請"
+  },
+  "m_c491d848c224": {
+    "en": "Application approved",
+    "zh-Hant": "批准申請"
+  },
+  "m_3bbca810b049": {
+    "en": "Application rejected",
+    "zh-Hant": "拒絕申請"
+  },
+  "m_366439d76d92": {
+    "en": "Authorization changed",
+    "zh-Hant": "變更使用權"
+  },
+  "m_a74f020ec8ed": {
+    "en": "Computer renamed",
+    "zh-Hant": "重新命名電腦"
+  },
+  "m_164a3d94d2a6": {
+    "en": "Computer unbound by account owner",
+    "zh-Hant": "使用者解除電腦綁定"
+  },
+  "m_cce475ef4c73": {
+    "en": "Computer unbound by administrator",
+    "zh-Hant": "管理員解除電腦綁定"
+  },
+  "m_08140840213b": {
+    "en": "Transfer allowance reset",
+    "zh-Hant": "重設換機次數"
+  },
+  "m_c29e3d95994d": {
+    "en": "Computer sign-in confirmed",
+    "zh-Hant": "確認電腦登入"
+  },
+  "m_002ce1cc0426": {
+    "en": "Computer signed out",
+    "zh-Hant": "電腦登出"
+  },
+  "m_d3b05e56a2e6": {
+    "en": "Account activity",
+    "zh-Hant": "帳號操作"
+  },
+  "m_09c2b2c6b047": {
+    "en": "Before: {0} → After: {1}",
+    "zh-Hant": "變更前：{0} → 變更後：{1}"
+  }
+}
