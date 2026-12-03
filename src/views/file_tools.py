@@ -14,6 +14,10 @@ def job_status():
 
 
 VIEWS = {
+    "design-studio": render_template(
+        "tools/design-studio.html", job_status=job_status()
+    ),
+    "graph-studio": render_template("tools/graph-studio.html", job_status=job_status()),
     "grade-planner": render_template(
         "tools/grade-planner.html", job_status=job_status()
     ),

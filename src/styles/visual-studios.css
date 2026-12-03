@@ -1,0 +1,236 @@
+.visual-studio {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+#design-studio {
+  grid-template-columns: minmax(210px, 0.8fr) minmax(0, 2fr) minmax(
+      210px,
+      0.8fr
+    );
+  align-items: start;
+}
+.visual-studio .panel {
+  min-width: 0;
+  padding: 1rem;
+}
+.visual-studio h2 {
+  font-size: 1rem;
+  margin: 0.5rem 0;
+}
+.visual-studio .action-row {
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.visual-studio input:not([type="checkbox"]):not([type="color"]),
+.visual-studio select,
+.visual-studio textarea {
+  width: 100%;
+  min-width: 0;
+}
+.visual-studio .button {
+  min-height: 44px;
+}
+.visual-studio .studio-tabs {
+  grid-column: 1 / -1;
+}
+.visual-studio label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-block: 0.5rem;
+}
+.visual-studio label:has(input[type="checkbox"]) {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+.design-stage {
+  background-color: var(--bg, #17131f);
+  background-image: conic-gradient(
+    #8882 25%,
+    transparent 0 50%,
+    #8882 0 75%,
+    transparent 0
+  );
+  background-size: 20px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  margin-block: 1rem;
+  overflow: hidden;
+}
+#design-canvas {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 65vh;
+  touch-action: none;
+  cursor: crosshair;
+}
+.design-layers {
+  display: grid;
+  gap: 0.4rem;
+  max-height: 380px;
+  overflow-y: auto;
+}
+.design-layers button {
+  text-align: left;
+  overflow-wrap: anywhere;
+  justify-content: flex-start;
+}
+.design-layers [aria-pressed="true"] {
+  border-color: var(--accent, #d4ade9);
+  box-shadow: inset 3px 0 var(--accent, #d4ade9);
+}
+.visual-properties #studio-properties,
+.visual-properties > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+.visual-properties .action-row,
+.visual-properties label:has(textarea),
+.visual-properties p {
+  grid-column: 1 / -1;
+}
+.image-focus-canvas {
+  max-width: 100%;
+  height: auto;
+  touch-action: none;
+  cursor: crosshair;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.image-variants {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin-block: 0.75rem;
+  min-width: 0;
+}
+.image-variants .action-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto 1fr;
+  align-items: center;
+  gap: 0.35rem;
+}
+.image-variants input[type="number"] {
+  min-width: 0;
+  width: 100%;
+}
+.graph-workspace {
+  display: grid;
+  align-items: start;
+  grid-template-columns: minmax(220px, 0.85fr) minmax(0, 2.3fr);
+  gap: 1rem;
+}
+.graph-plot,
+.data-chart-preview {
+  position: relative;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface, #211b2e);
+}
+.graph-plot {
+  touch-action: none;
+  cursor: grab;
+}
+.graph-plot:active {
+  cursor: grabbing;
+}
+.graph-plot svg,
+.data-chart-preview svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.graph-expression {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 0.4rem;
+  margin-block: 0.5rem;
+}
+.graph-expression input[type="text"] {
+  font-family: monospace;
+}
+.graph-parameter {
+  padding-block: 0.65rem;
+  border-bottom: 1px solid var(--line);
+}
+.graph-parameter .action-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.graph-parameter input[type="range"] {
+  width: 100%;
+  padding-inline: 0;
+  min-height: 44px;
+}
+.chart-settings {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.75rem;
+}
+.chart-settings label {
+  min-width: 0;
+}
+#pdf-batch-options {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.graph-parameter details {
+  margin-top: 0.25rem;
+}
+.graph-parameter summary {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.visual-properties label:has(input[type="checkbox"]),
+.visual-properties button:has(+ label) {
+  grid-column: 1 / -1;
+}
+.visual-chart-status {
+  min-height: 1.6em;
+}
+@media (max-width: 1100px) and (min-width: 768px) {
+  #design-studio {
+    grid-template-columns: minmax(190px, 1fr) minmax(0, 2fr);
+  }
+  #design-studio .visual-properties {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 767px) {
+  .graph-workspace > section:first-child {
+    order: 2;
+  }
+  #pdf-batch-options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #design-studio,
+  .graph-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .visual-studio .studio-tabs {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .visual-studio .studio-tabs button {
+    flex: 1;
+  }
+  #design-canvas {
+    max-height: 58svh;
+  }
+  .visual-studio .panel {
+    padding: 0.75rem;
+  }
+  .visual-studio input,
+  .visual-studio textarea,
+  .visual-studio select {
+    font-size: 16px;
+  }
+}

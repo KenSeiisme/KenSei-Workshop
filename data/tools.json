@@ -1,5 +1,21 @@
 [
   [
+    "design-studio",
+    "palette",
+    "Design Studio",
+    "Make your next idea visual.",
+    "Design posters, social images and video covers with local images, text and reusable layouts.",
+    "Images"
+  ],
+  [
+    "graph-studio",
+    "graph",
+    "Graph Studio",
+    "Explore a function. Move a parameter.",
+    "Plot 2D functions with parameter sliders, pan and zoom, then export charts and sampled data.",
+    "Utilities"
+  ],
+  [
     "grade-planner",
     "calculator",
     "Grade Planner",

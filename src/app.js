@@ -11,6 +11,7 @@
     confirm: uiConfirm,
     alert: uiAlert,
     prompt: uiPrompt,
+    render: uiRender,
   } = window.KenseiI18n;
 
   const $ = (s, root = document) => root.querySelector(s);
@@ -1429,8 +1430,8 @@
         .map((x) =>
           row(
             x,
-            `${tools[x.data.tool || "text-toolkit"]?.name || "Text Toolkit"} · ${x.data.text.slice(0, 90)}`,
-            uiHtml`<a class="text-link" href="/tools/${["text-toolkit", "markdown-studio", "image-to-text"].includes(x.data.tool) ? x.data.tool : "text-toolkit"}/?draft=${encodeURIComponent(x.id)}">Open →</a>`,
+            `${tools[x.data.tool || "text-toolkit"]?.name || "Text Toolkit"} · ${x.data.tool === "design-studio" ? uiRender(uiMsg("{0} × {1} · {2} layers", [x.data.design?.width || 0, x.data.design?.height || 0, x.data.design?.elements?.length || 0])) : String(x.data.text || "").slice(0, 90)}`,
+            uiHtml`<a class="text-link" href="/tools/${["text-toolkit", "markdown-studio", "image-to-text", "design-studio"].includes(x.data.tool) ? x.data.tool : "text-toolkit"}/?draft=${encodeURIComponent(x.id)}">Open →</a>`,
           ),
         )
         .join("") ||

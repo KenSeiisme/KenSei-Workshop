@@ -24,6 +24,7 @@ const key = "kensei-network-history-v1",
 let frame = null,
   run = null,
   timeout = null,
+  startupTimeout = null,
   ticker = null,
   running = false,
   last = null,
@@ -621,9 +622,14 @@ function stop(message) {
     frame = null;
   }
   clearTimeout(timeout);
+  clearTimeout(startupTimeout);
   clearInterval(ticker);
   running = false;
   run = null;
+  if (phase === "loading") {
+    phase = "ready";
+    paintMetrics(current);
+  }
   $("#network-start").disabled = false;
   $("#network-cancel").disabled = true;
   if (message) uiText($("#network-status"), uiFrom(message));
@@ -665,6 +671,15 @@ $("#network-start").onclick = () => {
   frame.hidden = true;
   uiAttr(frame, "title", uiMsg("Isolated network measurement"));
   frame.src = "/tool-scripts/network-runner.html#" + run;
+  const startupRun = run;
+  startupTimeout = setTimeout(() => {
+    if (running && run === startupRun)
+      stop(
+        uiMsg(
+          "The test engine could not load. Check your connection or browser settings, then retry.",
+        ),
+      );
+  }, 15000);
   document.body.append(frame);
   showHistory();
   timeout = setTimeout(
@@ -696,6 +711,7 @@ window.addEventListener("message", (event) => {
   }
   if (d.type === "metrics") paint(d);
   if (d.type === "phase") {
+    clearTimeout(startupTimeout);
     phase = d.phase;
     uiText(
       $("#network-status"),

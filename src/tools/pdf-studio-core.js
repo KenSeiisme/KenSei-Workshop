@@ -1,5 +1,6 @@
 import { library } from "./common.js";
 let fontBytes;
+const documentTasks = new WeakMap();
 export async function unicodeFont(doc) {
   const kit = await library("fontkit.js", "fontkit");
   doc.registerFontkit(kit);
@@ -15,14 +16,29 @@ export async function pdfDocument(bytes) {
   const pdfjs = await import("/vendor/pdfjs/build/pdf.min.mjs");
   pdfjs.GlobalWorkerOptions.workerSrc =
     "/vendor/pdfjs/build/pdf.worker.min.mjs";
-  return pdfjs.getDocument({
+  const task = pdfjs.getDocument({
     data: new Uint8Array(bytes).slice(),
     cMapUrl: "/vendor/pdfjs/cmaps/",
     cMapPacked: true,
     standardFontDataUrl: "/vendor/pdfjs/standard_fonts/",
     wasmUrl: "/vendor/pdfjs/wasm/",
     isEvalSupported: false,
-  }).promise;
+  });
+  try {
+    const doc = await task.promise;
+    documentTasks.set(doc, task);
+    return doc;
+  } catch (error) {
+    await task.destroy();
+    throw error;
+  }
+}
+export async function closePdf(doc) {
+  const task = documentTasks.get(doc);
+  if (task) {
+    documentTasks.delete(doc);
+    await task.destroy();
+  }
 }
 // 所有畫面座標以 PDF.js viewport 轉換，包含頁面旋轉與 CropBox。
 export const pdfPoint = (viewport, x, y) =>

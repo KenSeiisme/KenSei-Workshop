@@ -10,12 +10,20 @@ export function recipeControls(
   apply,
   validate,
   legacy = () => ({}),
+  recipeKind = "",
 ) {
   let current = null,
     owner = api.user?.id || "guest",
     saving = false;
   const box = el("details", "", { class: "studio-recipes" }),
-    title = el("summary", "Settings recipes");
+    title = el(
+      "summary",
+      recipeKind === "chart"
+        ? "Chart recipes"
+        : recipeKind === "stamp"
+          ? "Stamp recipes"
+          : "Settings recipes",
+    );
   const name = el("input", "", {
     maxLength: 100,
     value: uiRender(uiMsg("My recipe")),
@@ -42,7 +50,12 @@ export function recipeControls(
     );
   const clean = () => validate(structuredClone(get()));
   const use = (data, id = null) => {
-    if (!data?.recipe || data.tool !== tool || data.recipe.version !== 1)
+    if (
+      !data?.recipe ||
+      data.tool !== tool ||
+      data.recipe.version !== 1 ||
+      (data.recipe.kind || "") !== recipeKind
+    )
       throw Error("This recipe is not compatible with this tool.");
     const values = validate(data.recipe.settings);
     apply(values);
@@ -63,7 +76,12 @@ export function recipeControls(
     saved.replaceChildren(el("option", "Choose a saved recipe", { value: "" }));
     for (const item of api
       .items("preset")
-      .filter((x) => x.data.tool === tool && x.data.recipe?.version === 1)) {
+      .filter(
+        (x) =>
+          x.data.tool === tool &&
+          x.data.recipe?.version === 1 &&
+          (x.data.recipe.kind || "") === recipeKind,
+      )) {
       const option = el("option", "", { value: item.id });
       option.textContent = item.data.name;
       saved.append(option);
@@ -78,7 +96,11 @@ export function recipeControls(
         tool,
         name: name.value.trim(),
         ...legacy(settings),
-        recipe: { version: 1, settings },
+        recipe: {
+          version: 1,
+          ...(recipeKind ? { kind: recipeKind } : {}),
+          settings,
+        },
       };
     if (new TextEncoder().encode(JSON.stringify(data)).length > 100000)
       throw Error("Recipe settings are too large.");
@@ -164,7 +186,11 @@ export function recipeControls(
             {
               tool,
               name: name.value,
-              recipe: { version: 1, settings: clean() },
+              recipe: {
+                version: 1,
+                ...(recipeKind ? { kind: recipeKind } : {}),
+                settings: clean(),
+              },
             },
             null,
             2,
@@ -186,7 +212,13 @@ export function recipeControls(
     if (!id || applied) return;
     const item = api
       .items("preset")
-      .find((x) => x.id === id && x.data.tool === tool && x.data.recipe);
+      .find(
+        (x) =>
+          x.id === id &&
+          x.data.tool === tool &&
+          x.data.recipe &&
+          (x.data.recipe.kind || "") === recipeKind,
+      );
     if (item) {
       try {
         use(item.data, item.id);

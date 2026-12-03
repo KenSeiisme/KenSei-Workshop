@@ -1050,5 +1050,49 @@
       "期末分数",
       "學分"
     ]
+  },
+  "tools/design-studio": {
+    "name": {
+      "en": "Design Studio",
+      "zh-Hant": "視覺設計"
+    },
+    "description": {
+      "en": "Design posters, social images and video covers with local images, text and reusable layouts.",
+      "zh-Hant": "以本機圖片、文字與可重用版面，製作海報、社群圖片與影片封面。"
+    },
+    "aliases": [
+      "poster",
+      "social image",
+      "cover",
+      "design",
+      "海報",
+      "海报",
+      "設計",
+      "设计",
+      "封面",
+      "社群圖片"
+    ]
+  },
+  "tools/graph-studio": {
+    "name": {
+      "en": "Graph Studio",
+      "zh-Hant": "函數繪圖"
+    },
+    "description": {
+      "en": "Plot 2D functions with parameter sliders, pan and zoom, then export charts and sampled data.",
+      "zh-Hant": "使用參數滑桿、平移與縮放探索二維函數，並匯出圖形與取樣資料。"
+    },
+    "aliases": [
+      "graph",
+      "function",
+      "plot",
+      "math",
+      "函数",
+      "函數",
+      "繪圖",
+      "绘图",
+      "數學",
+      "数学"
+    ]
   }
 }

@@ -31,6 +31,12 @@ export function button(text, fn, primary = false) {
 }
 export function field(text, input) {
   const label = el("label");
+  // 選單的選項不應混進可存取名稱；既有明確標籤保持原樣。
+  if (
+    !input.hasAttribute("aria-label") &&
+    !input.hasAttribute("aria-labelledby")
+  )
+    uiAttr(input, "aria-label", uiMsg(text));
   // 翻譯只更新文字節點，保留同一個輸入控件與目前值。
   label.append(el("span", text), input);
   return label;

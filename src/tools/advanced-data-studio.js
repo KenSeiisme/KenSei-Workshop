@@ -1,4 +1,5 @@
 import { init as professionalData } from "./studio-data-studio.js";
+import { initCharts } from "./data-charts.js";
 import { $, downloadText, copy, status } from "./common.js";
 import {
   el,
@@ -83,6 +84,7 @@ export async function init() {
     if (new TextEncoder().encode(text).length > 10000000)
       throw Error("CSV exceeds 10 MB.");
     $("#data-csv").value = text;
+    ctx.acceptTableSource();
     $("#data-csv").dispatchEvent(new Event("input", { bubbles: true }));
     window.dispatchEvent(new Event("tool-content-changed"));
   }
@@ -293,6 +295,9 @@ export async function init() {
     ["flashcards"],
   );
   window.KenseiDataView = () =>
-    ctx.table ? { headers: selectedHeaders(), rows: selectedRows() } : null;
+    ctx.table && ctx.current
+      ? { headers: selectedHeaders(), rows: selectedRows() }
+      : null;
   await professionalData();
+  initCharts(document.querySelector("[data-tool]"));
 }

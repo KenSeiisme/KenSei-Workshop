@@ -81,7 +81,7 @@ function showPrevious() {
   previousUrls = [];
   document.querySelector("#image-previous-results")?.remove();
   const old = lastValidResults.filter(
-    (r) => !results.some((x) => x.sourceIndex === r.sourceIndex),
+    (r) => !results.some((x) => x.resultKey === r.resultKey),
   );
   if (!old.length) return;
   const box = el("details", "", {
@@ -359,13 +359,20 @@ process.onclick = async () => {
     );
   const onlyFailed = retryOnly && !resultsStale;
   retryOnly = false;
-  const indices = onlyFailed ? [...failedIndices] : files.map((_, i) => i);
+  const tasks = files.flatMap((_, i) =>
+    recipe
+      .variants(recipe.get(i))
+      .map((settings, variant) => ({ i, settings, key: i + ":" + variant })),
+  );
+  const indices = onlyFailed
+    ? tasks.filter((t) => failedIndices.has(t.key))
+    : tasks;
   if (!onlyFailed) clearResults();
   else {
     generation++;
-    for (const i of indices)
+    for (const t of indices)
       document
-        .querySelectorAll(`[data-image-result="${i}"]`)
+        .querySelectorAll(`[data-image-result="${t.key}"]`)
         .forEach((n) => n.remove());
   }
   const job = generation,
@@ -375,24 +382,26 @@ process.onclick = async () => {
   try {
     let scaler = null,
       browserResize = false;
-    for (const i of indices) {
+    for (const task of indices) {
+      const { i, settings, key } = task;
       if (job !== generation) break;
       uiText(
         $("#image-result"),
-        uiMsg("Processing {0} of {1}…", [i + 1, files.length]),
+        uiMsg("Processing {0} of {1}…", [
+          tasks.indexOf(task) + 1,
+          tasks.length,
+        ]),
       );
       fileState(i, "Processing");
       try {
-        const settings = recipe.get(i),
-          original = await image(files[i]),
+        const original = await image(files[i]),
           img = recipe.prepare(original, settings),
           mime = settings.encode ? settings.format : files[i].type,
           q = settings.encode ? settings.quality : 1,
           targetWidth = settings.resize ? settings.width : img.width,
-          targetHeight = Math.max(
-            1,
-            Math.round((targetWidth * img.height) / img.width),
-          );
+          targetHeight =
+            settings.height ||
+            Math.max(1, Math.round((targetWidth * img.height) / img.width));
         if (targetHeight > 12000 || targetWidth * targetHeight > 40000000)
           throw new Error("Target image is too large. Reduce the width.");
         const canvas = document.createElement("canvas");
@@ -476,11 +485,12 @@ process.onclick = async () => {
             files[i].name.replace(/\.[^.]+$/, "") +
               "-kensei" +
               (files.length > 1 ? "-" + (i + 1) : "") +
+              settings.suffix +
               "." +
               ext,
           ),
           url = URL.createObjectURL(blob);
-        failedIndices.delete(i);
+        failedIndices.delete(key);
         const originalUrl = URL.createObjectURL(files[i]);
         results.push({
           name,
@@ -488,15 +498,18 @@ process.onclick = async () => {
           url,
           originalUrl,
           sourceIndex: i,
+          resultKey: key,
           sourceSize: files[i].size,
           width: targetWidth,
           height: targetHeight,
         });
-        lastValidResults = lastValidResults.filter((r) => r.sourceIndex !== i);
+        lastValidResults = lastValidResults.filter((r) => r.resultKey !== key);
         lastValidResults.push(results.at(-1));
         const summary = document.querySelector("#image-batch-summary");
         if (summary) {
-          const inputBytes = results.reduce((n, r) => n + r.sourceSize, 0),
+          const inputBytes = [
+              ...new Set(results.map((r) => r.sourceIndex)),
+            ].reduce((n, index) => n + files[index].size, 0),
             outputBytes = results.reduce((n, r) => n + r.blob.size, 0);
           summary.dataset.measured = "true";
           uiText(
@@ -518,10 +531,10 @@ process.onclick = async () => {
         const diff = (1 - blob.size / files[i].size) * 100;
         $("#batch-results").insertAdjacentHTML(
           "beforeend",
-          uiHtml`<div class="saved-row" data-image-result="${i}"><div><strong>${esc(files[i].name)}</strong><p>${targetWidth} × ${targetHeight} · ${size(files[i].size)} → ${size(blob.size)} · ${Math.abs(diff).toFixed(0)}% ${diff >= 0 ? "smaller" : "larger"}</p></div><a class="text-link" href="${url}" download="${esc(name)}">Download ↓</a></div>`,
+          uiHtml`<div class="saved-row" data-image-result="${key}"><div><strong>${esc(name)}</strong><p>${targetWidth} × ${targetHeight} · ${size(files[i].size)} → ${size(blob.size)} · ${Math.abs(diff).toFixed(0)}% ${diff >= 0 ? "smaller" : "larger"}</p></div><a class="text-link" href="${url}" download="${esc(name)}">Download ↓</a></div>`,
         );
         const comparison = el("details");
-        comparison.dataset.imageResult = i;
+        comparison.dataset.imageResult = key;
         comparison.append(el("summary", "Compare original and result"));
         const pictures = el("div", "", { class: "compare-images" });
         pictures.append(
@@ -532,18 +545,19 @@ process.onclick = async () => {
         $("#batch-results").append(comparison);
         fileState(i, "Complete");
       } catch (e) {
-        failedIndices.add(i);
+        if (job !== generation) break;
+        failedIndices.add(key);
         fileState(i, "Failed");
         $("#batch-results").insertAdjacentHTML(
           "beforeend",
-          uiHtml`<div class="saved-row error-text" data-image-result="${i}">${esc(files[i].name)}: ${esc(e.message)}</div>`,
+          uiHtml`<div class="saved-row error-text" data-image-result="${key}">${esc(files[i].name)}: ${esc(e.message)}</div>`,
         );
       }
     }
     const completed = job === generation;
     const outcome = !completed
       ? "Cancelled"
-      : results.length === files.length
+      : results.length === tasks.length
         ? "Done"
         : results.length
           ? "Partially completed"
@@ -553,8 +567,8 @@ process.onclick = async () => {
       uiMsg("{0} · {1} of {2} images ready.{3}", [
         uiMsg(outcome),
         results.length,
-        files.length,
-        completed && results.length < files.length
+        tasks.length,
+        completed && results.length < tasks.length
           ? uiMsg(" Check the messages below and retry.")
           : "",
       ]),
@@ -576,7 +590,7 @@ process.onclick = async () => {
             : results
           ).map((r) => new File([r.blob], r.name, { type: r.blob.type })),
         }),
-        ["image-to-text", "pdf-toolkit", "file-renamer"],
+        ["design-studio", "image-to-text", "pdf-toolkit", "file-renamer"],
       );
       control.id = "image-send";
     }

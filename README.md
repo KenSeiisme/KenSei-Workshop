@@ -1,6 +1,6 @@
 # KenSei Workshop
 
-KenSei Workshop 提供 **31 個瀏覽器工具**與 **15 款遊戲**。九款單人遊戲支援已驗證排行榜及 30 項里程碑。圍棋、西洋棋和中國象棋各有線上戰績，四子棋和黑白棋支援私人遊玩，Pong 提供好友邀請房。
+KenSei Workshop 提供 **33 個瀏覽器工具**與 **15 款遊戲**。九款單人遊戲支援已驗證排行榜及 30 項里程碑。圍棋、西洋棋和中國象棋各有線上戰績，四子棋和黑白棋支援私人遊玩，Pong 提供好友邀請房。
 
 - 正式网站：https://kensei-workshop.vercel.app/
 - GitHub 分支：`KenSei-Workshop`
@@ -29,6 +29,14 @@ Image Studio 批处理配方、PDF Fill & Annotate、Data Analyze、OCR Review &
 - `pnpm test:studios`：纯逻辑、现有 RLS schema 与三个阶段的真实下载验收。
 - `pnpm vendor:studios`：开发时重建固定版本 SQL/公式/图表资源；字体来源及兼容约束见 `src/vendor/pdf-fonts/manifest.json`。
 - 部署仍只执行 Python 标准库静态构建，不安装浏览器运行依赖，不需要 Supabase 迁移。
+
+## 視覺設計、函數與文件交付
+
+Design Studio 製作單張海報與社群圖片，草稿保存版面、文字及圖片槽位；重開後需重新選圖。Graph Studio 在獨立 Worker 繪製二維函數，支援四個參數滑桿。Image Studio 增加焦點裁切與每張最多四種尺寸，Data Studio 可將完整表格／SQL 結果製成圖表，PDF Toolkit 則支援十份文件的批次頁碼、頁首頁尾與浮水印。
+
+- 設計使用私人 `draft`，其餘設定使用 `preset`；圖片和查詢結果不進入雲端記錄。
+- `pnpm test:visual-studios` 驗證規則及五工具的實際匯出；已納入 Chromium smoke CI。
+- 功能、容量與手動驗收指引見 [視覺工具說明](docs/visual-studios.md)。
 
 ## 文件夹怎么找
 

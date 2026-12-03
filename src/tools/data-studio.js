@@ -4,6 +4,7 @@ import { uiMsg, uiJoin, uiText } from "../site/ui.js";
 let worker = null,
   table = null,
   page = 0;
+let tableSource = null;
 function render() {
   const target = $("#data-table");
   target.replaceChildren();
@@ -64,6 +65,7 @@ function process(kind, action, file = null) {
     if (data.action === "to-json") $("#data-json").value = data.text;
     if (data.table) {
       table = data.table;
+      tableSource = $("#data-csv").value;
       page = 0;
       render();
     }
@@ -148,6 +150,12 @@ render();
 
 window.KenseiAdvancedContexts ||= {};
 window.KenseiAdvancedContexts["data-studio"] = {
+  get current() {
+    return tableSource === $("#data-csv").value;
+  },
+  acceptTableSource() {
+    tableSource = $("#data-csv").value;
+  },
   get table() {
     return table;
   },

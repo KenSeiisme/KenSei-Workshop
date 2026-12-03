@@ -3,6 +3,7 @@
 from pathlib import Path
 from html import escape
 from html.parser import HTMLParser
+from functools import lru_cache
 import hashlib
 import json
 import re
@@ -63,8 +64,8 @@ COMMON = {
     "tools": (
         {"en": "Tools", "zh-Hant": "工具"},
         {
-            "en": "Find 31 browser tools for files, images, text, learning and everyday tasks.",
-            "zh-Hant": "探索 31 個瀏覽器工具，輕鬆處理檔案、圖片、文字、學習與日常工作。",
+            "en": "Find 33 browser tools for files, images, text, learning and everyday tasks.",
+            "zh-Hant": "探索 33 個瀏覽器工具，輕鬆處理檔案、圖片、文字、學習與日常工作。",
         },
     ),
     "games": (
@@ -298,6 +299,14 @@ def styles(route):
     if route.startswith("tools/"):
         files.append("tool-experience.css")
         slug = route.split("/")[-1]
+        if slug in {
+            "design-studio",
+            "graph-studio",
+            "image-studio",
+            "data-studio",
+            "pdf-toolkit",
+        }:
+            files.append("visual-studios.css")
         if slug == "image-studio":
             files.append("image-steps.css")
         if slug == "video-studio":
@@ -483,6 +492,21 @@ def json_for_script(value):
     )
 
 
+@lru_cache(maxsize=None)
+def source_message_keys(name):
+    """Shared modules are scanned once per build, rather than once per page/locale."""
+    file = ROOT / name
+    if not file.is_file():
+        return frozenset()
+    source = file.read_text(encoding="utf-8")
+    return frozenset(
+        key
+        for key, value in CATALOG.items()
+        if value["en"] in source
+        or json.dumps(value["en"], ensure_ascii=False) in source
+    )
+
+
 def write_page(route, locale, raw, output, site_url, routes):
     parser = Annotator(locale)
     parser.feed(raw)
@@ -506,17 +530,8 @@ def write_page(route, locale, raw, output, site_url, routes):
         for key, files in USAGE.items()
         if any(source in sources for source in files)
     }
-    owned_source = "\n".join(
-        (ROOT / name).read_text(encoding="utf-8")
-        for name in sources
-        if (ROOT / name).is_file()
-    )
-    keys |= {
-        key
-        for key, value in CATALOG.items()
-        if value["en"] in owned_source
-        or json.dumps(value["en"], ensure_ascii=False) in owned_source
-    }
+    for name in sources:
+        keys |= source_message_keys(name)
     # Shared shell messages are available before auth or page-specific scripts.
     keys |= {key for key, value in CATALOG.items() if key.startswith("site.")}
     keys |= {

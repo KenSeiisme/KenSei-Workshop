@@ -13,6 +13,7 @@ import {
 } from "./common.js";
 import { addFittedImage } from "./image-pdf.js";
 import { metadata, enhancedPdf } from "./pdf-enhancements.js";
+import { initStampBatch } from "./pdf-stamp-batch.js";
 import { uiMsg, uiJoin, uiError, uiText, uiAttr, uiHtml } from "../site/ui.js";
 
 let enhancedBytes = null,
@@ -52,7 +53,7 @@ function previewDocument(source) {
 function mode() {
   const pictures = operation.value === "images";
   const enhanced = ["stamp", "metadata"].includes(operation.value);
-  fileInput.multiple = !enhanced;
+  fileInput.multiple = operation.value !== "metadata";
   $("#pdf-stamp-settings").hidden = operation.value !== "stamp";
   $("#pdf-metadata-settings").hidden = operation.value !== "metadata";
   $("#pdf-enhanced-actions").hidden = !enhanced;
@@ -187,8 +188,10 @@ async function loadFiles(list, selectedMode, current) {
   status(uiMsg("Opening files…"));
   try {
     await dependencies();
-    if (["stamp", "metadata"].includes(selectedMode) && list.length !== 1)
+    if (selectedMode === "metadata" && list.length !== 1)
       throw Error("Choose one PDF for this operation.");
+    if (selectedMode === "stamp" && list.length > 10)
+      throw Error("Choose up to ten PDFs for batch stamping.");
     const assertCurrent = () => token === revision && (!current || current());
     function commitInput() {
       if (current) {
@@ -588,3 +591,4 @@ window.KenseiAdvancedContexts["pdf-toolkit"] = {
     );
   },
 };
+initStampBatch(window.KenseiAdvancedContexts["pdf-toolkit"]);

@@ -4,6 +4,16 @@ from template_renderer import render_template
 from html import escape
 
 HELP = {
+    "design-studio": (
+        "Create a single canvas with up to 100 layers and 10 local images / 100 MB.",
+        "Drag layers or use numeric properties. Use arrow keys on the canvas to nudge a selected layer.",
+        "Save layout and text to Workspace. Images must be selected again after reopening.",
+    ),
+    "graph-studio": (
+        "Plot up to eight functions with parameters a, b, c and d. Trigonometric functions use radians.",
+        "Drag to pan and scroll to zoom. Undefined and non-real samples remain gaps.",
+        "Recipes store expressions and view settings only. Charts and sampled data stay local.",
+    ),
     "grade-planner": (
         "Calculate course targets and credit-weighted GPA and CGPA.",
         "Use the grading scale from your institution. The built-in 4.0 table is an example.",

@@ -116,7 +116,7 @@ const sdk = `export function createClient(){return {
         await noOverflow();
         await open(prefix, "/tools/");
         const previews = page.locator(".tool-card-preview");
-        assert.equal(await previews.count(), 31);
+        assert.equal(await previews.count(), 33);
         assert.equal(
           new Set(
             await previews.evaluateAll((nodes) =>

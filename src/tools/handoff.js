@@ -6,6 +6,14 @@ const pending = new Set(),
   identity = () => api.user?.id || "guest";
 const IMAGE = ["image/png", "image/jpeg", "image/webp"];
 export const targets = {
+  "design-studio": {
+    label: "Design Studio",
+    kind: "files",
+    count: 10,
+    bytes: 100 * 1048576,
+    perFile: 20 * 1048576,
+    mimes: IMAGE,
+  },
   "image-studio": {
     label: "Image Studio",
     kind: "files",
