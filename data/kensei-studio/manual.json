@@ -1,5 +1,5 @@
 {
-  "version": "0.16.0",
+  "version": "0.17.0",
   "reviewed": "2026-12-04",
   "title": ["KenSei Studio user manual", "KenSei Studio 使用手冊"],
   "intro": [
@@ -627,8 +627,8 @@
         {
           "type": "paragraph",
           "text": [
-            "Limits: 20 MiB per source, longest edge 4096 pixels, at most 16 million source pixels; at least 34 ms per scan column, at most 256 columns and 262,144 generated RGB samples per clip. The app reduces columns when required. It does not import animated GIFs or video.",
-            "限制：單圖 20 MiB、最長邊 4096 像素、原圖最多 1600 萬像素；每列至少 34 毫秒、最多 256 列，每片段最多 262,144 個 RGB 樣本。必要時降低列數，不支援動畫 GIF 或影片。"
+            "Source limits: 20 MiB, 4096 pixels per edge and 16 million decoded pixels. Old single-sweep images retain their original sampling. Loop/VFX output samples every 34 ms, at most 256 image columns per sweep, 10,000 output frames and 262,144 RGB samples for the entire clip. Overflow is rejected with a duration limit; speed and loops are not silently dropped. Animated GIFs, animated PNGs and video remain unsupported.",
+            "原圖限制為 20 MiB、每邊 4096 像素及解碼後 1600 萬像素。舊單次掃圖保留原取樣；循環／VFX 每 34 毫秒取樣，每輪最多 256 圖片列，整段最多 10,000 影格及 262,144 個 RGB 樣本。超限時提示可用時長，不悄悄降低速度或省略循環；仍不支援動畫 GIF、動畫 PNG 或影片。"
           ]
         },
         {
@@ -643,6 +643,67 @@
           "text": [
             "Output remains about 30 FPS: a half-second sweep has about 15 updates. Uneven hand motion stretches or flips the image, and WS2812 transmission limits detail. Clear physical logos require separate motion/hardware validation. Original images/settings stay in the project; only generated frames reach firmware.",
             "輸出仍約 30 FPS，半秒掃動只有約 15 次更新；不均勻手勢會拉伸或翻轉圖案，WS2812 傳輸也限制細節。實物清晰 Logo 需要另外驗證運動與硬體。原圖／設定留在專案，只有生成幀進入固件。"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            [
+              "From 0.17.0, set Image duration and enable Loop inside clip (saved to lights). Set a sweep cycle of at least 68 ms; it defaults to one second or the shorter clip. The last partial sweep ends at the clip boundary. Loop simulation remains a separate preview-only switch.",
+              "從 0.17.0 起，設定圖片總時長並啟用「片段內循環（寫入燈效）」。每輪至少 68 毫秒，預設一秒或較短的片段長度；末尾不足一輪時在片段邊界截斷。「循環模擬」仍是獨立的僅預覽開關。"
+            ],
+            [
+              "Open VFX Overlay and choose up to three offline presets. Change enable state, colors, intensity, speed, position, scale, rotation and Normal/Screen/Add blending. Upper layers appear in front and the image stays at the bottom. Source replacement preserves loop/VFX settings while resetting crop geometry.",
+              "切換到 VFX 動態疊加，選擇最多三個離線預設。可調整啟用、顏色、強度、速度、位置、縮放、旋轉及正常／濾色／相加混合；上方圖層在前，底圖始終在最下方。更換原圖會重設裁切，但保留循環／VFX設定。"
+            ],
+            [
+              "Review actual frame count, RGB data and the complete target program. Four-megabyte wireless props have a 256 KiB program slot. Oversize arrangements can be saved but cannot deploy; shorten clips, reduce LEDs or use larger Flash. Embedded USB output is an estimate until compilation.",
+              "檢查實際影格、RGB 資料及目標完整節目包。4 MB 無線道具的節目槽為 256 KiB；超容量可儲存編排，但不能部署，可縮短片段、減少燈珠或使用更大 Flash。嵌入式 USB 輸出先顯示估算，以編譯結果為準。"
+            ],
+            [
+              "Drag a looped image clip’s right edge to change total length without stretching its cycle; left trimming preserves phase. Worker generation commits once after release. Hand-painted frames require replacement confirmation; cancel or an obsolete song/project keeps the old clip.",
+              "拖動循環圖片片段右緣可改變總長度而不拉伸每輪速度；左側裁切保留相位。放開後由 Worker 一次產生並提交；手繪修改須確認取代，取消或節目／專案已變更時保留原片段。"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            ["VFX preset", "VFX 預設"],
+            ["Behavior", "行為"]
+          ],
+          "rows": [
+            [
+              ["Flame", "火焰"],
+              ["Soft rising tongues of flame", "從底部升起的柔和火舌"]
+            ],
+            [
+              ["Lightning", "閃電"],
+              ["Branching arcs and brief flashes", "分叉電弧與短促閃光"]
+            ],
+            [
+              ["Sparks", "火花"],
+              ["Traveling bright particles", "沿軌跡飛散的亮點"]
+            ],
+            [
+              ["Smoke", "煙霧"],
+              ["Slow drifting clouds", "緩慢流動的雲霧"]
+            ],
+            [
+              ["Energy wave", "能量波"],
+              ["Rings spreading from the center", "從中心擴散的光環"]
+            ],
+            [
+              ["Light streaks", "流光"],
+              ["Diagonal moving stripes", "斜向掠過的條紋"]
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "text": [
+            "VFX are locally generated and baked as editable pixel frames. No new player algorithm or firmware upgrade is required for this feature; changed programs still need the normal program upload or embedded USB compile/flash. There is no automatic logo mask or custom VFX/video import. Keep 0.17.0 or newer for editing layer metadata; older editors may retain playback frames while dropping new settings.",
+            "VFX 在本機產生並烘焙成可編輯像素影格；功能本身不需新增播放器演算法或升級固件，變更節目仍須照常上傳，或編譯／USB 燒錄嵌入資料。不會自動辨識 Logo 遮罩，也不匯入自訂 VFX／影片。圖層資料請使用 0.17.0 或新版編輯；舊版可能保留播放影格但丟失新設定。"
           ]
         }
       ]
