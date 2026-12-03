@@ -1,7 +1,10 @@
 {
-  "version": "0.15.0",
-  "reviewed": "2026-12-03",
-  "title": ["KenSei Studio user manual", "KenSei Studio 使用手冊"],
+  "version": "0.16.0",
+  "reviewed": "2026-12-04",
+  "title": [
+    "KenSei Studio user manual",
+    "KenSei Studio 使用手冊"
+  ],
   "intro": [
     "From your first project to a rehearsed show: editing, hardware, deployment and recovery in one guide.",
     "從第一個專案到完整彩排：編排、硬體、部署與恢復的完整操作指南。"
@@ -9,7 +12,10 @@
   "sections": [
     {
       "id": "start",
-      "title": ["1. Before you start", "1. 開始之前"],
+      "title": [
+        "1. Before you start",
+        "1. 開始之前"
+      ],
       "blocks": [
         {
           "type": "paragraph",
@@ -118,7 +124,10 @@
     },
     {
       "id": "projects",
-      "title": ["3. Projects, recovery and backups", "3. 專案、恢復與備份"],
+      "title": [
+        "3. Projects, recovery and backups",
+        "3. 專案、恢復與備份"
+      ],
       "blocks": [
         {
           "type": "steps",
@@ -147,50 +156,81 @@
             "Recovery and local version backups are additional protection, not off-device backups. Account, master volume, language and sidebar preferences are not project data. A project can contain private radio-network information; share it only with trusted collaborators.",
             "恢復與本機版本備份是額外保護，並不等於異機備份。帳號、總音量、語言及側欄偏好不寫入專案；專案可能包含無線網路私密資訊，僅應交給可信任的協作者。"
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": [
+            "Recent projects, backups and diagnostics load and retry independently. Read the save indicator carefully: a recovery copy protects local work but does not mean the original project file is saved. A failed open or restore keeps your current workspace.",
+            "最近專案、備份與診斷各自載入及重試。請留意儲存狀態：恢復副本保護本機工作，但不代表原專案檔案已儲存；開啟或恢復失敗會保留目前工作區。"
+          ]
         }
       ]
     },
     {
       "id": "workspace",
-      "title": ["4. Find your way around", "4. 工作區導覽"],
+      "title": [
+        "4. Find your way around",
+        "4. 工作區導覽"
+      ],
       "blocks": [
         {
           "type": "table",
           "headers": [
-            ["Area", "區域"],
-            ["Use", "用途"]
+            [
+              "Area",
+              "區域"
+            ],
+            [
+              "Use",
+              "用途"
+            ]
           ],
           "rows": [
             [
-              ["Left libraries", "左側資料庫"],
+              [
+                "Left libraries",
+                "左側資料庫"
+              ],
               [
                 "Songs, props/controllers and effect search; collapse each section or collapse/expand all.",
                 "歌曲、道具／遙控器及燈效搜尋，可分別折疊或全部收合／展開。"
               ]
             ],
             [
-              ["Stage preview", "舞台預覽"],
+              [
+                "Stage preview",
+                "舞台預覽"
+              ],
               [
                 "Inspect LEDs for the visible props; search/filter and eight-prop pages affect display only.",
                 "檢查可見道具燈珠；搜尋、分組篩選及每頁八件只改變顯示。"
               ]
             ],
             [
-              ["Timeline", "時間軸"],
+              [
+                "Timeline",
+                "時間軸"
+              ],
               [
                 "Waveform, beats, playhead and an independent lighting track per prop.",
                 "波形、節拍、播放頭及每件道具的獨立燈光軌道。"
               ]
             ],
             [
-              ["Properties", "屬性"],
+              [
+                "Properties",
+                "屬性"
+              ],
               [
                 "Edit the selected song, prop, effect, pixels or image source.",
                 "編輯選定歌曲、道具、燈效、像素或圖片來源。"
               ]
             ],
             [
-              ["Device workspaces", "設備工作區"],
+              [
+                "Device workspaces",
+                "設備工作區"
+              ],
               [
                 "Build/export, controller setup, performances, queues and wireless updates.",
                 "構建／匯出、遙控器設定、演出、隊列及無線更新。"
@@ -204,12 +244,22 @@
             "The controller has its own settings and does not consume a lighting track or stage-preview slot. Sidebar collapse, search and filters do not delete arrangements or remove props from an active show.",
             "遙控器有專屬設定，不佔用燈光軌道或舞台預覽位置；側欄收合、搜尋及篩選不會刪除編排或將道具移出演出。"
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": [
+            "From 0.16.0, drag the library/inspector boundaries and the top of the timeline to resize panels. Focus a divider and use arrow keys, Home or End; Escape cancels an active drag. Layout is remembered separately from projects, and smaller windows constrain the displayed sizes.",
+            "從 0.16.0 起，可拖動資料庫／屬性邊界與時間軸頂部分隔線調整尺寸。聚焦分隔線後可用方向鍵、Home 或 End；Escape 取消拖動。版面獨立記憶，不更改專案；小視窗會限制實際顯示尺寸。"
+          ]
         }
       ]
     },
     {
       "id": "music",
-      "title": ["5. Import music and check beats", "5. 匯入音樂與校正節拍"],
+      "title": [
+        "5. Import music and check beats",
+        "5. 匯入音樂與校正節拍"
+      ],
       "blocks": [
         {
           "type": "steps",
@@ -239,7 +289,10 @@
     },
     {
       "id": "playback",
-      "title": ["6. Preview and navigate the timeline", "6. 預覽與時間軸操作"],
+      "title": [
+        "6. Preview and navigate the timeline",
+        "6. 預覽與時間軸操作"
+      ],
       "blocks": [
         {
           "type": "steps",
@@ -273,7 +326,10 @@
     },
     {
       "id": "clips",
-      "title": ["7. Add and edit effects", "7. 新增與編輯燈效"],
+      "title": [
+        "7. Add and edit effects",
+        "7. 新增與編輯燈效"
+      ],
       "blocks": [
         {
           "type": "steps",
@@ -307,7 +363,10 @@
     },
     {
       "id": "clipboard",
-      "title": ["8. Exact copy and smart paste", "8. 完整複製與智慧貼上"],
+      "title": [
+        "8. Exact copy and smart paste",
+        "8. 完整複製與智慧貼上"
+      ],
       "blocks": [
         {
           "type": "steps",
@@ -365,7 +424,10 @@
     },
     {
       "id": "effects",
-      "title": ["9. The 23-effect library", "9. 23 種燈效資料庫"],
+      "title": [
+        "9. The 23-effect library",
+        "9. 23 種燈效資料庫"
+      ],
       "blocks": [
         {
           "type": "paragraph",
@@ -377,172 +439,337 @@
         {
           "type": "table",
           "headers": [
-            ["Effect", "效果"],
-            ["Category", "分類"],
-            ["Behavior", "行為"]
+            [
+              "Effect",
+              "效果"
+            ],
+            [
+              "Category",
+              "分類"
+            ],
+            [
+              "Behavior",
+              "行為"
+            ]
           ],
           "rows": [
             [
-              ["Solid", "常亮"],
-              ["Basic", "基礎"],
-              ["Keep the entire strip at one color", "整條燈帶保持同一顏色"]
+              [
+                "Solid",
+                "常亮"
+              ],
+              [
+                "Basic",
+                "基礎"
+              ],
+              [
+                "Keep the entire strip at one color",
+                "整條燈帶保持同一顏色"
+              ]
             ],
             [
-              ["Gradient", "漸變"],
-              ["Basic", "基礎"],
+              [
+                "Gradient",
+                "漸變"
+              ],
+              [
+                "Basic",
+                "基礎"
+              ],
               [
                 "Blend two colors smoothly along the strip",
                 "兩種顏色沿燈帶平滑過渡"
               ]
             ],
             [
-              ["Chase", "追光"],
-              ["Motion", "動態"],
-              ["Move a light beam around the strip", "光束沿燈帶循環移動"]
+              [
+                "Chase",
+                "追光"
+              ],
+              [
+                "Motion",
+                "動態"
+              ],
+              [
+                "Move a light beam around the strip",
+                "光束沿燈帶循環移動"
+              ]
             ],
             [
-              ["Breathe", "呼吸"],
-              ["Atmosphere", "氛圍"],
+              [
+                "Breathe",
+                "呼吸"
+              ],
+              [
+                "Atmosphere",
+                "氛圍"
+              ],
               [
                 "Raise and lower brightness in a smooth breathing cycle",
                 "亮度平滑起伏，如同呼吸"
               ]
             ],
             [
-              ["Beat pulse", "節拍脈衝"],
-              ["Beat", "節拍"],
-              ["Pulse brightness on the song beats", "跟隨歌曲拍點產生亮度脈衝"]
+              [
+                "Beat pulse",
+                "節拍脈衝"
+              ],
+              [
+                "Beat",
+                "節拍"
+              ],
+              [
+                "Pulse brightness on the song beats",
+                "跟隨歌曲拍點產生亮度脈衝"
+              ]
             ],
             [
-              ["Strobe", "頻閃"],
-              ["Motion", "動態"],
+              [
+                "Strobe",
+                "頻閃"
+              ],
+              [
+                "Motion",
+                "動態"
+              ],
               [
                 "Alternate light and darkness at a fixed speed",
                 "按固定速度交替閃亮與熄滅"
               ]
             ],
             [
-              ["Rainbow", "彩虹"],
-              ["Motion", "動態"],
+              [
+                "Rainbow",
+                "彩虹"
+              ],
+              [
+                "Motion",
+                "動態"
+              ],
               [
                 "Flow a rainbow of colors along the strip",
                 "彩虹色帶沿燈帶循環流動"
               ]
             ],
             [
-              ["Ignite", "點火"],
-              ["Basic", "基礎"],
+              [
+                "Ignite",
+                "點火"
+              ],
+              [
+                "Basic",
+                "基礎"
+              ],
               [
                 "Ignite the light from the base to the tip",
                 "燈光從根部逐漸點亮至尖端"
               ]
             ],
             [
-              ["Retract", "收劍"],
-              ["Basic", "基礎"],
+              [
+                "Retract",
+                "收劍"
+              ],
+              [
+                "Basic",
+                "基礎"
+              ],
               [
                 "Retract the light from the tip to the base",
                 "燈光從尖端逐漸收回至根部"
               ]
             ],
             [
-              ["Scanner", "掃描光束"],
-              ["Motion", "動態"],
-              ["A light beam bounces between both ends", "光束沿燈帶兩端往返"]
+              [
+                "Scanner",
+                "掃描光束"
+              ],
+              [
+                "Motion",
+                "動態"
+              ],
+              [
+                "A light beam bounces between both ends",
+                "光束沿燈帶兩端往返"
+              ]
             ],
             [
-              ["Comet", "彗星拖尾"],
-              ["Motion", "動態"],
+              [
+                "Comet",
+                "彗星拖尾"
+              ],
+              [
+                "Motion",
+                "動態"
+              ],
               [
                 "A looping comet with a fading tail",
                 "光頭循環前進，拖尾逐漸衰減"
               ]
             ],
             [
-              ["Converge", "雙向匯聚"],
-              ["Motion", "動態"],
+              [
+                "Converge",
+                "雙向匯聚"
+              ],
+              [
+                "Motion",
+                "動態"
+              ],
               [
                 "Twin beams repeatedly converge at the center",
                 "兩端光束反覆向中心匯聚"
               ]
             ],
             [
-              ["Wave", "流動波浪"],
-              ["Motion", "動態"],
-              ["A two-color wave travels along the strip", "雙色波紋沿燈帶流動"]
+              [
+                "Wave",
+                "流動波浪"
+              ],
+              [
+                "Motion",
+                "動態"
+              ],
+              [
+                "A two-color wave travels along the strip",
+                "雙色波紋沿燈帶流動"
+              ]
             ],
             [
-              ["Twinkle", "星光閃爍"],
-              ["Atmosphere", "氛圍"],
+              [
+                "Twinkle",
+                "星光閃爍"
+              ],
+              [
+                "Atmosphere",
+                "氛圍"
+              ],
               [
                 "Individual pixels twinkle in a repeatable pattern",
                 "燈珠按固定時序獨立閃爍"
               ]
             ],
             [
-              ["Fire", "火焰流動"],
-              ["Atmosphere", "氛圍"],
+              [
+                "Fire",
+                "火焰流動"
+              ],
+              [
+                "Atmosphere",
+                "氛圍"
+              ],
               [
                 "Flowing flames fade from base to tip",
                 "從根部向尖端衰減的流動火焰"
               ]
             ],
             [
-              ["Theater chase", "劇院跑馬"],
-              ["Motion", "動態"],
+              [
+                "Theater chase",
+                "劇院跑馬"
+              ],
+              [
+                "Motion",
+                "動態"
+              ],
               [
                 "Three interleaved pixel groups light in sequence",
                 "三組交錯燈珠循環點亮"
               ]
             ],
             [
-              ["Beat chase", "節拍追逐"],
-              ["Beat", "節拍"],
-              ["The beam advances and fades on each beat", "每拍推進光束並衰減"]
+              [
+                "Beat chase",
+                "節拍追逐"
+              ],
+              [
+                "Beat",
+                "節拍"
+              ],
+              [
+                "The beam advances and fades on each beat",
+                "每拍推進光束並衰減"
+              ]
             ],
             [
-              ["Alternating bands", "色塊交替"],
-              ["Motion", "動態"],
+              [
+                "Alternating bands",
+                "色塊交替"
+              ],
+              [
+                "Motion",
+                "動態"
+              ],
               [
                 "Four bands alternate between the two colors",
                 "四個分區交替顯示主色與副色"
               ]
             ],
             [
-              ["Meteor shower", "流星雨"],
-              ["Motion", "動態"],
+              [
+                "Meteor shower",
+                "流星雨"
+              ],
+              [
+                "Motion",
+                "動態"
+              ],
               [
                 "Three staggered meteors travel with fading tails",
                 "三個錯開的光頭帶著拖尾循環前進"
               ]
             ],
             [
-              ["Center spread", "中心擴散"],
-              ["Motion", "動態"],
+              [
+                "Center spread",
+                "中心擴散"
+              ],
+              [
+                "Motion",
+                "動態"
+              ],
               [
                 "Two beams spread from the center toward both ends",
                 "兩束光從中央向兩端擴散"
               ]
             ],
             [
-              ["Lightning arcs", "電弧閃電"],
-              ["Atmosphere", "氛圍"],
+              [
+                "Lightning arcs",
+                "電弧閃電"
+              ],
+              [
+                "Atmosphere",
+                "氛圍"
+              ],
               [
                 "Deterministic short lightning arcs flash and decay",
                 "短燈段產生可重複定位的閃電與衰減"
               ]
             ],
             [
-              ["Energy charge", "能量蓄積"],
-              ["Motion", "動態"],
+              [
+                "Energy charge",
+                "能量蓄積"
+              ],
+              [
+                "Motion",
+                "動態"
+              ],
               [
                 "Charge from the base, pulse when full, then recharge",
                 "從根部充滿能量後脈衝閃亮並重新蓄積"
               ]
             ],
             [
-              ["Beat segments", "節拍分區"],
-              ["Beat", "節拍"],
+              [
+                "Beat segments",
+                "節拍分區"
+              ],
+              [
+                "Beat",
+                "節拍"
+              ],
               [
                 "Advance one section per beat and decay; dark before the first beat",
                 "每拍依次點亮分區並衰減，首拍前熄燈"
@@ -554,7 +781,10 @@
     },
     {
       "id": "pixels",
-      "title": ["10. Pixel keyframes", "10. 像素關鍵幀"],
+      "title": [
+        "10. Pixel keyframes",
+        "10. 像素關鍵幀"
+      ],
       "blocks": [
         {
           "type": "steps",
@@ -650,19 +880,31 @@
         {
           "type": "table",
           "headers": [
-            ["Object", "對象"],
-            ["Common actions", "常用操作"]
+            [
+              "Object",
+              "對象"
+            ],
+            [
+              "Common actions",
+              "常用操作"
+            ]
           ],
           "rows": [
             [
-              ["Prop", "道具"],
+              [
+                "Prop",
+                "道具"
+              ],
               [
                 "Properties, rename, duplicate, reorder, copy current track to another prop, clear current/all tracks, delete.",
                 "屬性、重新命名、複製、排序、複製當前軌道到其他道具、清空當前／全部軌道、刪除。"
               ]
             ],
             [
-              ["Song", "節目"],
+              [
+                "Song",
+                "節目"
+              ],
               [
                 "Properties, rename, duplicate, reorder, mute, clear lighting, delete.",
                 "屬性、重新命名、複製、排序、靜音、清空燈光、刪除。"
@@ -688,7 +930,10 @@
     },
     {
       "id": "volume",
-      "title": ["13. Preview volume and mute", "13. 預覽音量與靜音"],
+      "title": [
+        "13. Preview volume and mute",
+        "13. 預覽音量與靜音"
+      ],
       "blocks": [
         {
           "type": "paragraph",
@@ -708,7 +953,10 @@
     },
     {
       "id": "hardware",
-      "title": ["14. Configure actual hardware", "14. 設定實際硬體"],
+      "title": [
+        "14. Configure actual hardware",
+        "14. 設定實際硬體"
+      ],
       "blocks": [
         {
           "type": "steps",
@@ -774,29 +1022,51 @@
             "A serial port cannot be shared by a controller connection, another monitor and flashing. Stop/disconnect the conflicting task first. Cancelling compilation may leave usable caches, but an incomplete build is never a current upload result.",
             "串口不能同時供遙控連線、其他監看工具及燒錄使用，請先停止／斷開佔用任務。取消編譯可能保留快取，但不完整構建不能作為當前燒錄結果。"
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": [
+            "The workbench presents Configuration → Registration → Compilation → USB flashing. Follow the setup links next to missing prerequisites. A ready runtime alone is insufficient; the current build receipt must match the target. Duplicate submissions are blocked, and closing the panel does not cancel a running task.",
+            "工作台依序顯示配置 → 登記 → 編譯 → USB 燒錄。缺少前提時可直接前往設定；環境就緒仍須核對目前目標的編譯記錄。執行中會阻止重複提交，關閉面板不代表取消任務。"
+          ]
         }
       ]
     },
     {
       "id": "exports",
-      "title": ["16. Source and firmware exports", "16. 原始工程與固件匯出"],
+      "title": [
+        "16. Source and firmware exports",
+        "16. 原始工程與固件匯出"
+      ],
       "blocks": [
         {
           "type": "table",
           "headers": [
-            ["Package", "套件"],
-            ["When to use it", "用途"]
+            [
+              "Package",
+              "套件"
+            ],
+            [
+              "When to use it",
+              "用途"
+            ]
           ],
           "rows": [
             [
-              ["kensei-studio-source.zip", "kensei-studio-source.zip"],
+              [
+                "kensei-studio-source.zip",
+                "kensei-studio-source.zip"
+              ],
               [
                 "Extract the entire archive together. It contains device.yaml, local components, program data, manifest and English build instructions. Keep the relative directory structure.",
                 "整包解壓，內含 device.yaml、本機組件、節目資料、清單與英文構建說明，保留相對目錄結構。"
               ]
             ],
             [
-              ["kensei-studio-firmware.zip", "kensei-studio-firmware.zip"],
+              [
+                "kensei-studio-firmware.zip",
+                "kensei-studio-firmware.zip"
+              ],
               [
                 "Compiled output and matching metadata. Read README.txt and inspect the included .esphome output; use the app's identity-checked upload whenever possible.",
                 "包含編譯結果與相符中繼資料；閱讀 README.txt 並查看 .esphome 輸出，優先使用 App 的身分核對燒錄流程。"
@@ -815,7 +1085,10 @@
     },
     {
       "id": "controller",
-      "title": ["17. Set up one controller", "17. 設定一台主遙控器"],
+      "title": [
+        "17. Set up one controller",
+        "17. 設定一台主遙控器"
+      ],
       "blocks": [
         {
           "type": "steps",
@@ -951,21 +1224,45 @@
         {
           "type": "table",
           "headers": [
-            ["Actual flash", "實際 Flash"],
-            ["Each program slot A/B", "每個節目槽 A／B"]
+            [
+              "Actual flash",
+              "實際 Flash"
+            ],
+            [
+              "Each program slot A/B",
+              "每個節目槽 A／B"
+            ]
           ],
           "rows": [
             [
-              ["4 MB", "4 MB"],
-              ["256 KiB", "256 KiB"]
+              [
+                "4 MB",
+                "4 MB"
+              ],
+              [
+                "256 KiB",
+                "256 KiB"
+              ]
             ],
             [
-              ["8 MB", "8 MB"],
-              ["1 MiB", "1 MiB"]
+              [
+                "8 MB",
+                "8 MB"
+              ],
+              [
+                "1 MiB",
+                "1 MiB"
+              ]
             ],
             [
-              ["16 MB", "16 MB"],
-              ["4 MiB", "4 MiB"]
+              [
+                "16 MB",
+                "16 MB"
+              ],
+              [
+                "4 MiB",
+                "4 MiB"
+              ]
             ]
           ]
         },
@@ -1001,7 +1298,10 @@
     },
     {
       "id": "updates",
-      "title": ["20. App updates and release notes", "20. App 更新與版本說明"],
+      "title": [
+        "20. App updates and release notes",
+        "20. App 更新與版本說明"
+      ],
       "blocks": [
         {
           "type": "paragraph",
@@ -1056,52 +1356,109 @@
     },
     {
       "id": "shortcuts",
-      "title": ["21. Keyboard shortcuts", "21. 鍵盤快捷鍵"],
+      "title": [
+        "21. Keyboard shortcuts",
+        "21. 鍵盤快捷鍵"
+      ],
       "blocks": [
         {
           "type": "table",
           "headers": [
-            ["Shortcut", "快捷鍵"],
-            ["Action", "動作"]
+            [
+              "Shortcut",
+              "快捷鍵"
+            ],
+            [
+              "Action",
+              "動作"
+            ]
           ],
           "rows": [
             [
-              ["Space", "空白鍵"],
-              ["Play / pause preview", "播放／暫停預覽"]
+              [
+                "Space",
+                "空白鍵"
+              ],
+              [
+                "Play / pause preview",
+                "播放／暫停預覽"
+              ]
             ],
             [
-              ["T", "T"],
-              ["Add a beat at the playhead", "於播放頭加入拍點"]
+              [
+                "T",
+                "T"
+              ],
+              [
+                "Add a beat at the playhead",
+                "於播放頭加入拍點"
+              ]
             ],
             [
-              ["Ctrl+S / Ctrl+Shift+S", "Ctrl+S／Ctrl+Shift+S"],
-              ["Save / Save As", "儲存／另存新檔"]
+              [
+                "Ctrl+S / Ctrl+Shift+S",
+                "Ctrl+S／Ctrl+Shift+S"
+              ],
+              [
+                "Save / Save As",
+                "儲存／另存新檔"
+              ]
             ],
             [
               [
                 "Ctrl+Z / Ctrl+Shift+Z / Ctrl+Y",
                 "Ctrl+Z／Ctrl+Shift+Z／Ctrl+Y"
               ],
-              ["Undo / redo", "撤銷／重做"]
+              [
+                "Undo / redo",
+                "撤銷／重做"
+              ]
             ],
             [
-              ["Ctrl+C / Ctrl+V", "Ctrl+C／Ctrl+V"],
-              ["Copy selected clips / smart paste", "複製片段／智慧貼上"]
+              [
+                "Ctrl+C / Ctrl+V",
+                "Ctrl+C／Ctrl+V"
+              ],
+              [
+                "Copy selected clips / smart paste",
+                "複製片段／智慧貼上"
+              ]
             ],
             [
-              ["Ctrl+A (timeline)", "Ctrl+A（時間軸）"],
-              ["Select clips", "選取片段"]
+              [
+                "Ctrl+A (timeline)",
+                "Ctrl+A（時間軸）"
+              ],
+              [
+                "Select clips",
+                "選取片段"
+              ]
             ],
             [
-              ["Delete / Backspace", "Delete／Backspace"],
-              ["Delete selected clips", "刪除所選片段"]
+              [
+                "Delete / Backspace",
+                "Delete／Backspace"
+              ],
+              [
+                "Delete selected clips",
+                "刪除所選片段"
+              ]
             ],
             [
-              ["Shift+F10", "Shift+F10"],
-              ["Open the focused item's context menu", "開啟聚焦項目右鍵選單"]
+              [
+                "Shift+F10",
+                "Shift+F10"
+              ],
+              [
+                "Open the focused item's context menu",
+                "開啟聚焦項目右鍵選單"
+              ]
             ],
             [
-              ["Escape", "Escape"],
+              [
+                "Escape",
+                "Escape"
+              ],
               [
                 "Close menus/previews or cancel the current UI action",
                 "關閉選單／預覽或取消當前介面操作"
@@ -1130,17 +1487,29 @@
     },
     {
       "id": "troubleshooting",
-      "title": ["22. Troubleshooting and diagnostics", "22. 排障與診斷"],
+      "title": [
+        "22. Troubleshooting and diagnostics",
+        "22. 排障與診斷"
+      ],
       "blocks": [
         {
           "type": "table",
           "headers": [
-            ["Problem", "問題"],
-            ["What to check", "檢查方式"]
+            [
+              "Problem",
+              "問題"
+            ],
+            [
+              "What to check",
+              "檢查方式"
+            ]
           ],
           "rows": [
             [
-              ["No edit access", "無法編輯"],
+              [
+                "No edit access",
+                "無法編輯"
+              ],
               [
                 "Account/grant, installation quota, network and 48-hour expiry. Refresh the license; safe saves remain available.",
                 "檢查帳號／開通、電腦額度、網路與 48 小時到期，重新整理授權；仍可安全儲存。"
@@ -1157,35 +1526,50 @@
               ]
             ],
             [
-              ["Port busy / wrong board", "串口佔用／設備不符"],
+              [
+                "Port busy / wrong board",
+                "串口佔用／設備不符"
+              ],
               [
                 "Close other monitors and controller connections; reconnect the exact target, refresh ports and re-register replacement hardware.",
                 "關閉其他串口工具及主控連線，連接正確目標後刷新串口；換板須重新登記。"
               ]
             ],
             [
-              ["All props ready, show still blocked", "道具全就緒但不能演出"],
+              [
+                "All props ready, show still blocked",
+                "道具全就緒但不能演出"
+              ],
               [
                 "Read global preflight reasons: PC/controller clock must be ≤8 ms, audio ready, program selected and at least one participant.",
                 "查看全域原因：電腦／主控校時須 ≤8 毫秒、音訊就緒、節目選定且至少一件參與者。"
               ]
             ],
             [
-              ["Wireless stalls near 20% even nearby", "很近仍在約 20% 中斷"],
+              [
+                "Wireless stalls near 20% even nearby",
+                "很近仍在約 20% 中斷"
+              ],
               [
                 "Record operation, program/firmware object, byte offset, block size, retries and USB state. Test one prop with stable power; proximity does not rule out USB buffering or flash problems. Retry/query, then use USB maintenance if necessary.",
                 "保留操作、節目／固件物件、位元組位置、資料塊、重試與 USB 狀態；先以一件穩定供電測試，近距離仍不能排除 USB 緩衝或 Flash 問題。先查詢／重試，必要時 USB 維護。"
               ]
             ],
             [
-              ["No sound", "沒有聲音"],
+              [
+                "No sound",
+                "沒有聲音"
+              ],
               [
                 "Check both song and master mute/volume plus Windows/output-device volume. Lights may continue normally while muted.",
                 "檢查節目與總音量／靜音、Windows 及輸出裝置音量；靜音時燈光仍可能正常運作。"
               ]
             ],
             [
-              ["Image too large / blurry POV", "圖片過大／POV 模糊"],
+              [
+                "Image too large / blurry POV",
+                "圖片過大／POV 模糊"
+              ],
               [
                 "Check source limits, generated columns, available duration and physical motion. Simulation is not a promise of a clear logo.",
                 "核對原圖限制、生成列數、可用時長及實體運動；模擬並非清晰 Logo 保證。"
@@ -1205,6 +1589,13 @@
           "text": [
             "The design targets up to 64 props indoors at 30 m, about one frame (33 ms) prop-to-prop timing and 50 ms calibrated wired audio alignment. These are hardware acceptance targets, not currently certified performance. Rehearse with the actual props, interference, power and audio setup before using a show.",
             "設計目標為室內 30 公尺、最多 64 件道具、道具間約一幀（33 毫秒）及校準有線音畫 50 毫秒偏差；這些是實物驗收目標，並非目前已認證性能。請用實際道具、干擾環境、電源與音響完整彩排。"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": [
+            "From 0.16.0, diagnostics include bounded history from previous launches, operation IDs, failure stages and suggested actions; damaged log lines are skipped. If local logging fails, current events remain exportable. Authorization errors may include a request ID and retry delay. Administrators should reload a conflicting application before submitting again; their draft is kept. Do not repeatedly submit a write whose outcome is unknown—check its current state first.",
+            "從 0.16.0 起，診斷保留前次啟動的有界歷史、操作編號、失敗階段與建議，並跳過損壞記錄。日誌寫入失敗時，本次事件仍可匯出。授權錯誤可含請求編號及重試等待時間。管理員遇到審核衝突須重新載入申請再提交，原輸入會保留；寫入結果不明時先查目前狀態，避免反覆提交。"
           ]
         }
       ]
