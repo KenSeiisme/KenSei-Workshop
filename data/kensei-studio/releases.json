@@ -1,5 +1,101 @@
 [
   {
+    "version": "0.14.0",
+    "date": "2026-12-03",
+    "changes": {
+      "en": {
+        "added": [
+          "A single latest Windows installer download and a required-update screen with automatic downloads.",
+          "Release-policy checks bind the client version and protocol to the installation signature."
+        ],
+        "improved": [
+          "Save the project, keep a recovery copy, or exit safely before installation; startup recovery is preserved.",
+          "Failed downloads retry after 30 seconds, 2 minutes and 10 minutes. Active performances and device writes finish safely.",
+          "Includes the unpublished 0.13.0 account applications, account switching and offline-license reliability improvements."
+        ],
+        "fixed": [
+          "Known update requirements survive cancellation, network failure and account sign-out. The target release is checked again before installation."
+        ]
+      },
+      "zh-CN": {
+        "added": [
+          "统一的最新 Windows 安装包下载入口，以及自动下载的强制更新窗口。",
+          "发布策略将客户端版本和协议绑定到安装密钥签名。"
+        ],
+        "improved": [
+          "安装前可保存项目、保留恢复副本或安全退出；保留启动时尚未恢复的工作区。",
+          "下载失败按 30 秒、2 分钟和 10 分钟重试，等待当前演出与设备写入安全结束。",
+          "合入未公开的 0.13.0 账号申请、账号切换和离线许可稳定性改进。"
+        ],
+        "fixed": [
+          "取消、断网和退出账号不会清除已确认的必更要求；安装前再次核对目标版本。"
+        ]
+      },
+      "zh-TW": {
+        "added": [
+          "統一的最新 Windows 安裝包下載入口，以及自動下載的強制更新視窗。",
+          "發佈策略將用戶端版本和協定綁定至安裝金鑰簽章。"
+        ],
+        "improved": [
+          "安裝前可儲存專案、保留復原副本或安全結束；保留啟動時尚未復原的工作區。",
+          "下載失敗按 30 秒、2 分鐘和 10 分鐘重試，等待目前演出與裝置寫入安全結束。",
+          "合入未公開的 0.13.0 帳號申請、帳號切換和離線許可穩定性改進。"
+        ],
+        "fixed": [
+          "取消、斷線和登出帳號不會清除已確認的必要更新要求；安裝前再次核對目標版本。"
+        ]
+      }
+    }
+  },
+  {
+    "version": "0.13.0",
+    "date": "2026-12-03",
+    "changes": {
+      "en": {
+        "added": [
+          "Access applications with optional notes, editing, cancellation, administrator decisions and replies.",
+          "Account details, linked computer names, seat counts and offline-expiry reminders in the App."
+        ],
+        "improved": [
+          "Renewal on wake and network recovery, bounded retries, and pending-application polling while the authorization window is open.",
+          "Explicit account-switch and sign-out confirmation; encrypted credential writes are ordered before success."
+        ],
+        "fixed": [
+          "A late renewal cannot restore credentials after sign-out; existing work is checkpointed when authorization becomes read-only.",
+          "Build and wireless queues pause before the next item when authorization expires."
+        ]
+      },
+      "zh-CN": {
+        "added": [
+          "新增使用权申请、补充说明、修改与取消、管理员审核及回复。",
+          "App 展示电脑名称、名额、验证时间、离线许可倒数及到期提醒。"
+        ],
+        "improved": [
+          "唤醒与恢复网络后重新验证，失败采用有界重试；授权窗口打开时跟进待审申请。",
+          "切换账号与退出需明确确认；加密凭据写入成功后才显示操作成功。"
+        ],
+        "fixed": [
+          "防止迟到续期回写已退出的凭据；转为只读时立即保存恢复快照。",
+          "许可失效时，构建和无线更新队列在下一项前暂停。"
+        ]
+      },
+      "zh-TW": {
+        "added": [
+          "新增使用權申請、補充說明、修改與取消、管理員審核及回覆。",
+          "App 顯示電腦名稱、名額、驗證時間、離線許可倒數及到期提醒。"
+        ],
+        "improved": [
+          "喚醒與恢復網路後重新驗證，失敗採用有界重試；授權視窗開啟時跟進待審申請。",
+          "切換帳號與登出需明確確認；加密憑據寫入成功後才顯示操作成功。"
+        ],
+        "fixed": [
+          "防止延遲續期回寫已登出的憑據；轉為唯讀時立即儲存恢復快照。",
+          "許可失效時，建構及無線更新佇列在下一項前暫停。"
+        ]
+      }
+    }
+  },
+  {
     "version": "0.12.0",
     "date": "2026-12-02",
     "changes": {

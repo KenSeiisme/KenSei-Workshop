@@ -1,36 +1,35 @@
-version: 0.12.0
+version: 0.14.0
 files:
-  - url: https://2nuoywu6nupmxirk.public.blob.vercel-storage.com/kensei-studio/windows/x64/0.12.0/controller-guard/KenSei-Studio-0.12.0-Setup.exe
-    sha512: KnXw/iRuSStXIMYidwvGkbdy1sqTbxiGhmsT2/xGudIBKMJkkSRriZWUoXbxyXDDSAcQV2AzqD3w6Qvhx9lyaw==
-    size: 125875454
-path: https://2nuoywu6nupmxirk.public.blob.vercel-storage.com/kensei-studio/windows/x64/0.12.0/controller-guard/KenSei-Studio-0.12.0-Setup.exe
-sha512: KnXw/iRuSStXIMYidwvGkbdy1sqTbxiGhmsT2/xGudIBKMJkkSRriZWUoXbxyXDDSAcQV2AzqD3w6Qvhx9lyaw==
-releaseDate: 2026-12-02T10:56:49.000Z
-releaseName: KenSei Studio 0.12.0
+  - url: https://2nuoywu6nupmxirk.public.blob.vercel-storage.com/kensei-studio/windows/x64/0.14.0/final-20261203/KenSei-Studio-Setup.exe
+    sha512: OVo2lYwJD0jlVyZvv9u5LtdwZO/VU0C4dhaAWVZiUDEgaL2exdgL1SqqlmTmEeJJA0SdtAOCtGKPEcyI7WUoCg==
+    size: 125899325
+path: https://2nuoywu6nupmxirk.public.blob.vercel-storage.com/kensei-studio/windows/x64/0.14.0/final-20261203/KenSei-Studio-Setup.exe
+sha512: OVo2lYwJD0jlVyZvv9u5LtdwZO/VU0C4dhaAWVZiUDEgaL2exdgL1SqqlmTmEeJJA0SdtAOCtGKPEcyI7WUoCg==
+releaseDate: 2026-12-03T12:20:47.211Z
+releaseName: KenSei Studio 0.14.0
 releaseNotes: >
   ADDED
 
-  - Google sign-in in your system browser, with manually granted KenSei Studio
-  access.
+  - A single latest Windows installer download and a required-update screen with
+  automatic downloads.
 
-  - Account and authorization center with signed 48-hour offline licenses and
-  two computers per account by default.
-
-  - Workshop account and administrator portals for computer slots, access
-  changes and audit history.
+  - Release-policy checks bind the client version and protocol to the
+  installation signature.
 
 
   IMPROVED
 
-  - Expired or unavailable authorization keeps projects viewable and
-  previewable, with safe saves, recovery, App updates and emergency stop
-  available.
+  - Save the project, keep a recovery copy, or exit safely before installation;
+  startup recovery is preserved.
 
-  - Installation identity survives App upgrades; current performances and device
-  actions finish safely before authorization changes take effect.
+  - Failed downloads retry after 30 seconds, 2 minutes and 10 minutes. Active
+  performances and device writes finish safely.
+
+  - Includes the unpublished 0.13.0 account applications, account switching and
+  offline-license reliability improvements.
 
 
   FIXED
 
-  - Editing and device output now share authorization checks in both the editor
-  and the Electron main process.
+  - Known update requirements survive cancellation, network failure and account
+  sign-out. The target release is checked again before installation.
