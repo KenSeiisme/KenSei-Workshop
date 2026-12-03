@@ -374,5 +374,13 @@
   "m_22155d6c8110": {
     "en": "Send a video with optional subtitles, one audio file, or one SRT or VTT file.",
     "zh-Hant": "請傳送影片與可選字幕、一份音訊檔，或一份 SRT／VTT 字幕檔。"
+  },
+  "m_628706955efc": {
+    "en": "Video sources exceed the file, duration or combined budget.",
+    "zh-Hant": "影片素材超過檔案大小、時長或合計容量限制。"
+  },
+  "m_60bfdc826fff": {
+    "en": "Audio sources exceed the file or duration budget.",
+    "zh-Hant": "音訊素材超過檔案容量或時長限制。"
   }
 }

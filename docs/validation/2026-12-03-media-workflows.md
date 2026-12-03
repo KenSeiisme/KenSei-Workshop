@@ -7,7 +7,7 @@ Video speed/fades, interval-based voice ducking, Audio Mix editing, windowed sub
 ## Local evidence
 
 - Build: 136 localized pages; structure: 122 public URLs. Format and bilingual-message coverage pass.
-- All 49 unit suites and 28 isolated database suites pass. New cases cover rate/cue mappings, fades, ducking, media whitelists, source budgets, oversize preservation, private draft RLS and atomic expected-version updates.
+- All 49 unit suites and 28 isolated database suites pass. After merging the independent Studio authorization update, its additional database suite also passes (29 total). New cases cover rate/cue mappings, fades, ducking, media whitelists, source budgets, oversize preservation, private draft RLS and atomic expected-version updates.
 - Chromium (installed Edge) and Firefox export a real 60 fps WebM. Independent decoding checks a three-second result, black pixels at the cut and approximately 880 Hz from a 440 Hz source at 2× speed. Source captions are retimed with speed.
 - Actual WAV output verifies approximately −12 dB Music attenuation while Voice remains audible. Preview region looping, keyboard playhead, split/duplicate undo/redo and restored source mappings pass.
 - Real in-memory Audio → Video and SRT-only → Video transfers pass. Audio is not auto-inserted; captions create a separate track. Request monitoring finds no media uploads.
@@ -35,4 +35,4 @@ pnpm test:unit
 pnpm test:database
 ```
 
-Preview CI, deployed-resource checks and production task results are recorded during release.
+Preview deployment `dpl_7hWvDp7tmE6TtpmWyDTzdEzrynoY` for integrated candidate `14ff6b3` is READY. Authenticated fetches of English/Traditional Chinese pages and the new media/project/handoff modules return HTTP 200 with the expected content. PR [#3](https://github.com/KenSeiisme/KenSei-Workshop/pull/3) tracks the final release checks and production confirmation.
