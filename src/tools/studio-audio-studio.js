@@ -519,58 +519,72 @@ export async function init() {
       if (files.length > 10 || files.reduce((n, f) => n + f.size, 0) > 50000000)
         throw Error("Choose up to ten files totaling 50 MB.");
       const token = ++generation,
-        next = [],
-        ctx = await audioContext();
-      let seconds = 0,
-        bytes = 0;
-      for (const f of files) {
-        await durationCheck(f, seconds);
-        const b = await ctx.decodeAudioData(await f.arrayBuffer());
-        seconds += b.duration;
-        bytes += b.length * b.numberOfChannels * 4;
-        if (
-          b.numberOfChannels < 1 ||
-          b.numberOfChannels > 2 ||
-          seconds > 300.05 ||
-          bytes > 128000000
-        )
-          throw Error(
-            "Combined audio exceeds five minutes, stereo or the 128 MB PCM limit.",
-          );
-        next.push(b);
+        next = [];
+      input.dataset.loading = String(token);
+      for (const control of mapping.querySelectorAll("input,select,button"))
+        control.disabled = true;
+      uiText(state, uiMsg("Reading audio sources…"));
+      try {
+        const ctx = await audioContext();
+        let seconds = 0,
+          bytes = 0;
+        for (const f of files) {
+          await durationCheck(f, seconds);
+          if (token !== generation) return;
+          const b = await ctx.decodeAudioData(await f.arrayBuffer());
+          if (token !== generation) return;
+          seconds += b.duration;
+          bytes += b.length * b.numberOfChannels * 4;
+          if (
+            b.numberOfChannels < 1 ||
+            b.numberOfChannels > 2 ||
+            seconds > 300.05 ||
+            bytes > 128000000
+          )
+            throw Error(
+              "Combined audio exceeds five minutes, stereo or the 128 MB PCM limit.",
+            );
+          next.push(b);
+        }
+        if (token !== generation) return;
+        raw = files;
+        buffers = next;
+        sources = next;
+        slotFiles = files;
+        if (!pendingRecipe) savedSlots = [];
+        baseline = null;
+        while (history.canUndo) history.trim();
+        while (history.canRedo) history.trim();
+        if (pendingRecipe) {
+          mappingReady = false;
+          drawMapping();
+        } else {
+          tracks = files.map(defaultTrack);
+          clips = next.map((b, i) => ({
+            slot: i,
+            track: i,
+            at: 0,
+            start: 0,
+            end: b.duration,
+            fadeIn: 0,
+            fadeOut: 0,
+          }));
+          selected = 0;
+          mappingReady = true;
+        }
+        draw();
+        stale();
+        uiText(
+          state,
+          uiMsg("Audio sources ready. Arrange and preview when ready."),
+        );
+      } finally {
+        if (input.dataset.loading === String(token)) {
+          delete input.dataset.loading;
+          for (const control of mapping.querySelectorAll("input,select,button"))
+            control.disabled = false;
+        }
       }
-      if (token !== generation) return;
-      raw = files;
-      buffers = next;
-      sources = next;
-      slotFiles = files;
-      savedSlots = [];
-      baseline = null;
-      while (history.canUndo) history.trim();
-      while (history.canRedo) history.trim();
-      if (pendingRecipe) {
-        mappingReady = false;
-        drawMapping();
-      } else {
-        tracks = files.map(defaultTrack);
-        clips = next.map((b, i) => ({
-          slot: i,
-          track: i,
-          at: 0,
-          start: 0,
-          end: b.duration,
-          fadeIn: 0,
-          fadeOut: 0,
-        }));
-        selected = 0;
-        mappingReady = true;
-      }
-      draw();
-      stale();
-      uiText(
-        state,
-        uiMsg("Audio sources ready. Arrange and preview when ready."),
-      );
     } catch (e) {
       uiText(state, uiMsg(e.message));
     }
@@ -1018,6 +1032,7 @@ export async function init() {
     });
     mapping.append(
       action("Confirm audio source mapping", () => {
+        if (input.dataset.loading) return;
         const next = selectors.map((n) => buffers[+n.value]);
         if (next.some((x) => !x))
           throw Error("Choose a file for every source slot.");
@@ -1060,6 +1075,10 @@ export async function init() {
   );
   const oldPrepare = prepare.onclick;
   prepare.onclick = () => {
+    if (input.dataset.loading) {
+      uiText(state, uiMsg("Reading audio sources…"));
+      return;
+    }
     if (!mappingReady) {
       uiText(state, uiMsg("Confirm audio source mapping before rendering."));
       return;
@@ -1102,7 +1121,7 @@ export async function init() {
       duck,
     }),
     hasContent: () => clips.length > 0,
-    isBusy: () => prepare.disabled,
+    isBusy: () => prepare.disabled || !!input.dataset.loading,
     apply: async (value) => {
       generation++;
       stop();

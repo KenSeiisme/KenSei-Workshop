@@ -449,10 +449,42 @@ function tone(name, hz, seconds = 3) {
         .getByRole("button", { name: "Open project", exact: true })
         .click();
       assert.equal(await p.locator(".mix-clip").count(), 4);
+      await p.evaluate(() => {
+        const proto = (window.AudioContext || window.webkitAudioContext)
+            .prototype,
+          decode = proto.decodeAudioData;
+        proto.decodeAudioData = function (...args) {
+          proto.decodeAudioData = decode;
+          const result = decode.apply(this, args);
+          return new Promise((resolve, reject) => {
+            window.__releaseAudioDecode = () => result.then(resolve, reject);
+          });
+        };
+      });
       await p.setInputFiles("#mix-files", [
         tone("music.wav", 330),
         tone("voice.wav", 1200, 1),
       ]);
+      await p.waitForFunction(() => !!window.__releaseAudioDecode);
+      assert.equal(
+        await p
+          .getByRole("button", {
+            name: "Confirm audio source mapping",
+            exact: true,
+          })
+          .isDisabled(),
+        true,
+      );
+      await p.getByRole("button", { name: "Preview mix", exact: true }).click();
+      assert.match(
+        await p.locator("#mix-status").textContent(),
+        /Reading audio sources/,
+      );
+      await p.evaluate(() => __releaseAudioDecode());
+      await p
+        .locator("#mix-status")
+        .filter({ hasText: "Audio sources ready." })
+        .waitFor();
       await p
         .getByRole("button", {
           name: "Confirm audio source mapping",

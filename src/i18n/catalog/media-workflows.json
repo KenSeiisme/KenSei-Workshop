@@ -382,5 +382,9 @@
   "m_60bfdc826fff": {
     "en": "Audio sources exceed the file or duration budget.",
     "zh-Hant": "音訊素材超過檔案容量或時長限制。"
+  },
+  "m_cd518abc45c7": {
+    "en": "Reading audio sources…",
+    "zh-Hant": "正在讀取音訊素材…"
   }
 }

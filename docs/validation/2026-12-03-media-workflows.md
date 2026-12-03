@@ -36,3 +36,7 @@ pnpm test:database
 ```
 
 Preview deployment `dpl_7hWvDp7tmE6TtpmWyDTzdEzrynoY` for integrated candidate `14ff6b3` is READY. Authenticated fetches of English/Traditional Chinese pages and the new media/project/handoff modules return HTTP 200 with the expected content. PR [#3](https://github.com/KenSeiisme/KenSei-Workshop/pull/3) tracks the final release checks and production confirmation.
+
+## Deployed recovery follow-up
+
+The first production walk-through caught an import timing issue after reopening an Audio project: its old mapping button could be pressed before newly selected files had finished decoding. The previous layout survived, but the attempted render reported an unconfirmed mapping. The follow-up disables mapping controls during decoding, guards preview/project actions, retains expected slot metadata until replacement is confirmed, and stops stale import loops between files. A deliberately held decoder now verifies this boundary before releasing the source read and completing the render. The production test also waits for the explicit source-ready state before confirming.
