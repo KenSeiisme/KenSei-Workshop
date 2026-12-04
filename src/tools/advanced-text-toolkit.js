@@ -24,7 +24,7 @@ export function init() {
     left: input.scrollLeft,
   });
   const history = textHistory(read());
-  // 工具鈕取得焦點前保存選區；某些 Chromium 平台會在 mousedown 時清空它。
+  // 工具鈕取得焦點前保存選區，避免原生指標操作改變它。
   toolbar.addEventListener(
     "pointerdown",
     (event) => {
@@ -60,8 +60,11 @@ export function init() {
     note.setAttribute("role", error ? "alert" : "status");
     uiText(note, value);
   }
-  function paint(snapshot, notify = true) {
+  function paint(snapshot, notify = true, focusEditor = false) {
     restoring = true;
+    // 回到同一編輯框再還原選區，避免 Chromium 延後清除失焦選區。
+    if (focusEditor || toolbar.contains(document.activeElement))
+      input.focus({ preventScroll: true });
     input.value = snapshot.text;
     input.setSelectionRange(snapshot.start, snapshot.end, snapshot.direction);
     input.scrollTop = snapshot.top;
@@ -90,10 +93,10 @@ export function init() {
         end: Math.min(old.end, text.length),
       };
       if (history.change(next)) {
-        paint(next);
+        paint(next, true, true);
         message(uiMsg("{0} applied.", [label]));
       } else {
-        paint(next, false);
+        paint(next, false, true);
         message(uiMsg("No text changed."));
       }
       return true;
@@ -127,7 +130,7 @@ export function init() {
     history.capture(actionState());
     const snapshot = history[kind]();
     if (snapshot) {
-      paint(snapshot);
+      paint(snapshot, true, true);
       showReplace(false);
       message(uiMsg(kind === "undo" ? "Edit undone." : "Edit redone."));
     }
@@ -146,7 +149,7 @@ export function init() {
       left: 0,
     };
     if (history.change(next)) {
-      paint(next);
+      paint(next, true, true);
       showReplace(false);
       message(uiMsg("Text cleared. Undo is available."));
     } else message(uiMsg("No text changed."));

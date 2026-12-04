@@ -245,6 +245,7 @@ const artifacts = path.resolve(
 
     await baseline("word\n".repeat(180));
     await p.locator("#text-input").evaluate((n) => {
+      n.focus({ preventScroll: true });
       n.setSelectionRange(110, 130, "backward");
       n.scrollTop = 200;
       window.__editor = n;
@@ -271,6 +272,10 @@ const artifacts = path.resolve(
         n.scrollTop,
       ]);
     assert.deepEqual(positions.slice(0, 4), [true, 110, 130, "backward"]);
+    assert.equal(
+      await p.evaluate(() => document.activeElement.id),
+      "text-input",
+    );
     assert.ok(Math.abs(positions[4] - before) < 2, JSON.stringify(positions));
     await p.locator('[data-transform="upper"]').evaluate((button) => {
       button.addEventListener(
@@ -307,6 +312,28 @@ const artifacts = path.resolve(
     await p.click("#text-undo");
     assert.equal(await value(), "word\n".repeat(180));
     await p.evaluate(() => KenseiI18n.setLocale("en"));
+    await baseline("b\nb\na");
+    await p.locator("#text-input").evaluate((n) => {
+      n.focus({ preventScroll: true });
+      n.setSelectionRange(1, 5, "backward");
+    });
+    await line("unique");
+    assert.deepEqual(
+      await p
+        .locator("#text-input")
+        .evaluate((n) => [n.value, n.selectionStart, n.selectionEnd]),
+      ["b\na", 1, 3],
+    );
+    await p.click("#text-replace-toggle");
+    await p.fill("#text-find", "b");
+    await p.fill("#text-replace", "cat");
+    await p.click("#text-replace-all");
+    assert.deepEqual(
+      await p
+        .locator("#text-input")
+        .evaluate((n) => [n.value, n.selectionStart, n.selectionEnd]),
+      ["cat\na", 1, 3],
+    );
     await baseline("Hello 中文 😀\nDownload this.");
     await p.click('[data-transform="upper"]');
     assert.equal(
