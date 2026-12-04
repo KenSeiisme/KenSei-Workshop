@@ -152,8 +152,16 @@ const engine = `export default class Engine {
     blocked = true;
     await open();
     await page.click("#network-start");
+    await page.waitForFunction(
+      () =>
+        document.querySelector(".tool-feedback").dataset.state === "working",
+    );
     await page.clock.fastForward(15001);
     assert.match(await status(), /measurement workspace could not open/);
+    assert.equal(
+      await page.locator(".tool-feedback").getAttribute("data-state"),
+      "error",
+    );
     assert.equal(
       await page.locator("#network-startup-help").getAttribute("data-stage"),
       "frame",

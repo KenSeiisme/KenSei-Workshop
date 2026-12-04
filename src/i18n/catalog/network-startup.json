@@ -1,8 +1,4 @@
 {
-  "m_d80b6c426e6e": {
-    "en": "Opening the measurement workspace…",
-    "zh-Hant": "正在開啟測速工作區…"
-  },
   "m_a374a03879ed": {
     "en": "Loading the test engine…",
     "zh-Hant": "正在載入測速引擎…"
@@ -22,5 +18,9 @@
   "m_215662cd16f9": {
     "en": "Reload engine",
     "zh-Hant": "重新載入引擎"
+  },
+  "m_c92951923a1a": {
+    "en": "Loading the measurement workspace…",
+    "zh-Hant": "正在載入測速工作區…"
   }
 }

@@ -667,7 +667,7 @@ $("#network-start").onclick = () => {
     $("#network-" + id).disabled = true;
   $("#network-result").hidden = true;
   uiText($("#network-reason"), "");
-  uiText($("#network-status"), uiMsg("Opening the measurement workspace…"));
+  uiText($("#network-status"), uiMsg("Loading the measurement workspace…"));
   $("#network-progress").value = 0;
   $("#network-start").disabled = true;
   $("#network-cancel").disabled = false;
