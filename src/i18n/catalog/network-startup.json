@@ -1,0 +1,26 @@
+{
+  "m_d80b6c426e6e": {
+    "en": "Opening the measurement workspace…",
+    "zh-Hant": "正在開啟測速工作區…"
+  },
+  "m_a374a03879ed": {
+    "en": "Loading the test engine…",
+    "zh-Hant": "正在載入測速引擎…"
+  },
+  "m_811175e13abe": {
+    "en": "The measurement workspace could not open. Reload the engine and try again.",
+    "zh-Hant": "無法開啟測速工作區。請重新載入引擎後再試。"
+  },
+  "m_38d7358ca70c": {
+    "en": "The test engine could not load or start. Reload the engine and try again.",
+    "zh-Hant": "無法載入或啟動測速引擎。請重新載入引擎後再試。"
+  },
+  "m_1e94e3181503": {
+    "en": "If a private window works, try Ctrl/⌘ + Shift + R here. If this still fails, check this site's Brave Shields or browser extensions.",
+    "zh-Hant": "若私人視窗正常，請先在此頁按 Ctrl/⌘ + Shift + R 強制重新載入。若仍無法啟動，請檢查本站的 Brave Shields 或瀏覽器擴充套件。"
+  },
+  "m_215662cd16f9": {
+    "en": "Reload engine",
+    "zh-Hant": "重新載入引擎"
+  }
+}

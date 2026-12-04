@@ -37,6 +37,15 @@
     <p id="network-status" class="muted small" role="status" aria-live="polite">
       Ready. No test traffic until you start.
     </p>
+    <div id="network-startup-help" class="notice-box" hidden>
+      <p>
+        If a private window works, try Ctrl/⌘ + Shift + R here. If this still
+        fails, check this site's Brave Shields or browser extensions.
+      </p>
+      <button id="network-retry-engine" class="button secondary">
+        ${svg_sync}<span>Reload engine</span>
+      </button>
+    </div>
     <progress
       id="network-progress"
       max="100"

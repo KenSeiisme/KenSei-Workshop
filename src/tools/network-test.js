@@ -25,6 +25,7 @@ let frame = null,
   run = null,
   timeout = null,
   startupTimeout = null,
+  startupStage = "frame",
   ticker = null,
   running = false,
   last = null,
@@ -635,12 +636,28 @@ function stop(message) {
   if (message) uiText($("#network-status"), uiFrom(message));
   showHistory();
 }
+function startupFailed(stage) {
+  stop(
+    stage === "frame"
+      ? uiMsg(
+          "The measurement workspace could not open. Reload the engine and try again.",
+        )
+      : uiMsg(
+          "The test engine could not load or start. Reload the engine and try again.",
+        ),
+  );
+  const help = $("#network-startup-help");
+  help.hidden = false;
+  help.dataset.stage = stage;
+}
 $("#network-start").onclick = () => {
   if (running) return;
   running = true;
   gaugeMaximum = 100;
   last = null;
   phase = "loading";
+  startupStage = "frame";
+  $("#network-startup-help").hidden = true;
   current = {};
   connection = {};
   showIP = false;
@@ -650,10 +667,7 @@ $("#network-start").onclick = () => {
     $("#network-" + id).disabled = true;
   $("#network-result").hidden = true;
   uiText($("#network-reason"), "");
-  uiText(
-    $("#network-status"),
-    uiMsg("Loading engine and optional connection information…"),
-  );
+  uiText($("#network-status"), uiMsg("Opening the measurement workspace…"));
   $("#network-progress").value = 0;
   $("#network-start").disabled = true;
   $("#network-cancel").disabled = false;
@@ -670,26 +684,20 @@ $("#network-start").onclick = () => {
   frame = document.createElement("iframe");
   frame.hidden = true;
   uiAttr(frame, "title", uiMsg("Isolated network measurement"));
-  frame.src = "/tool-scripts/network-runner.html#" + run;
+  // 每次手動啟動都重新讀取框架權限，避開升級前的快取文件／重新導向。
+  frame.src =
+    "/tool-scripts/network-runner.html?v=2&attempt=" + run + "#" + run;
   const startupRun = run;
   startupTimeout = setTimeout(() => {
-    if (running && run === startupRun)
-      stop(
-        uiMsg(
-          "The test engine could not load. Check your connection or browser settings, then retry.",
-        ),
-      );
+    if (running && run === startupRun) startupFailed(startupStage);
   }, 15000);
+  frame.addEventListener("error", () => {
+    if (running && run === startupRun) startupFailed(startupStage);
+  });
   document.body.append(frame);
   showHistory();
-  timeout = setTimeout(
-    () =>
-      stop(
-        "Stopped after 120 seconds. No incomplete result was saved. Retry manually when ready.",
-      ),
-    120000,
-  );
 };
+$("#network-retry-engine").onclick = () => $("#network-start").click();
 window.addEventListener("message", (event) => {
   const d = event.data;
   if (
@@ -700,11 +708,14 @@ window.addEventListener("message", (event) => {
     d.id !== run
   )
     return;
-  if (d.type === "ready")
+  if (d.type === "ready") {
+    startupStage = "engine";
+    uiText($("#network-status"), uiMsg("Loading the test engine…"));
     frame.contentWindow.postMessage(
       { id: run, type: "start" },
       location.origin,
     );
+  }
   if (d.type === "connection") {
     connection = d.connection || {};
     paintConnection();
@@ -712,6 +723,16 @@ window.addEventListener("message", (event) => {
   if (d.type === "metrics") paint(d);
   if (d.type === "phase") {
     clearTimeout(startupTimeout);
+    if (phase === "loading") {
+      began = performance.now();
+      timeout = setTimeout(
+        () =>
+          stop(
+            "Stopped after 120 seconds. No incomplete result was saved. Retry manually when ready.",
+          ),
+        120000,
+      );
+    }
     phase = d.phase;
     uiText(
       $("#network-status"),
@@ -734,6 +755,10 @@ window.addEventListener("message", (event) => {
       ]),
     );
   if (d.type === "error") {
+    if (d.code === "startup_failed") {
+      startupFailed("engine");
+      return;
+    }
     if (d.metrics) paint(d);
     stop(d.message);
   }

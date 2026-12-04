@@ -12,7 +12,9 @@ const engine = `export default class Engine {
 
 (async () => {
   const browser = await chromium.launch({
-    channel: process.env.BROWSER_CHANNEL || "msedge",
+    ...(process.env.BROWSER_EXECUTABLE_PATH
+      ? { executablePath: process.env.BROWSER_EXECUTABLE_PATH }
+      : { channel: process.env.BROWSER_CHANNEL || "msedge" }),
     headless: true,
   });
   const context = await browser.newContext();
@@ -23,7 +25,9 @@ const engine = `export default class Engine {
   let blocked = false,
     pending = false,
     failed = false,
-    release;
+    release,
+    metaPending = false,
+    releaseMeta;
   const pass = (message) => {
     checks.push(message);
     console.log("PASS " + message);
@@ -35,7 +39,7 @@ const engine = `export default class Engine {
     }),
   );
   await context.route(
-    /\/tool-scripts\/network-runner(?:\.html)?\/?(?:#.*)?$/,
+    /\/tool-scripts\/network-runner(?:\.html)?\/?(?:\?[^#]*)?(?:#.*)?$/,
     async (r) => {
       const response = await r.fetch();
       await r.fulfill({
@@ -63,15 +67,23 @@ const engine = `export default class Engine {
       /* A cancelled iframe may already have closed its request. */
     }
   });
-  await context.route("https://speed.cloudflare.com/**", (r) => {
+  await context.route("https://speed.cloudflare.com/**", async (r) => {
     requests.push(new URL(r.request().url()).pathname);
-    return r.fulfill({
-      contentType: "application/json",
-      body: "{}",
-      headers: {
-        "access-control-allow-origin": "*",
-      },
-    });
+    if (metaPending)
+      await new Promise((resolve) => {
+        releaseMeta = resolve;
+      });
+    try {
+      await r.fulfill({
+        contentType: "application/json",
+        body: "{}",
+        headers: {
+          "access-control-allow-origin": "*",
+        },
+      });
+    } catch {
+      /* An aborted optional lookup has no effect on the test. */
+    }
   });
   page.on("pageerror", (e) => errors.push(e.message));
   await page.clock.install();
@@ -88,6 +100,7 @@ const engine = `export default class Engine {
     );
     assert.equal(runner.status(), 200);
     assert.equal(runner.headers()["x-frame-options"], "SAMEORIGIN");
+    assert.match(runner.headers()["cache-control"], /no-store/);
     pass(
       "production security headers protect pages and allow only the same-origin measurement runner",
     );
@@ -95,6 +108,9 @@ const engine = `export default class Engine {
     await open();
     assert.deepEqual(requests, []);
     await page.click("#network-start");
+    const firstRunner = await page.locator("iframe").getAttribute("src");
+    assert.equal(new URL(firstRunner, base).searchParams.get("v"), "2");
+    assert.ok(new URL(firstRunner, base).searchParams.get("attempt"));
     await page.waitForFunction(() =>
       document
         .querySelector("#network-status")
@@ -110,21 +126,93 @@ const engine = `export default class Engine {
       "Start launches the isolated engine, phase clears startup timeout and Cancel enables retry without saving",
     );
 
+    metaPending = true;
+    await open();
+    await page.click("#network-start");
+    await page.waitForFunction(() =>
+      document
+        .querySelector("#network-status")
+        .textContent.includes("Measuring idle latency"),
+    );
+    assert.equal(
+      typeof releaseMeta,
+      "function",
+      "optional metadata is still pending at measurement startup",
+    );
+    await page.clock.fastForward(6000);
+    assert.match(await status(), /Measuring idle latency/);
+    await page.click("#network-cancel");
+    metaPending = false;
+    releaseMeta();
+    releaseMeta = null;
+    pass(
+      "an optional metadata lookup cannot delay measurement or its cancellation",
+    );
+
     blocked = true;
     await open();
     await page.click("#network-start");
     await page.clock.fastForward(15001);
-    assert.match(await status(), /test engine could not load/);
+    assert.match(await status(), /measurement workspace could not open/);
+    assert.equal(
+      await page.locator("#network-startup-help").getAttribute("data-stage"),
+      "frame",
+    );
+    assert.equal(await page.locator("#network-retry-engine").isVisible(), true);
     assert.doesNotMatch(await page.textContent("#network-phase"), /loading/i);
     assert.equal(await page.locator("#network-start").isEnabled(), true);
     assert.equal(await page.locator("#network-cancel").isDisabled(), true);
     await page.evaluate(() => KenseiI18n.setLocale("zh-Hant"));
-    assert.match(await status(), /無法載入測速引擎/);
+    assert.match(await status(), /無法開啟測速工作區/);
+    assert.match(await page.textContent("#network-startup-help"), /私人視窗/);
+    assert.match(
+      await page.textContent("#network-retry-engine"),
+      /重新載入引擎/,
+    );
     pass(
-      "blocked frames stop loading after 15 seconds with a bilingual actionable error",
+      "blocked frames stop after 15 seconds with stage-specific bilingual recovery guidance",
     );
 
     blocked = false;
+    await page.evaluate(() => KenseiI18n.setLocale("en"));
+    await page.click("#network-retry-engine");
+    await page.waitForFunction(() =>
+      document
+        .querySelector("#network-status")
+        .textContent.includes("Measuring idle latency"),
+    );
+    const nextRunner = await page.locator("iframe").getAttribute("src");
+    assert.notEqual(nextRunner, firstRunner);
+    assert.equal(await page.locator("#network-startup-help").isHidden(), true);
+    await page.click("#network-cancel");
+    pass(
+      "Reload engine starts a fresh uncached runner and hides the previous failure",
+    );
+
+    pending = true;
+    await open();
+    await page.click("#network-start");
+    for (let i = 0; !release && i < 100; i++)
+      await new Promise((resolve) => setTimeout(resolve, 20));
+    assert.ok(release);
+    await page.clock.fastForward(14000);
+    assert.match(await status(), /Loading the test engine/);
+    pending = false;
+    release();
+    release = null;
+    await page.waitForFunction(() =>
+      document
+        .querySelector("#network-status")
+        .textContent.includes("Measuring idle latency"),
+    );
+    await page.clock.fastForward(119000);
+    assert.match(await status(), /Measuring idle latency/);
+    await page.clock.fastForward(1001);
+    assert.match(await status(), /120 seconds/);
+    pass(
+      "slow startup does not consume the independent 120-second measurement deadline",
+    );
+
     pending = true;
     await open();
     await page.click("#network-start");
@@ -138,7 +226,7 @@ const engine = `export default class Engine {
     await page.clock.fastForward(200);
     pending = false;
     release();
-    await page.click("#network-start");
+    await page.click("#network-retry-engine");
     await page.waitForFunction(() =>
       document
         .querySelector("#network-status")
@@ -156,7 +244,22 @@ const engine = `export default class Engine {
     await page.waitForFunction(
       () => !document.querySelector("#network-start").disabled,
     );
-    assert.match(await status(), /Could not start this test/);
+    assert.match(await status(), /test engine could not load or start/);
+    assert.equal(
+      await page.locator("#network-startup-help").getAttribute("data-stage"),
+      "engine",
+    );
+    assert.equal(await page.locator("#network-retry-engine").isVisible(), true);
+    await page.setViewportSize({ width: 320, height: 640 });
+    assert.equal(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth > innerWidth + 1,
+      ),
+      false,
+    );
+    assert.ok(
+      (await page.locator("#network-retry-engine").boundingBox()).height >= 44,
+    );
     assert.equal(
       requests.every((p) => p === "/meta"),
       true,
@@ -172,6 +275,7 @@ const engine = `export default class Engine {
     );
   } finally {
     release?.();
+    releaseMeta?.();
     await context.close();
     await browser.close();
   }

@@ -176,12 +176,10 @@ window.addEventListener("message", async (event) => {
   }
   if (event.data.type !== "start" || started) return;
   started = true;
-  startTime = performance.now();
-  startEpoch = Date.now();
+  // 可選連線資訊不阻塞引擎載入或量測；取消仍會中止查詢。
+  void readConnection();
   try {
     const { default: SpeedTest } = await import("/vendor/speedtest.js");
-    if (stopped) return;
-    await readConnection();
     if (stopped) return;
     engine = new SpeedTest({
       autoStart: false,
@@ -234,11 +232,14 @@ window.addEventListener("message", async (event) => {
           ...details,
         });
     };
+    startTime = performance.now();
+    startEpoch = Date.now();
     engine.play();
   } catch (e) {
     if (!stopped) {
       stop();
       emit("error", {
+        code: "startup_failed",
         message:
           "Could not start this test. Check your connection and retry. " +
           e.message,
