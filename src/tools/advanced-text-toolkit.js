@@ -13,7 +13,8 @@ export function init() {
     replacePanel = document.querySelector("#text-replace-panel"),
     toggle = document.querySelector("#text-replace-toggle");
   let restoring = false,
-    composing = false;
+    composing = false,
+    actionSelection = null;
   const read = () => ({
     text: input.value,
     start: input.selectionStart,
@@ -23,6 +24,33 @@ export function init() {
     left: input.scrollLeft,
   });
   const history = textHistory(read());
+  // 工具鈕取得焦點前保存選區；某些 Chromium 平台會在 mousedown 時清空它。
+  toolbar.addEventListener(
+    "pointerdown",
+    (event) => {
+      if (
+        event.button === 0 &&
+        (!actionSelection ||
+          document.activeElement === input ||
+          actionSelection.text !== input.value)
+      )
+        actionSelection = read();
+    },
+    true,
+  );
+  const actionState = () => {
+    const current = read(),
+      saved = actionSelection;
+    actionSelection = null;
+    return saved?.text === current.text ? saved : current;
+  };
+  input.addEventListener("focus", () => {
+    actionSelection = null;
+  });
+  input.addEventListener("keydown", (event) => {
+    if (event.key === "Tab") actionSelection = read();
+  });
+
   const buttons = () => {
     undo.disabled = !history.canUndo;
     redo.disabled = !history.canRedo;
@@ -44,16 +72,17 @@ export function init() {
   }
   const baseline = () => {
     composing = false;
+    actionSelection = null;
     history.reset(read());
     buttons();
     uiText(note, "");
   };
   function edit(mode, label, pairs) {
     if (composing) return false;
-    history.capture(read());
+    const old = actionState();
+    history.capture(old);
     try {
-      const text = transformText(input.value, mode, pairs),
-        old = read();
+      const text = transformText(input.value, mode, pairs);
       const next = {
         ...old,
         text,
@@ -63,9 +92,13 @@ export function init() {
       if (history.change(next)) {
         paint(next);
         message(uiMsg("{0} applied.", [label]));
-      } else message(uiMsg("No text changed."));
+      } else {
+        paint(next, false);
+        message(uiMsg("No text changed."));
+      }
       return true;
     } catch (error) {
+      paint(old, false);
       message(uiError(error), true);
       return false;
     }
@@ -91,7 +124,7 @@ export function init() {
   });
   function move(kind) {
     if (composing) return;
-    history.capture(read());
+    history.capture(actionState());
     const snapshot = history[kind]();
     if (snapshot) {
       paint(snapshot);
@@ -103,7 +136,7 @@ export function init() {
   redo.onclick = () => move("redo");
   document.querySelector("#text-clear").onclick = () => {
     if (composing) return;
-    history.capture(read());
+    history.capture(actionState());
     const next = {
       text: "",
       start: 0,

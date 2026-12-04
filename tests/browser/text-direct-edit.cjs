@@ -250,6 +250,16 @@ const artifacts = path.resolve(
       window.__editor = n;
     });
     const before = await p.locator("#text-input").evaluate((n) => n.scrollTop);
+    await p.locator('[data-transform="upper"]').evaluate((button) => {
+      button.addEventListener(
+        "mousedown",
+        () =>
+          document
+            .querySelector("#text-input")
+            .setSelectionRange(0, 0, "forward"),
+        { once: true },
+      );
+    });
     await p.click('[data-transform="upper"]');
     const positions = await p
       .locator("#text-input")
@@ -262,6 +272,27 @@ const artifacts = path.resolve(
       ]);
     assert.deepEqual(positions.slice(0, 4), [true, 110, 130, "backward"]);
     assert.ok(Math.abs(positions[4] - before) < 2, JSON.stringify(positions));
+    await p.locator('[data-transform="upper"]').evaluate((button) => {
+      button.addEventListener(
+        "mousedown",
+        () =>
+          document
+            .querySelector("#text-input")
+            .setSelectionRange(0, 0, "forward"),
+        { once: true },
+      );
+    });
+    await p.click('[data-transform="upper"]');
+    assert.deepEqual(
+      await p
+        .locator("#text-input")
+        .evaluate((n) => [
+          n.selectionStart,
+          n.selectionEnd,
+          n.selectionDirection,
+        ]),
+      [110, 130, "backward"],
+    );
     await p.evaluate(() => KenseiI18n.setLocale("zh-Hant"));
     assert.match(
       await p.locator("#text-input").getAttribute("placeholder"),

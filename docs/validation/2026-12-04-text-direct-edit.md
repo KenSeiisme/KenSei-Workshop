@@ -22,6 +22,8 @@ The existing 100,000 UTF-16-unit textarea limit is retained; the visible charact
 
 All 50 unit suites, format, bilingual coverage and clean structure checks pass. The learning-tool, bilingual and local-recovery browser regressions pass. The optional whole-site verify suite passes its updated Text section, then stops at an older Image Studio assertion that assumes one toast and the previous invalid-dimensions wording; that unrelated expectation is retained rather than changing Image behavior in this task.
 
+A Linux Chromium CI run exposed selection loss when a toolbar button takes focus. Commands now capture the source selection before pointer focus changes (and before keyboard Tab traversal). The focused regression explicitly clears the browser selection during mousedown to verify the retained selection/scroll snapshot is used.
+
 ## Reproduction and release
 
 ```text
