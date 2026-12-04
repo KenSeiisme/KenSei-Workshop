@@ -49,7 +49,7 @@ HELP = {
     ),
     "text-toolkit": (
         "Count, transform, undo, copy and download plain text.",
-        "Save draft manually to keep a named version in Workspace. Examples replace text only with your confirmation.",
+        "Transformations edit the whole document immediately. Undo or redo changes; save a named draft manually to Workspace.",
         "Remember on this device is optional and separate from saving a Workspace draft.",
     ),
     "markdown-studio": (

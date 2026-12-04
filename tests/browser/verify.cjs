@@ -230,28 +230,16 @@ function pass(name) {
     }
     pass("Project category count and single link per card");
     await page.goto(base + "/tools/text-toolkit/");
-    await page
-      .getByRole("button", { name: "Apply changes", exact: true })
-      .waitFor();
+    await page.waitForSelector('[data-ready="true"]');
     await page
       .locator("#text-input")
       .fill("  Hello   world  \n\n\n Next line  ");
     await page.locator('[data-transform="clean"]').click();
     assert.equal(
-      await page.inputValue("#text-input"),
-      "  Hello   world  \n\n\n Next line  ",
-    );
-    await page
-      .getByRole("button", { name: "Apply changes", exact: true })
-      .click();
-    assert.equal(
       await page.locator("#text-input").inputValue(),
       "Hello world\n\nNext line",
     );
     await page.locator('[data-transform="upper"]').click();
-    await page
-      .getByRole("button", { name: "Apply changes", exact: true })
-      .click();
     assert.equal(
       await page.locator("#text-input").inputValue(),
       "HELLO WORLD\n\nNEXT LINE",

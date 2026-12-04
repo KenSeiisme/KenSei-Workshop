@@ -933,8 +933,7 @@
   function initText() {
     const input = $("#text-input");
     if (!input) return;
-    let previous = null,
-      draftId = null,
+    let draftId = null,
       savedAt = null,
       dirty = false,
       editRevision = 0,
@@ -967,51 +966,6 @@
       setDirty();
     });
     $("#draft-name").addEventListener("input", setDirty);
-    $$("[data-transform]").forEach((b) =>
-      b.addEventListener("click", () => {
-        previous = input.value;
-        switch (b.dataset.transform) {
-          case "upper":
-            input.value = input.value.toUpperCase();
-            break;
-          case "lower":
-            input.value = input.value.toLowerCase();
-            break;
-          case "title":
-            input.value = input.value
-              .toLowerCase()
-              .replace(/(^|[^\p{L}\p{N}])\p{L}/gu, (c) => c.toUpperCase());
-            break;
-          case "clean":
-            input.value = input.value
-              .split("\n")
-              .map((l) => l.replace(/[\t ]+/g, " ").trim())
-              .join("\n")
-              .replace(/\n{3,}/g, "\n\n")
-              .trim();
-            break;
-        }
-        $("#text-undo").disabled = false;
-        stats();
-        setDirty();
-      }),
-    );
-    $("#text-undo").addEventListener("click", () => {
-      if (previous !== null) {
-        input.value = previous;
-        previous = null;
-        $("#text-undo").disabled = true;
-        stats();
-        setDirty();
-      }
-    });
-    $("#text-clear").addEventListener("click", () => {
-      previous = input.value;
-      input.value = "";
-      $("#text-undo").disabled = false;
-      stats();
-      setDirty();
-    });
     $("#text-copy").addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(input.value);
@@ -1116,6 +1070,7 @@
           (x.data.tool || "text-toolkit") === "text-toolkit",
       );
       if (item) {
+        const replaced = draftId !== item.id || input.value !== item.data.text;
         draftId = item.id;
         savedAt = item.updated_at;
         input.value = item.data.text;
@@ -1125,6 +1080,7 @@
           uiMsg("Saved draft loaded. Changes need to be saved."),
         );
         stats();
+        if (replaced) window.dispatchEvent(new Event("text-document-loaded"));
       }
     };
     loadDraft();

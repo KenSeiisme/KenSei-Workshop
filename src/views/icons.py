@@ -1,6 +1,9 @@
 """Shared line icons for static templates and runtime controls."""
 
 ICONS = {
+    "text_replace": '<circle cx="8" cy="8" r="5"/><path d="m12 12 4 4m-5 2h10m-3-3 3 3-3 3"/>',
+    "text_clean": '<path d="M3 5h11M3 10h8M3 15h7M3 20h11m4-17 1.2 3.8L23 8l-3.8 1.2L18 13l-1.2-3.8L13 8l3.8-1.2Z"/>',
+    "sort": '<path d="M4 5h15M4 10h11M4 15h7M4 20h3m12-8v9m-3-3 3 3 3-3"/>',
     "graph": '<path d="M3 3v18h18M5 16c3 0 3-9 6-9s3 10 6 10 3-12 5-12"/>',
     "globe": '<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
     "info": '<circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10h.01"/>',

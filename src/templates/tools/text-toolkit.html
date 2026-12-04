@@ -1,35 +1,129 @@
-<div class="text-stats">
-  <div><strong id="stat-characters">0</strong><span>Characters</span></div>
-  <div><strong id="stat-words">0</strong><span>Words</span></div>
-  <div><strong id="stat-lines">0</strong><span>Lines</span></div>
-  <div><strong id="stat-reading">0 min</strong><span>Reading time</span></div>
-</div>
 <section class="panel text-panel">
-  <div class="editor-toolbar">
-    <div>
-      <button data-transform="upper">UPPERCASE</button
-      ><button data-transform="lower">lowercase</button
-      ><button data-transform="title">Title Case</button
-      ><button data-transform="clean">Clean spaces</button
-      ><button id="text-undo" disabled>↶ Undo</button>
+  <div class="editor-toolbar" role="group" aria-label="Text editing tools">
+    <div class="text-transform-tools">
+      <button type="button" data-transform="upper">
+        ${svg_text}<span>UPPERCASE</span>
+      </button>
+      <button type="button" data-transform="lower">
+        ${svg_text}<span>lowercase</span>
+      </button>
+      <button type="button" data-transform="title">
+        ${svg_text}<span>Title Case</span>
+      </button>
+      <button type="button" data-transform="clean">
+        ${svg_text_clean}<span>Clean spaces</span>
+      </button>
     </div>
-    <button id="text-clear">Clear</button>
+    <div class="text-extra-tools">
+      <details id="text-lines" class="text-lines-menu">
+        <summary>${svg_menu}<span>Lines</span></summary>
+        <div
+          class="text-line-options"
+          role="group"
+          aria-label="Line operations"
+        >
+          <button type="button" data-transform="unique">
+            ${svg_copy}<span>Remove duplicate lines</span>
+          </button>
+          <button type="button" data-transform="sort">
+            ${svg_sort}<span>Sort lines A–Z</span>
+          </button>
+          <button type="button" data-transform="reverse-sort">
+            ${svg_sort}<span>Sort lines Z–A</span>
+          </button>
+        </div>
+      </details>
+      <button
+        type="button"
+        id="text-replace-toggle"
+        title="Find &amp; replace"
+        aria-expanded="false"
+        aria-controls="text-replace-panel"
+      >
+        ${svg_text_replace}<span>Find &amp; replace</span>
+      </button>
+    </div>
+    <div class="text-history-tools" role="group" aria-label="Edit history">
+      <button type="button" id="text-undo" disabled title="Undo last edit">
+        ${svg_undo}<span>Undo</span>
+      </button>
+      <button type="button" id="text-redo" disabled title="Redo last edit">
+        ${svg_redo}<span>Redo</span>
+      </button>
+      <button type="button" id="text-clear">
+        ${svg_trash}<span>Clear</span>
+      </button>
+    </div>
   </div>
-  <label class="sr-only" for="text-input">Text to edit</label
-  ><textarea
+  <div id="text-replace-panel" class="text-replace-panel" hidden>
+    <div class="text-replace-fields">
+      <label for="text-find"
+        >Find<textarea
+          id="text-find"
+          rows="2"
+          maxlength="100000"
+          placeholder="Find: one literal string per line"
+        ></textarea>
+      </label>
+      <label for="text-replace"
+        >Replace with<textarea
+          id="text-replace"
+          rows="2"
+          maxlength="100000"
+          placeholder="Replacement: matching line; empty means remove"
+        ></textarea>
+      </label>
+    </div>
+    <div class="action-row">
+      <button type="button" class="button primary" id="text-replace-all">
+        ${svg_sync}<span>Replace all</span>
+      </button>
+      <button type="button" class="button secondary" id="text-replace-close">
+        ${svg_close}<span>Close</span>
+      </button>
+      <span class="muted small"
+        >Literal replacements run from top to bottom.</span
+      >
+    </div>
+  </div>
+  <label class="sr-only" for="text-input">Text to edit</label>
+  <textarea
     id="text-input"
+    rows="12"
     placeholder="A thought, a paragraph, a rough first draft. Start here…"
     maxlength="100000"
   ></textarea>
+  <div class="text-stats" aria-label="Text statistics">
+    <div><strong id="stat-characters">0</strong><span>Characters</span></div>
+    <div><strong id="stat-words">0</strong><span>Words</span></div>
+    <div><strong id="stat-lines">0</strong><span>Lines</span></div>
+    <div><strong id="stat-reading">0 min</strong><span>Reading time</span></div>
+  </div>
+  <p
+    id="text-edit-status"
+    class="text-edit-status"
+    role="status"
+    aria-live="polite"
+    aria-atomic="true"
+  ></p>
   <div class="editor-bottom">
     <span id="draft-state" class="muted small"
       >Processed in your browser. Save a draft when you’re ready.</span
     >
     <div>
-      <button class="button secondary small-button" id="text-download">
-        Download .txt</button
-      ><button class="button secondary small-button" id="text-copy">
-        Copy text
+      <button
+        type="button"
+        class="button secondary small-button"
+        id="text-download"
+      >
+        ${svg_download}<span>Download .txt</span>
+      </button>
+      <button
+        type="button"
+        class="button secondary small-button"
+        id="text-copy"
+      >
+        ${svg_copy}<span>Copy text</span>
       </button>
     </div>
   </div>
@@ -40,5 +134,6 @@
     id="draft-name"
     maxlength="100"
     placeholder="Give this draft a name"
-  /><button class="button primary" id="save-draft">Save draft</button>
+  />
+  <button class="button primary" id="save-draft">Save draft</button>
 </div>

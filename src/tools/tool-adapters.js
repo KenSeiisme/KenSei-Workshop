@@ -51,7 +51,8 @@ function example(tool, root) {
   );
   button.type = "button";
   const first = $("#" + Object.keys(examples[tool])[0]);
-  first.closest("section, .editor-pane, .panel")?.prepend(button);
+  if (tool === "text-toolkit") $(".draft-controls", root)?.append(button);
+  else first.closest("section, .editor-pane, .panel")?.prepend(button);
   button.onclick = () => {
     if (
       Object.keys(examples[tool]).some((id) => $("#" + id)?.value.trim()) &&
@@ -213,9 +214,9 @@ function adapt(tool, root) {
       root.classList.add("tool-checksums");
       break;
     case "text-toolkit": {
-      const toolbar = $(".editor-toolbar > div");
+      const toolbar = $(".text-transform-tools");
       toolbar?.setAttribute("role", "group");
-      uiAttr(toolbar, "aria-label", uiMsg("Text transformations and undo"));
+      uiAttr(toolbar, "aria-label", uiMsg("Text transformations"));
       $("#text-clear")?.classList.add("tool-danger");
       break;
     }

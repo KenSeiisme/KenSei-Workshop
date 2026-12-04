@@ -157,7 +157,10 @@ with tempfile.TemporaryDirectory(prefix="structure-", dir=qa) as temporary:
         page = (output / prefix / "projects/kensei-studio/index.html").read_text(
             encoding="utf-8"
         )
-        assert "/downloads/kensei-studio/windows/x64/KenSei-Studio-Setup.exe" in page and studio["sha256"] in page
+        assert (
+            "/downloads/kensei-studio/windows/x64/KenSei-Studio-Setup.exe" in page
+            and studio["sha256"] in page
+        )
         assert "projects/kensei-studio/manual/" in page
         manual = (
             output / prefix / "projects/kensei-studio/manual/index.html"

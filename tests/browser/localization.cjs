@@ -54,7 +54,10 @@ async function locale(page, value) {
       [true, 3, 11],
     );
     assert.equal(
-      await page.locator('[data-transform="upper"]').textContent(),
+      await page
+        .locator('[data-transform="upper"]')
+        .textContent()
+        .then((text) => text.trim()),
       "轉成大寫",
     );
     assert(

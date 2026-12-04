@@ -1,0 +1,58 @@
+{
+  "m_7736d07ae898": {
+    "en": "{0} applied.",
+    "zh-Hant": "已套用「{0}」。"
+  },
+  "m_e95e43de9f0e": {
+    "en": "No text changed.",
+    "zh-Hant": "文字沒有變更。"
+  },
+  "m_9f804093f878": {
+    "en": "Text cleared. Undo is available.",
+    "zh-Hant": "文字已清空，可按撤銷還原。"
+  },
+  "m_69cc9a9c27b6": {
+    "en": "Text editing tools",
+    "zh-Hant": "文字編輯工具"
+  },
+  "m_790456247983": {
+    "en": "Line operations",
+    "zh-Hant": "逐行處理"
+  },
+  "m_f8c805bd6a45": {
+    "en": "Find & replace",
+    "zh-Hant": "尋找與取代"
+  },
+  "m_2ebcba962562": {
+    "en": "Replace all",
+    "zh-Hant": "全部取代"
+  },
+  "m_9e6d92f535a9": {
+    "en": "Redo last edit",
+    "zh-Hant": "重做上一項編輯"
+  },
+  "m_1418b9be1071": {
+    "en": "Literal replacements run from top to bottom.",
+    "zh-Hant": "依照由上而下的順序，以字面內容逐項取代。"
+  },
+  "m_1a9cba181deb": {
+    "en": "Text statistics",
+    "zh-Hant": "文字統計"
+  },
+  "m_6e441aee1b72": {
+    "en": "Transformations edit the whole document immediately. Undo or redo changes; save a named draft manually to Workspace.",
+    "zh-Hant": "轉換會立即修改整份文字，可撤銷或重做變更；需要保留具名版本時，請手動儲存草稿至 Workspace。"
+  },
+  "m_00bc9ca7c552": {
+    "en": "Text transformations",
+    "zh-Hant": "文字轉換"
+  },
+  "m_aed3791fdc5d": {
+    "en": "Edit history",
+    "zh-Hant": "編輯歷史"
+  },
+  "m_77d84800d03e": {
+    "en": "A thought, a paragraph, a rough first draft. Start here…",
+    "zh-Hant": "寫下一個想法、一段文字或草稿，從這裡開始…"
+  }
+}

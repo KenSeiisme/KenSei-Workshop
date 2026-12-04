@@ -33,14 +33,10 @@ const base = process.env.TEST_BASE_URL || "http://127.0.0.1:8771";
   try {
     await open("text-toolkit");
     await p.fill("#text-input", "b\na\nb");
-    await p
-      .getByRole("button", { name: "Preview changes", exact: true })
-      .click();
-    await p.getByRole("button", { name: "Apply changes", exact: true }).click();
+    await p.locator("#text-lines summary").click();
+    await p.locator('[data-transform="unique"]').click();
     assert.equal(await p.inputValue("#text-input"), "b\na");
-    await p
-      .getByRole("button", { name: "Undo last edit", exact: true })
-      .click();
+    await p.locator("#text-undo").click();
     assert.equal(await p.inputValue("#text-input"), "b\na\nb");
     await open("markdown-studio");
     await p.fill("#markdown-input", "# Heading\n\nHello");
@@ -77,7 +73,7 @@ const base = process.env.TEST_BASE_URL || "http://127.0.0.1:8771";
     assert.equal(review.stage, 1);
     assert(Date.parse(review.dueAt) > Date.now() + 86000000);
     console.log(
-      "PASS text preview/undo, Markdown outline and spaced review saved",
+      "PASS direct text editing/undo, Markdown outline and spaced review saved",
     );
     await open("typing-sprint");
     await p.selectOption("#typing-mode", "practice");

@@ -1,5 +1,6 @@
 {
   "browser-smoke": [
+    ["tests/browser/text-direct-edit.cjs"],
     ["tests/browser/media-workflows.cjs"],
     ["tests/browser/media-project-account.cjs"],
     ["tests/browser/network-startup.cjs"],
@@ -255,5 +256,9 @@
   "studio-release": [
     ["tests/database/studio-download.mjs"],
     ["tests/database/studio-release-policy.mjs"]
+  ],
+  "text-direct-edit": [
+    ["tests/unit/text-direct-edit.mjs"],
+    ["tests/browser/text-direct-edit.cjs"]
   ]
 }

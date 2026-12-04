@@ -176,6 +176,7 @@ class Annotator(HTMLParser):
         self.result.append("<!--" + text + "-->")
 
     def handle_starttag(self, tag, attrs):
+        parent_protected = bool(self.protected)
         if tag in ["script", "style", "textarea", "pre", "code"]:
             self.protected.append(tag)
         values = []
@@ -185,7 +186,7 @@ class Annotator(HTMLParser):
                 value is not None
                 and name
                 in ["aria-label", "aria-roledescription", "title", "placeholder", "alt"]
-                and not self.protected
+                and not parent_protected
             ):
                 key = key_for(value)
                 if key in CATALOG:

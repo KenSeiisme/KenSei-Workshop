@@ -2060,3 +2060,198 @@ progress {
     font-size: 16px;
   }
 }
+
+/* Text Toolkit: one editable document, with commands beside its current result. */
+.tool-page[data-tool="text-toolkit"] .tool-example {
+  margin: 0;
+}
+.tool-page[data-tool="text-toolkit"] .workshop-tool-title p,
+.tool-page[data-tool="text-toolkit"] > .tool-feedback[data-state="ready"] {
+  display: none;
+}
+.tool-page[data-tool="text-toolkit"] .text-panel {
+  padding: 0;
+  overflow: visible;
+}
+.tool-page[data-tool="text-toolkit"] .editor-toolbar {
+  gap: 6px;
+  padding: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.tool-page[data-tool="text-toolkit"] .editor-toolbar > div {
+  gap: 4px;
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+.tool-page[data-tool="text-toolkit"] .text-transform-tools {
+  flex: 1 1 auto;
+  overflow-x: auto;
+  padding: 2px;
+}
+.tool-page[data-tool="text-toolkit"] .editor-toolbar :is(button, summary) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 44px;
+  flex-shrink: 0;
+  padding: 8px;
+  font-size: 13px;
+  color: var(--text);
+  white-space: nowrap;
+  cursor: pointer;
+  border-radius: 6px;
+}
+.tool-page[data-tool="text-toolkit"] .editor-toolbar button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.tool-page[data-tool="text-toolkit"] :is(button, summary):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.tool-page[data-tool="text-toolkit"] #text-input {
+  box-sizing: border-box;
+  height: clamp(260px, 48dvh, 560px);
+  min-height: 220px;
+  padding: 16px;
+  line-height: 1.6;
+  font-size: 16px;
+  overflow: auto;
+  background: var(--surface);
+  border-radius: 0;
+}
+.text-lines-menu {
+  position: relative;
+}
+.text-lines-menu summary {
+  list-style: none;
+}
+.text-lines-menu summary::-webkit-details-marker {
+  display: none;
+}
+.text-line-options {
+  position: absolute;
+  top: 100%;
+  inset-inline-start: 0;
+  display: grid;
+  gap: 3px;
+  width: max-content;
+  max-width: min(280px, 85vw);
+  padding: 6px;
+  z-index: 30;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: 0 12px 30px #0003;
+}
+.tool-page[data-tool="text-toolkit"] .text-line-options button {
+  justify-content: flex-start;
+}
+.text-replace-panel {
+  padding: 12px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.text-replace-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.text-replace-fields label {
+  min-width: 0;
+  font-size: 13px;
+}
+.tool-page[data-tool="text-toolkit"] .text-replace-fields textarea {
+  min-height: 80px;
+  height: 80px;
+  padding: 8px;
+  font-size: 16px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  line-height: 1.4;
+  margin-top: 5px;
+}
+.tool-page[data-tool="text-toolkit"] .text-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  padding: 8px 14px;
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+.tool-page[data-tool="text-toolkit"] .text-stats > div {
+  display: inline-flex;
+  gap: 6px;
+  align-items: baseline;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+.tool-page[data-tool="text-toolkit"] .text-stats strong {
+  font-size: 15px;
+  color: var(--accent);
+}
+.tool-page[data-tool="text-toolkit"] .text-stats span {
+  font-size: 13px;
+}
+.text-edit-status {
+  margin: 0;
+  padding: 6px 14px;
+  font-size: 13px;
+}
+.text-edit-status:empty {
+  display: none;
+}
+.tool-page[data-tool="text-toolkit"] .editor-bottom {
+  padding: 10px 14px;
+  gap: 8px;
+}
+.tool-page[data-tool="text-toolkit"] .editor-bottom button {
+  min-height: 44px;
+}
+.tool-page[data-tool="text-toolkit"] .editor-bottom .ui-icon {
+  width: 16px;
+  height: 16px;
+}
+@media (max-width: 767px) {
+  .tool-page[data-tool="text-toolkit"] .editor-toolbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .tool-page[data-tool="text-toolkit"] .text-transform-tools {
+    grid-column: 1 / -1;
+  }
+  .tool-page[data-tool="text-toolkit"] .text-history-tools {
+    justify-self: end;
+  }
+  .tool-page[data-tool="text-toolkit"]
+    :is(.text-history-tools, .text-extra-tools)
+    button
+    > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+  }
+  .tool-page[data-tool="text-toolkit"]
+    :is(.text-history-tools, .text-extra-tools)
+    button {
+    min-width: 44px;
+  }
+  .tool-page[data-tool="text-toolkit"] #text-input {
+    height: clamp(180px, calc(100dvh - 350px), 420px);
+    min-height: 180px;
+    padding: 12px;
+    resize: vertical;
+  }
+  .tool-page[data-tool="text-toolkit"] .text-stats {
+    gap: 5px 12px;
+  }
+  .text-replace-fields {
+    grid-template-columns: 1fr;
+  }
+}

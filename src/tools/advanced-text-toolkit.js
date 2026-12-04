@@ -1,154 +1,230 @@
 import { textReceiver } from "./handoff.js";
-import {
-  el,
-  button,
-  field,
-  panel,
-  row,
-  select,
-  setValue,
-} from "./advanced-ui.js";
-export function transformLines(text, mode, pairs = []) {
-  const lines = text.split("\n");
-  if (mode === "unique") return [...new Set(lines)].join("\n");
-  if (mode === "sort")
-    return lines.sort((a, b) => a.localeCompare(b)).join("\n");
-  if (mode === "reverse-sort")
-    return lines.sort((a, b) => b.localeCompare(a)).join("\n");
-  let out = text;
-  for (const [find, replace] of pairs)
-    if (find) out = out.split(find).join(replace);
-  return out;
-}
-export function init() {
-  const input = document.querySelector("#text-input");
-  textReceiver("text-toolkit", "#text-input");
-  const p = panel("Preview text changes", input.closest(".panel"));
-  const mode = select([
-    ["unique", "Remove duplicate lines"],
-    ["sort", "Sort lines A–Z"],
-    ["reverse-sort", "Sort lines Z–A"],
-    ["replace", "Batch find and replace"],
-  ]);
-  const find = el("textarea", "", {
-    rows: 3,
-    placeholder: "Find: one literal string per line",
-  });
-  const replace = el("textarea", "", {
-    rows: 3,
-    placeholder: "Replacement: matching line; empty means remove",
-  });
-  const preview = el("textarea", "", {
-    rows: 7,
-    readOnly: true,
-    "aria-label": "Preview",
-  });
-  let proposed = null,
-    base = "",
-    history = [],
-    last = input.value;
-  input.addEventListener("input", () => {
-    if (last !== input.value) {
-      history.push(last);
-      if (history.length > 30) history.shift();
-      last = input.value;
-    }
-    proposed = null;
-    apply.disabled = true;
-    undo.disabled = !history.length;
-    document.querySelector("#text-undo").disabled = !history.length;
-  });
-  const apply = button("Apply changes", () => {
-    if (proposed === null || input.value !== base) return;
-    if (proposed.length > 100000)
-      throw Error("Use at most 100,000 characters.");
-    setValue(input, proposed);
-  });
-  const undo = button("Undo last edit", () => {
-    if (!history.length) return;
-    const value = history.pop();
-    last = value;
-    input.value = value;
-    input.dispatchEvent(new Event("input", { bubbles: true }));
-  });
-  document.querySelector("#text-undo").addEventListener(
-    "click",
-    (e) => {
-      e.stopImmediatePropagation();
-      e.preventDefault();
-      undo.click();
-    },
-    true,
-  );
-  document.querySelector("#text-clear").addEventListener(
-    "click",
-    (e) => {
-      e.stopImmediatePropagation();
-      e.preventDefault();
-      setValue(input, "");
-    },
-    true,
-  );
-  apply.disabled = undo.disabled = true;
-  document.querySelectorAll("[data-transform]").forEach((b) =>
-    b.addEventListener(
-      "click",
-      (e) => {
-        e.stopImmediatePropagation();
-        e.preventDefault();
-        base = input.value;
-        const kind = b.dataset.transform;
-        proposed =
-          kind === "upper"
-            ? base.toUpperCase()
-            : kind === "lower"
-              ? base.toLowerCase()
-              : kind === "title"
-                ? base
-                    .toLowerCase()
-                    .replace(/(^|[^\p{L}\p{N}])\p{L}/gu, (c) => c.toUpperCase())
-                : base
-                    .split("\n")
-                    .map((l) => l.replace(/[\t ]+/g, " ").trim())
-                    .join("\n")
-                    .replace(/\n{3,}/g, "\n\n")
-                    .trim();
-        preview.value = proposed;
-        apply.disabled = false;
-      },
-      true,
-    ),
-  );
-  window.addEventListener("workspace-ready", () => {
-    history = [];
-    last = input.value;
-    undo.disabled = true;
-  });
+import { uiMsg, uiText, uiError } from "../site/ui.js";
+import { checkedText, transformText, textHistory } from "./text-edit-core.js";
+export { transformLines } from "./text-edit-core.js";
 
-  p.append(
-    field("Operation", mode),
-    row(field("Find", find), field("Replace with", replace)),
-    button("Preview changes", () => {
-      base = input.value;
-      proposed = transformLines(
-        base,
-        mode.value,
-        find.value
-          .split("\n")
-          .map((v, i) => [v, replace.value.split("\n")[i] || ""]),
-      );
-      if (proposed.length > 100000)
-        throw Error("Use at most 100,000 characters.");
-      preview.value = proposed;
-      apply.disabled = false;
-    }),
-    preview,
-    row(apply, undo),
-  );
-  [mode, find, replace].forEach((n) =>
-    n.addEventListener("input", () => {
-      proposed = null;
-      apply.disabled = true;
-    }),
-  );
+export function init() {
+  const input = document.querySelector("#text-input"),
+    toolbar = document.querySelector(".editor-toolbar"),
+    undo = document.querySelector("#text-undo"),
+    redo = document.querySelector("#text-redo"),
+    note = document.querySelector("#text-edit-status"),
+    lines = document.querySelector("#text-lines"),
+    replacePanel = document.querySelector("#text-replace-panel"),
+    toggle = document.querySelector("#text-replace-toggle");
+  let restoring = false,
+    composing = false;
+  const read = () => ({
+    text: input.value,
+    start: input.selectionStart,
+    end: input.selectionEnd,
+    direction: input.selectionDirection,
+    top: input.scrollTop,
+    left: input.scrollLeft,
+  });
+  const history = textHistory(read());
+  const buttons = () => {
+    undo.disabled = !history.canUndo;
+    redo.disabled = !history.canRedo;
+  };
+  function message(value, error = false) {
+    note.classList.toggle("error-text", error);
+    note.setAttribute("role", error ? "alert" : "status");
+    uiText(note, value);
+  }
+  function paint(snapshot, notify = true) {
+    restoring = true;
+    input.value = snapshot.text;
+    input.setSelectionRange(snapshot.start, snapshot.end, snapshot.direction);
+    input.scrollTop = snapshot.top;
+    input.scrollLeft = snapshot.left;
+    if (notify) input.dispatchEvent(new Event("input", { bubbles: true }));
+    restoring = false;
+    buttons();
+  }
+  const baseline = () => {
+    composing = false;
+    history.reset(read());
+    buttons();
+    uiText(note, "");
+  };
+  function edit(mode, label, pairs) {
+    if (composing) return false;
+    history.capture(read());
+    try {
+      const text = transformText(input.value, mode, pairs),
+        old = read();
+      const next = {
+        ...old,
+        text,
+        start: Math.min(old.start, text.length),
+        end: Math.min(old.end, text.length),
+      };
+      if (history.change(next)) {
+        paint(next);
+        message(uiMsg("{0} applied.", [label]));
+      } else message(uiMsg("No text changed."));
+      return true;
+    } catch (error) {
+      message(uiError(error), true);
+      return false;
+    }
+  }
+  const labels = {
+    upper: uiMsg("UPPERCASE"),
+    lower: uiMsg("lowercase"),
+    title: uiMsg("Title Case"),
+    clean: uiMsg("Clean spaces"),
+    unique: uiMsg("Remove duplicate lines"),
+    sort: uiMsg("Sort lines A–Z"),
+    "reverse-sort": uiMsg("Sort lines Z–A"),
+  };
+  toolbar.querySelectorAll("[data-transform]").forEach((button) => {
+    button.onclick = () => {
+      if (edit(button.dataset.transform, labels[button.dataset.transform]))
+        showReplace(false);
+      if (lines.contains(button)) {
+        lines.open = false;
+        lines.querySelector("summary").focus({ preventScroll: true });
+      }
+    };
+  });
+  function move(kind) {
+    if (composing) return;
+    history.capture(read());
+    const snapshot = history[kind]();
+    if (snapshot) {
+      paint(snapshot);
+      showReplace(false);
+      message(uiMsg(kind === "undo" ? "Edit undone." : "Edit redone."));
+    }
+  }
+  undo.onclick = () => move("undo");
+  redo.onclick = () => move("redo");
+  document.querySelector("#text-clear").onclick = () => {
+    if (composing) return;
+    history.capture(read());
+    const next = {
+      text: "",
+      start: 0,
+      end: 0,
+      direction: "none",
+      top: 0,
+      left: 0,
+    };
+    if (history.change(next)) {
+      paint(next);
+      showReplace(false);
+      message(uiMsg("Text cleared. Undo is available."));
+    } else message(uiMsg("No text changed."));
+  };
+  function showReplace(show) {
+    replacePanel.hidden = !show;
+    toggle.setAttribute("aria-expanded", String(show));
+  }
+  toggle.onclick = () => {
+    lines.open = false;
+    showReplace(replacePanel.hidden);
+  };
+  document.querySelector("#text-replace-all").onclick = () => {
+    const finds = document.querySelector("#text-find").value.split("\n"),
+      replacements = document.querySelector("#text-replace").value.split("\n");
+    if (
+      edit(
+        "replace",
+        uiMsg("Batch find and replace"),
+        finds.map((value, i) => [value, replacements[i] || ""]),
+      )
+    ) {
+      showReplace(false);
+      toggle.focus({ preventScroll: true });
+    }
+  };
+  document.querySelector("#text-replace-close").onclick = () => {
+    showReplace(false);
+    toggle.focus({ preventScroll: true });
+  };
+  input.addEventListener("beforeinput", (event) => {
+    if (event.isComposing || composing) return;
+    if (["historyUndo", "historyRedo"].includes(event.inputType)) {
+      if (event.cancelable) {
+        event.preventDefault();
+        move(event.inputType === "historyUndo" ? "undo" : "redo");
+      }
+    } else history.capture(read());
+  });
+  input.addEventListener("input", (event) => {
+    if (restoring || composing || event.isComposing) return;
+    try {
+      // 有些觸控瀏覽器的原生撤銷不能在 beforeinput 取消。
+      if (["historyUndo", "historyRedo"].includes(event.inputType)) {
+        const kind = event.inputType === "historyUndo" ? "undo" : "redo";
+        paint(history[kind]() || history.current);
+        message(uiMsg(kind === "undo" ? "Edit undone." : "Edit redone."));
+        return;
+      }
+      checkedText(input.value);
+      // 外部載入／恢復建立新基準，不保留上一份文件的撤銷。
+      if (!event.inputType) baseline();
+      else history.change(read(), event.inputType, performance.now());
+      buttons();
+    } catch (error) {
+      paint(history.current);
+      message(uiError(error), true);
+    }
+  });
+  input.addEventListener("compositionstart", () => {
+    history.capture(read());
+    history.breakGroup();
+    composing = true;
+  });
+  input.addEventListener("compositionend", () => {
+    composing = false;
+    try {
+      history.change(read(), "composition", performance.now());
+      buttons();
+    } catch (error) {
+      paint(history.current);
+      message(uiError(error), true);
+    }
+  });
+  input.addEventListener("blur", () => history.breakGroup());
+  const keyboard = (event) => {
+    if (event.isComposing || composing || event.keyCode === 229) return;
+    const source = event.target === input || toolbar.contains(event.target);
+    if (
+      source &&
+      !event.altKey &&
+      (event.ctrlKey || event.metaKey) &&
+      ["z", "y"].includes(event.key.toLowerCase())
+    ) {
+      event.preventDefault();
+      move(event.key.toLowerCase() === "y" || event.shiftKey ? "redo" : "undo");
+    }
+    if (event.key === "Escape") {
+      if (lines.open) {
+        event.preventDefault();
+        lines.open = false;
+        lines.querySelector("summary").focus({ preventScroll: true });
+      } else if (
+        !replacePanel.hidden &&
+        (toolbar.contains(event.target) || replacePanel.contains(event.target))
+      ) {
+        event.preventDefault();
+        showReplace(false);
+        toggle.focus({ preventScroll: true });
+      }
+    }
+  };
+  document.querySelector(".text-panel").addEventListener("keydown", keyboard);
+  document.addEventListener("pointerdown", (event) => {
+    if (!lines.contains(event.target)) lines.open = false;
+  });
+  window.addEventListener("text-document-loaded", baseline);
+  window.addEventListener("tool-recovery-restored", (event) => {
+    if (event.detail?.tool === "text-toolkit") baseline();
+  });
+  window.addEventListener("auth-identity-change", baseline);
+  textReceiver("text-toolkit", "#text-input");
+  buttons();
 }

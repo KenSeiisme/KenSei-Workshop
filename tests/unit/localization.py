@@ -12,6 +12,17 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(ROOT / "src/views"))
 import localization as L
 
+# UI attributes on a textarea translate; its editable body remains user content.
+annotator = L.Annotator("zh-Hant")
+annotator.feed(
+    '<textarea placeholder="A thought, a paragraph, a rough first draft. Start here…" aria-label="Text to edit">UPPERCASE &amp; user text</textarea><pre><span title="Text to edit">UPPERCASE</span></pre>'
+)
+annotated = annotator.output()
+assert 'placeholder="寫下一個想法、一段文字或草稿，從這裡開始…"' in annotated
+assert 'aria-label="要編輯的文字"' in annotated
+assert ">UPPERCASE &amp; user text</textarea>" in annotated
+assert '<pre><span title="Text to edit">UPPERCASE</span></pre>' in annotated
+
 output = ROOT / "dist"
 base = json.loads((ROOT / "data/site.json").read_text(encoding="utf-8"))[
     "site_url"
