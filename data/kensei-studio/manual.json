@@ -1,5 +1,5 @@
 {
-  "version": "0.17.0",
+  "version": "0.18.0",
   "reviewed": "2026-12-04",
   "title": ["KenSei Studio user manual", "KenSei Studio 使用手冊"],
   "intro": [
@@ -704,6 +704,31 @@
           "text": [
             "VFX are locally generated and baked as editable pixel frames. No new player algorithm or firmware upgrade is required for this feature; changed programs still need the normal program upload or embedded USB compile/flash. There is no automatic logo mask or custom VFX/video import. Keep 0.17.0 or newer for editing layer metadata; older editors may retain playback frames while dropping new settings.",
             "VFX 在本機產生並烘焙成可編輯像素影格；功能本身不需新增播放器演算法或升級固件，變更節目仍須照常上傳，或編譯／USB 燒錄嵌入資料。不會自動辨識 Logo 遮罩，也不匯入自訂 VFX／影片。圖層資料請使用 0.17.0 或新版編輯；舊版可能保留播放影格但丟失新設定。"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            [
+              "From 0.18.0, VFX effect starts without an image: a black solid background and one Flame layer. Choose a color or import an image; layers and animation stay intact. Solid backgrounds are shared PNG resources saved in the project.",
+              "從 0.18.0 起，「VFX 燈效」可不匯入圖片直接開始，預設黑底與一層火焰。可改底色或匯入圖片，保留圖層與動畫；純色底圖作為共享 PNG 資源存入專案。"
+            ],
+            [
+              "New layers use six refined materials with continuous speed control. Old layers retain the original renderer. Upgrade appearance previews the new look in the draft; cancel preserves the original. Layer duplication retains seeds and keyframes, within the three-layer limit.",
+              "新圖層採用六種精修素材與連續速度調整；舊圖層保留原演算法。「升級外觀」先修改草稿，取消保留原片段。複製圖層會保留種子與關鍵影格，最多三層。"
+            ],
+            [
+              "Pause the local preview, seek a time and enable parameter animation. Intensity, X/Y position, scale and rotation then record keys at the preview position. The 0 ms anchor stays fixed; each layer supports 128 Hold/Linear keys. Colors, blend and material speed remain fixed for the clip.",
+              "暫停局部預覽、定位時間並啟用參數動畫，強度、X／Y位置、縮放及旋轉會在預覽位置記錄關鍵影格。0毫秒錨點固定，每層最多128個保持／線性影格；顏色、混合及素材速度整段固定。"
+            ],
+            [
+              "Parameter animation spans the entire clip while the material loops. Extending preserves absolute key times; trims evaluate new boundaries. The composite, actual LED strip and motion trail share the preview clock. Seeking back rebuilds the trail and does not move the music playhead.",
+              "參數動畫貫穿整段，素材則照原週期循環。拉長保留關鍵影格絕對時間；裁切計算新邊界。合成參考、實際燈帶與光軌共用預覽時鐘，反向定位重建光軌，不移動音樂播放頭。"
+            ],
+            [
+              "Pending generation retains the last actual preview with a warning and blocks Apply. Confirming commits one undo step. Existing frame/sample/Flash limits and hand-paint protection remain; use 0.18.0 or later to edit new metadata. No new device player is required.",
+              "產生中保留上次實際預覽並提示待更新，禁止確認；完成後一次套用對應一次撤銷。保留影格／樣本／Flash上限與手繪保護，新編輯資料請使用0.18.0以上；不需要新增設備播放器。"
+            ]
           ]
         }
       ]
