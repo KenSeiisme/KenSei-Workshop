@@ -1,5 +1,53 @@
 [
   {
+    "version": "0.18.0",
+    "date": "2026-12-04",
+    "changes": {
+      "en": {
+        "added": [
+          "Standalone VFX on solid backgrounds, with exact layer copies and shared source assets.",
+          "Whole-clip keyframes for VFX intensity, position, scale and rotation."
+        ],
+        "improved": [
+          "Six refined materials use a versioned renderer with continuous speed controls; existing layers keep their original appearance.",
+          "A shared preview clock seeks the composite reference, baked LEDs and motion simulation together."
+        ],
+        "fixed": [
+          "Preview updates retain their last generated result with an explicit pending state and reject stale confirmation.",
+          "Image trims preserve parameter boundary values; longer clips retain absolute keyframe times."
+        ]
+      },
+      "zh-CN": {
+        "added": [
+          "纯色底图可直接制作独立VFX，支持图层精确复制与资源复用。",
+          "VFX强度、位置、缩放及旋转支持贯穿整段的参数关键帧。"
+        ],
+        "improved": [
+          "六种素材使用版本化精修算法，速度连续可调，旧图层保留原外观。",
+          "合成参考、实际灯带和运动模拟共用预览时钟，可一起拖动定位。"
+        ],
+        "fixed": [
+          "更新预览时保留上次结果并标记待更新，禁止确认过期结果。",
+          "裁剪保留参数边界值，拉长片段保留关键帧绝对时刻。"
+        ]
+      },
+      "zh-TW": {
+        "added": [
+          "純色底圖可直接製作獨立VFX，支援圖層精確複製與資源重用。",
+          "VFX強度、位置、縮放及旋轉支援貫穿整段的參數關鍵影格。"
+        ],
+        "improved": [
+          "六種素材使用版本化精修演算法，速度連續可調，舊圖層保留原外觀。",
+          "合成參考、實際燈帶和運動模擬共用預覽時鐘，可一起拖動定位。"
+        ],
+        "fixed": [
+          "更新預覽時保留上次結果並標示待更新，禁止確認過期結果。",
+          "裁切保留參數邊界值，拉長片段保留關鍵影格絕對時刻。"
+        ]
+      }
+    }
+  },
+  {
     "version": "0.17.0",
     "date": "2026-12-04",
     "changes": {

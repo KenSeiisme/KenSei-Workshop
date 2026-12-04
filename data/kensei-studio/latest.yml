@@ -1,38 +1,34 @@
-version: 0.17.0
+version: 0.18.0
 files:
-  - url: https://2nuoywu6nupmxirk.public.blob.vercel-storage.com/kensei-studio/windows/x64/0.17.0/final-20261204/KenSei-Studio-Setup.exe
-    sha512: lVs9eTmfspoolH88mId4F6HAfs7hRz7i2OyU23rGeHh74f/eRWCApSt8h1mfrhyvT3x/13JNS8kTZNAl7GERuA==
-    size: 125942249
-path: https://2nuoywu6nupmxirk.public.blob.vercel-storage.com/kensei-studio/windows/x64/0.17.0/final-20261204/KenSei-Studio-Setup.exe
-sha512: lVs9eTmfspoolH88mId4F6HAfs7hRz7i2OyU23rGeHh74f/eRWCApSt8h1mfrhyvT3x/13JNS8kTZNAl7GERuA==
-releaseDate: 2026-12-03T20:22:50.508Z
-releaseName: KenSei Studio 0.17.0
+  - url: https://2nuoywu6nupmxirk.public.blob.vercel-storage.com/kensei-studio/windows/x64/0.18.0/final-20261204/KenSei-Studio-Setup.exe
+    sha512: eVKbgSq+ev6jbZODXCdYqI7pVs4fdnwWgIF4TnPj0BF1cyGT3C8jZcVqR3InySOWzZs7cqvhvC0OIEKqMelqqA==
+    size: 125955198
+path: https://2nuoywu6nupmxirk.public.blob.vercel-storage.com/kensei-studio/windows/x64/0.18.0/final-20261204/KenSei-Studio-Setup.exe
+sha512: eVKbgSq+ev6jbZODXCdYqI7pVs4fdnwWgIF4TnPj0BF1cyGT3C8jZcVqR3InySOWzZs7cqvhvC0OIEKqMelqqA==
+releaseDate: 2026-12-04T03:17:54.999Z
+releaseName: KenSei Studio 0.18.0
 releaseNotes: >
   ADDED
 
-  - Loop image scans inside a clip, with adjustable sweep cycles and up to three
-  dynamic VFX overlays.
+  - Standalone VFX on solid backgrounds, with exact layer copies and shared
+  source assets.
 
-  - Six offline VFX presets: flame, lightning, sparks, smoke, energy waves and
-  light streaks.
+  - Whole-clip keyframes for VFX intensity, position, scale and rotation.
 
 
   IMPROVED
 
-  - Resize image clips without stretching the loop speed; trim phase is
-  preserved and hand-painted frames are protected.
+  - Six refined materials use a versioned renderer with continuous speed
+  controls; existing layers keep their original appearance.
 
-  - Cancellable Worker generation checks frame limits and complete
-  target-program capacity before confirmation.
+  - A shared preview clock seeks the composite reference, baked LEDs and motion
+  simulation together.
 
 
   FIXED
 
-  - The motion simulation can restart after reaching its end; preview loops are
-  clearly separate from saved lighting loops.
+  - Preview updates retain their last generated result with an explicit pending
+  state and reject stale confirmation.
 
-  - Pixel keyframe seeking uses a binary search for longer baked image
-  sequences.
-
-  - Reopening generated images no longer mistakes reordered project fields for
-  hand-painted pixel edits.
+  - Image trims preserve parameter boundary values; longer clips retain absolute
+  keyframe times.
