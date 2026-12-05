@@ -30,10 +30,9 @@ HELP = {
         "Photos and scans stay in this tab until you download or send them.",
     ),
     "image-studio": (
-        "JPG, PNG and WebP · 20 files · 20 MB each · 100 MB total · 40 megapixels per image.",
+        "Convert nine output formats; HEIC, HEIF and safe SVG are input only. Up to 20 images / 100 MB, 20 MB and 40 megapixels per image.",
         (
-            "Batch processing and single-image editing have separate outputs. PNG "
-            "is lossless; JPEG uses a white background."
+            "Batch, Edit, Remove background and Steps have independent results. AI models download only on request. Review edges before exporting."
         ),
         "Images stay on this device. Only settings are saved to Workspace.",
     ),

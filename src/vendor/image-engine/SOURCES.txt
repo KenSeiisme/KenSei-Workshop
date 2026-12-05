@@ -1,0 +1,17 @@
+Image engine source and build information
+
+@imagemagick/magick-wasm 0.0.46 (wasm32 Q8)
+https://github.com/dlemstra/magick-wasm
+https://github.com/dlemstra/Magick.Native
+Full bundled component notices: magick/NOTICE.txt
+
+ONNX Runtime Web 1.31.1 (JSEP, numThreads=1)
+https://github.com/microsoft/onnxruntime/tree/v1.31.1
+
+BiRefNet export, preprocessing and reproducible build:
+https://huggingface.co/clevr-tools/birefnet-lite-web/tree/f01535dcce4c28a8688ee631ca15719b779b3f86
+Original architecture and weights: https://github.com/ZhengPeng7/BiRefNet
+U2Net: https://github.com/xuebinqin/U-2-Net
+ONNX export: https://github.com/danielgatis/rembg
+
+These files and models are served locally. Image data is not uploaded.

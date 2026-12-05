@@ -1,3 +1,4 @@
+import { studioImage as image } from "./image-codecs.js";
 import { el, field, row, select, button } from "./advanced-ui.js";
 import { recipeControls } from "./studio-recipes.js";
 import {
@@ -6,7 +7,7 @@ import {
   drawWatermark,
   imageVariants,
 } from "./image-recipe-core.js";
-import { image, canvasBlob, status } from "./common.js";
+import { canvasBlob, status } from "./common.js";
 import { uiJoin, uiMsg, uiText } from "../site/ui.js";
 export function imageRecipes(context) {
   const parent = document.querySelector(".settings-panel"),
@@ -259,6 +260,7 @@ export function imageRecipes(context) {
     format: document.querySelector("#image-format"),
     quality: document.querySelector("#image-quality"),
     targetKiB: document.querySelector("#image-target-kib"),
+    backgroundColor: document.querySelector("#image-background"),
   };
   let global;
   const read = () =>
@@ -273,6 +275,7 @@ export function imageRecipes(context) {
       format: base.format.value,
       quality: +base.quality.value / 100,
       targetKiB: +base.targetKiB.value || 0,
+      backgroundColor: base.backgroundColor.value,
       variants: variantControls
         .filter((v) => v.enabled.checked)
         .map((v) => ({ width: +v.w.value, height: +v.h.value })),
@@ -286,6 +289,7 @@ export function imageRecipes(context) {
     base.width.value = s.width;
     base.format.value = s.format;
     base.quality.value = s.quality * 100;
+    base.backgroundColor.value = s.backgroundColor;
     base.targetKiB.value = s.targetKiB || "";
     variantControls.forEach((v, i) => {
       v.enabled.checked = !!s.variants[i];

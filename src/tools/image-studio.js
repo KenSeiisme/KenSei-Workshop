@@ -1,3 +1,16 @@
+import {
+  studioImage as image,
+  inspectImage,
+  imagePreview,
+  sourcePreview,
+  encodeImage,
+  setupImageFormats,
+  lossyFormat,
+  imageExtension,
+  opaqueFormat,
+  IMAGE_ACCEPT,
+  cancelImageCodec,
+} from "./image-codecs.js";
 import { imageRecipes } from "./image-recipes.js";
 import { targetCompression } from "./target-compression.js";
 import { el, field, row, button } from "./advanced-ui.js";
@@ -11,8 +24,6 @@ import {
   toast,
   library,
   size,
-  image,
-  canvasBlob,
   zip,
   busy,
   filename,
@@ -90,7 +101,7 @@ function showPrevious() {
   });
   box.append(el("summary", "Previous valid results · not current settings"));
   for (const r of old) {
-    const url = URL.createObjectURL(r.blob);
+    const url = URL.createObjectURL(r.previewBlob || r.blob);
     previousUrls.push(url);
     const name = el("p");
     name.textContent =
@@ -130,7 +141,7 @@ function renderSelection() {
   for (const [index, file] of files.entries()) {
     const row = el("li"),
       name = el("span"),
-      state = el("span", uiMsg("Waiting"), "file-state"),
+      state = el("span", "Waiting", { class: "file-state" }),
       remove = el("button", uiMsg("Remove"), {
         type: "button",
         class: "text-link",
@@ -154,6 +165,7 @@ function clearResults(clearHistory = false) {
   results.forEach((x) => {
     URL.revokeObjectURL(x.url);
     if (x.originalUrl) URL.revokeObjectURL(x.originalUrl);
+    if (x.viewUrl) URL.revokeObjectURL(x.viewUrl);
   });
   failedIndices.clear();
   retryFailed.hidden = true;
@@ -168,7 +180,7 @@ function clearResults(clearHistory = false) {
   $("#image-download").hidden = $("#image-zip").hidden = true;
   uiText($("#image-result"), "");
 }
-function applySelection(next, imageSize, previous) {
+function applySelection(next, imageSize, previous, previewBlob) {
   clearResults(true);
   files = next;
   filesListeners.forEach((fn) => fn(previous));
@@ -177,7 +189,7 @@ function applySelection(next, imageSize, previous) {
   $(".image-stage").hidden = !files.length;
   w.disabled = h.disabled = !files.length;
   if (previewUrl) URL.revokeObjectURL(previewUrl);
-  previewUrl = imageSize ? URL.createObjectURL(files[0]) : null;
+  previewUrl = imageSize ? URL.createObjectURL(previewBlob || files[0]) : null;
   preview.hidden = !previewUrl;
   if (previewUrl) {
     preview.src = previewUrl;
@@ -219,6 +231,7 @@ async function load(list, previous, current) {
   if (!next.length && !previous) return;
   const id = ++selectionRequest;
   selecting = true;
+  w.disabled = h.disabled = true;
   process.disabled = true;
   try {
     if (
@@ -227,11 +240,7 @@ async function load(list, previous, current) {
     )
       throw Error("Choose up to 20 images, totaling no more than 100 MB.");
     for (const file of next) {
-      if (
-        !["image/png", "image/jpeg", "image/webp"].includes(file.type) ||
-        file.size > 20 * 1048576
-      )
-        throw Error("Use JPG, PNG or WebP, up to 20 MB per image.");
+      await inspectImage(file);
     }
     // Removal still works if the next file cannot be decoded for a preview.
     const imageSize = next.length
@@ -246,13 +255,19 @@ async function load(list, previous, current) {
         await image(file);
       }
     if (id !== selectionRequest || (current && !current())) return false;
-    applySelection(next, imageSize, previous);
+    applySelection(
+      next,
+      imageSize,
+      previous,
+      imageSize ? await imagePreview(imageSize) : null,
+    );
   } catch (error) {
     if (current) throw error;
     if (id === selectionRequest) toast(uiError(error));
   } finally {
     if (id === selectionRequest) {
       selecting = false;
+      w.disabled = h.disabled = !files.length;
       process.disabled = !files.length;
     }
   }
@@ -316,25 +331,31 @@ h.addEventListener("input", () => {
   markResultsStale();
 });
 function formatChanged() {
-  quality.disabled = format.value === "image/png";
+  quality.disabled = !lossyFormat(format.value);
   targetSize.disabled = quality.disabled;
   uiText(
     $("#format-note"),
     quality.disabled
-      ? uiMsg("PNG is lossless. Quality does not apply; output may be larger.")
-      : format.value === "image/jpeg"
-        ? uiMsg("Transparent areas will use a white background.")
-        : uiMsg("WebP balances size and image quality."),
+      ? uiMsg("Quality and target size apply to JPG, WebP and AVIF only.")
+      : opaqueFormat(format.value)
+        ? uiMsg("Transparent areas use the selected background color.")
+        : uiMsg(
+            "Choose quality or a target size; the original image stays unchanged.",
+          ),
   );
   markResultsStale();
 }
+setupImageFormats(format);
+picker.accept = IMAGE_ACCEPT;
 format.onchange = formatChanged;
+document.querySelector("#image-background").oninput = markResultsStale;
 quality.oninput = () => {
   $("#quality-value").value = quality.value + "%";
   markResultsStale();
 };
 $("#cancel-job").onclick = () => {
   generation++;
+  cancelImageCodec();
   fileState(-1, "Cancelled");
   uiText(
     $("#image-result"),
@@ -396,7 +417,9 @@ process.onclick = async () => {
       try {
         const original = await image(files[i]),
           img = recipe.prepare(original, settings),
-          mime = settings.encode ? settings.format : files[i].type,
+          mime = settings.encode
+            ? settings.format
+            : (await inspectImage(files[i])).mime,
           q = settings.encode ? settings.quality : 1,
           targetWidth = settings.resize ? settings.width : img.width,
           targetHeight =
@@ -408,6 +431,7 @@ process.onclick = async () => {
         canvas.width = targetWidth;
         canvas.height = targetHeight;
         let blob,
+          previewBlob,
           source = null;
         try {
           const ctx = canvas.getContext("2d");
@@ -417,8 +441,8 @@ process.onclick = async () => {
             );
           const drawNative = () => {
             ctx.clearRect(0, 0, targetWidth, targetHeight);
-            if (mime === "image/jpeg") {
-              ctx.fillStyle = "#fff";
+            if (opaqueFormat(mime)) {
+              ctx.fillStyle = settings.backgroundColor;
               ctx.fillRect(0, 0, targetWidth, targetHeight);
             }
             ctx.imageSmoothingEnabled = true;
@@ -438,8 +462,8 @@ process.onclick = async () => {
               source.width = img.width;
               source.height = img.height;
               const inputContext = source.getContext("2d");
-              if (mime === "image/jpeg") {
-                inputContext.fillStyle = "#fff";
+              if (opaqueFormat(mime)) {
+                inputContext.fillStyle = settings.backgroundColor;
                 inputContext.fillRect(0, 0, source.width, source.height);
               }
               inputContext.drawImage(img, 0, 0);
@@ -451,14 +475,15 @@ process.onclick = async () => {
           }
           recipe.watermark(canvas, settings);
           const compressed = await targetCompression(
-            (v) => canvasBlob(canvas, mime, v),
+            (v) => encodeImage(canvas, mime, v),
             q,
-            mime !== "image/png" && settings.encode && settings.targetKiB > 0
+            lossyFormat(mime) && settings.encode && settings.targetKiB > 0
               ? settings.targetKiB * 1024
               : 0,
             () => job === generation,
           );
           blob = compressed.blob;
+          previewBlob = await imagePreview(canvas);
           if (!compressed.met)
             toast(
               uiMsg(
@@ -477,10 +502,7 @@ process.onclick = async () => {
           canvas.width = canvas.height = 0;
         }
         if (job !== generation) break;
-        const ext =
-          { "image/jpeg": "jpg", "image/webp": "webp", "image/png": "png" }[
-            blob.type
-          ] || "png";
+        const ext = imageExtension(blob.type);
         const name = filename(
             files[i].name.replace(/\.[^.]+$/, "") +
               "-kensei" +
@@ -490,13 +512,26 @@ process.onclick = async () => {
               ext,
           ),
           url = URL.createObjectURL(blob);
+        const retained = new Set(
+          [...lastValidResults, ...results]
+            .filter((r) => r.resultKey !== key)
+            .map((r) => r.blob),
+        );
+        if (
+          [...retained].reduce((n, b) => n + b.size, 0) + blob.size >
+          256 * 1048576
+        )
+          throw Error("Download current results, then choose a smaller batch.");
         failedIndices.delete(key);
-        const originalUrl = URL.createObjectURL(files[i]);
+        const originalUrl = URL.createObjectURL(await sourcePreview(files[i]));
+        const viewUrl = URL.createObjectURL(previewBlob);
         results.push({
           name,
           blob,
           url,
           originalUrl,
+          viewUrl,
+          previewBlob,
           sourceIndex: i,
           resultKey: key,
           sourceSize: files[i].size,
@@ -539,7 +574,7 @@ process.onclick = async () => {
         const pictures = el("div", "", { class: "compare-images" });
         pictures.append(
           el("img", "", { src: originalUrl, alt: files[i].name }),
-          el("img", "", { src: url, alt: name }),
+          el("img", "", { src: viewUrl, alt: name }),
         );
         comparison.append(pictures);
         $("#batch-results").append(comparison);
@@ -609,8 +644,8 @@ process.onclick = async () => {
   }
 };
 function formatChangedQuality() {
-  targetSize.disabled = format.value === "image/png";
-  quality.disabled = format.value === "image/png";
+  targetSize.disabled = !lossyFormat(format.value);
+  quality.disabled = !lossyFormat(format.value);
 }
 $("#image-zip").onclick = async (e) => {
   if (resultsStale)
@@ -659,7 +694,7 @@ function applyPreset() {
         (x) =>
           x.id === id && (x.data.tool || "image-studio") === "image-studio",
       )?.data;
-  if (p) {
+  if (p && !p.recipe) {
     presetWidth = p.width;
     w.value = p.width || "";
     format.value = p.format;
@@ -719,3 +754,38 @@ for (const node of [
     },
     true,
   );
+
+window.addEventListener("image-use-in-batch", async (event) => {
+  await load(event.detail.files);
+  document.querySelector("#image-mode-batch").click();
+});
+window.addEventListener("image-background-source-request", () =>
+  window.dispatchEvent(
+    new CustomEvent("image-background-sources", {
+      detail: { files: [...files] },
+    }),
+  ),
+);
+
+// A settings-only background recipe opens its matching workspace without running AI.
+let backgroundRecipeOpened = false;
+function openBackgroundRecipe() {
+  if (backgroundRecipeOpened) return;
+  const id = new URLSearchParams(location.search).get("preset");
+  if (
+    id &&
+    api
+      .items("preset")
+      .some(
+        (x) =>
+          x.id === id &&
+          x.data.tool === "image-studio" &&
+          x.data.recipe?.kind === "background",
+      )
+  ) {
+    backgroundRecipeOpened = true;
+    document.querySelector("#image-mode-background").click();
+  }
+}
+window.addEventListener("workspace-ready", openBackgroundRecipe);
+openBackgroundRecipe();

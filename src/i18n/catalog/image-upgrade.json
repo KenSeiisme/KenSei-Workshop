@@ -1,0 +1,354 @@
+{
+  "m_82f1f9d29287": {
+    "en": "AVIF",
+    "zh-Hant": "AVIF"
+  },
+  "m_9225ddbd1620": {
+    "en": "BMP",
+    "zh-Hant": "BMP"
+  },
+  "m_eed953145ab7": {
+    "en": "Background images",
+    "zh-Hant": "去背景圖片"
+  },
+  "m_69919ad904f8": {
+    "en": "Background mask editor",
+    "zh-Hant": "背景遮罩編輯器"
+  },
+  "m_8624ca0fcb3c": {
+    "en": "Brush",
+    "zh-Hant": "筆刷"
+  },
+  "m_88a39b603457": {
+    "en": "Brush hardness",
+    "zh-Hant": "筆刷硬度"
+  },
+  "m_3367d9f2d00d": {
+    "en": "Brush size · original pixels",
+    "zh-Hant": "筆刷大小 · 原圖像素"
+  },
+  "m_236b5baa9aa1": {
+    "en": "Edge feather · original pixels",
+    "zh-Hant": "邊緣羽化 · 原圖像素"
+  },
+  "m_a76e13b98392": {
+    "en": "Restore",
+    "zh-Hant": "還原"
+  },
+  "m_aac7e89fcd0e": {
+    "en": "Transparent",
+    "zh-Hant": "透明"
+  },
+  "m_35fbb291abc4": {
+    "en": "Solid color",
+    "zh-Hant": "純色"
+  },
+  "m_5e2c614c23f0": {
+    "en": "Model",
+    "zh-Hant": "模型"
+  },
+  "m_5dab1bf80f83": {
+    "en": "JPEG XL",
+    "zh-Hant": "JPEG XL"
+  },
+  "m_68999bcae615": {
+    "en": "TIFF",
+    "zh-Hant": "TIFF"
+  },
+  "m_a8d1ab54b32c": {
+    "en": "Remove background",
+    "zh-Hant": "移除背景"
+  },
+  "m_4581c80e8077": {
+    "en": "Use batch images",
+    "zh-Hant": "使用批次圖片"
+  },
+  "m_f416405ce06b": {
+    "en": "Use in batch",
+    "zh-Hant": "送至批次處理"
+  },
+  "m_16194a69c43d": {
+    "en": "Show original",
+    "zh-Hant": "顯示原圖"
+  },
+  "m_4bbe1d253e02": {
+    "en": "Clear model cache",
+    "zh-Hant": "清除模型快取"
+  },
+  "m_c6d96b927a13": {
+    "en": "Reset brush edits",
+    "zh-Hant": "重設筆刷編輯"
+  },
+  "m_763e7f872024": {
+    "en": "Reset the brush edits for this image?",
+    "zh-Hant": "要重設這張圖片的筆刷編輯嗎？"
+  },
+  "m_9b8cf0785999": {
+    "en": "High quality · about 101 MB",
+    "zh-Hant": "高品質 · 約 101 MB"
+  },
+  "m_edfdfc9c3755": {
+    "en": "Lightweight · about 4.6 MB",
+    "zh-Hant": "輕量版 · 約 4.6 MB"
+  },
+  "m_94660129feda": {
+    "en": "Remove remaining backgrounds",
+    "zh-Hant": "移除其餘圖片背景"
+  },
+  "m_2cc643df2809": {
+    "en": "Retry model information",
+    "zh-Hant": "重新載入模型資訊"
+  },
+  "m_749f53d567d3": {
+    "en": "Download completed PNGs as ZIP",
+    "zh-Hant": "將已完成 PNG 下載為 ZIP"
+  },
+  "m_e88affb50310": {
+    "en": "Download previous PNG",
+    "zh-Hant": "下載上次的 PNG"
+  },
+  "m_ef08555a6c05": {
+    "en": "Export PNG",
+    "zh-Hant": "匯出 PNG"
+  },
+  "m_e99617bf4a75": {
+    "en": "GIF · still image",
+    "zh-Hant": "GIF · 靜態圖片"
+  },
+  "m_504c7c5bbe74": {
+    "en": "ICO · multiple sizes",
+    "zh-Hant": "ICO · 多種尺寸"
+  },
+  "m_a40029b83b7d": {
+    "en": "An image operation is already running.",
+    "zh-Hant": "已有圖片操作正在進行。"
+  },
+  "m_9c8888e4eec5": {
+    "en": "Background processing took too long. Try the lightweight model.",
+    "zh-Hant": "去背景處理逾時，請嘗試輕量版模型。"
+  },
+  "m_15687f7dc9b3": {
+    "en": "Background recipe contains an invalid value.",
+    "zh-Hant": "去背景配方包含無效設定。"
+  },
+  "m_9fb7ae51ea90": {
+    "en": "Background removed. Review the edges and use Restore or Erase if needed.",
+    "zh-Hant": "已移除背景。請檢查邊緣，視需要使用還原或擦除。"
+  },
+  "m_33164f3df7ed": {
+    "en": "Cancelled. Images and completed masks have been kept.",
+    "zh-Hant": "已取消。圖片與已完成的遮罩皆已保留。"
+  },
+  "m_04ab24b6e2c3": {
+    "en": "Choose a page or icon size (1–{0}).",
+    "zh-Hant": "請選擇頁面或圖示尺寸（1–{0}）。"
+  },
+  "m_be93379ab727": {
+    "en": "Choose a supported background model.",
+    "zh-Hant": "請選擇支援的去背景模型。"
+  },
+  "m_3100eddea145": {
+    "en": "Choose a supported output format. HEIC and SVG are input only.",
+    "zh-Hant": "請選擇支援的輸出格式。HEIC 與 SVG 僅供匯入。"
+  },
+  "m_9146ceeda3bf": {
+    "en": "Choose a valid page or icon size.",
+    "zh-Hant": "請選擇有效的頁面或圖示尺寸。"
+  },
+  "m_1df1e1c6f71a": {
+    "en": "Choose an image, then remove its background or edit the mask manually.",
+    "zh-Hant": "選擇圖片，再移除背景或手動編輯遮罩。"
+  },
+  "m_038e19370523": {
+    "en": "Choose quality or a target size; the original image stays unchanged.",
+    "zh-Hant": "選擇品質或目標檔案大小；原圖保持不變。"
+  },
+  "m_0cbdae2e9198": {
+    "en": "Downloading model: {0} / {1} MB",
+    "zh-Hant": "正在下載模型：{0} / {1} MB"
+  },
+  "m_382926525266": {
+    "en": "Export the current PNG before sending it.",
+    "zh-Hant": "傳送前請先匯出目前的 PNG。"
+  },
+  "m_55fb89d059dc": {
+    "en": "First use: {0} MB model + {1} MB runtime. Only model resources are cached; images are not uploaded.",
+    "zh-Hant": "首次使用：{0} MB 模型＋{1} MB 執行引擎。僅快取模型資源，不會上傳圖片。"
+  },
+  "m_5e58c3c70350": {
+    "en": "Image decoding took too long. Try another file.",
+    "zh-Hant": "圖片解碼逾時，請嘗試其他檔案。"
+  },
+  "m_0e37a499084a": {
+    "en": "Image engine could not load. Retry the operation.",
+    "zh-Hant": "無法載入圖片引擎，請重試此操作。"
+  },
+  "m_7dee06dbfea9": {
+    "en": "Image processing took too long. Try smaller dimensions.",
+    "zh-Hant": "圖片處理逾時，請縮小尺寸後重試。"
+  },
+  "m_b1b588345fc2": {
+    "en": "Images ready. AI runs only when you choose Remove background.",
+    "zh-Hant": "圖片已就緒。只有點選移除背景時才會執行 AI。"
+  },
+  "m_1e5a9ca41097": {
+    "en": "Images, masks and brush edits stay in this tab. Download before leaving. Recipes save settings only.",
+    "zh-Hant": "圖片、遮罩及筆刷編輯僅保留在此分頁。離開前請下載；配方只保存設定。"
+  },
+  "m_eb240fc0a0b6": {
+    "en": "Model cache cleared. The next AI operation downloads it again.",
+    "zh-Hant": "已清除模型快取，下次使用 AI 時會重新下載。"
+  },
+  "m_fc479c9c1ace": {
+    "en": "Model caching is unavailable. Processing can still use this session.",
+    "zh-Hant": "無法使用模型快取，仍可在本次工作階段處理。"
+  },
+  "m_437aee1c7127": {
+    "en": "Model checksum failed. Clear the model cache and retry.",
+    "zh-Hant": "模型校驗失敗，請清除模型快取後重試。"
+  },
+  "m_f3ed68770786": {
+    "en": "Model files and runtime load only when you click Remove background.",
+    "zh-Hant": "只有點選移除背景時才會載入模型與執行引擎。"
+  },
+  "m_cd8f2319f7fc": {
+    "en": "Model information could not load. Retry.",
+    "zh-Hant": "無法載入模型資訊，請重試。"
+  },
+  "m_93a547a7776c": {
+    "en": "PNG ready. Download it or continue in another editor.",
+    "zh-Hant": "PNG 已就緒。可下載或送至其他編輯器繼續處理。"
+  },
+  "m_d9ca6ce20c49": {
+    "en": "Preparing the background model…",
+    "zh-Hant": "正在準備去背景模型…"
+  },
+  "m_ead9af10e7c5": {
+    "en": "Preparing the model may take longer on this device. You can cancel or choose the lightweight model.",
+    "zh-Hant": "此裝置準備模型所需時間較長，可取消或改用輕量版模型。"
+  },
+  "m_06de3ca6d3d3": {
+    "en": "Quality and target size apply to JPG, WebP and AVIF only.",
+    "zh-Hant": "品質與目標檔案大小僅適用於 JPG、WebP 和 AVIF。"
+  },
+  "m_e8116e8ddbe8": {
+    "en": "Removing background on this device · CPU…",
+    "zh-Hant": "正在此裝置移除背景 · CPU…"
+  },
+  "m_88426b21f6f7": {
+    "en": "Removing background on this device · WebGPU…",
+    "zh-Hant": "正在此裝置移除背景 · WebGPU…"
+  },
+  "m_f290855e24c5": {
+    "en": "Replace this image's mask and brush edits? The previous result remains available until processing succeeds.",
+    "zh-Hant": "要取代這張圖片的遮罩與筆刷編輯嗎？處理成功前仍可取得上次結果。"
+  },
+  "m_ecbb9812e70d": {
+    "en": "SVG external styles are not supported.",
+    "zh-Hant": "不支援 SVG 外部樣式。"
+  },
+  "m_39279a76f60a": {
+    "en": "SVG scripts, animation and external resources are not supported.",
+    "zh-Hant": "不支援 SVG 腳本、動畫與外部資源。"
+  },
+  "m_e9a7a1027fb6": {
+    "en": "The background engine could not load. Retry.",
+    "zh-Hant": "無法載入去背景引擎，請重試。"
+  },
+  "m_1d15c2f5cfdf": {
+    "en": "The background model could not download. Retry the download.",
+    "zh-Hant": "無法下載去背景模型，請重新下載。"
+  },
+  "m_d1b19e721c96": {
+    "en": "The browser returned a different image format. Choose another format.",
+    "zh-Hant": "瀏覽器回傳了不同的圖片格式，請選擇其他格式。"
+  },
+  "m_be7d3e838136": {
+    "en": "This SVG could not be opened safely.",
+    "zh-Hant": "無法安全開啟此 SVG。"
+  },
+  "m_1b1a5edd90bf": {
+    "en": "This image contains animation. Import only its first composed frame?",
+    "zh-Hant": "此圖片包含動畫，要只匯入合成後的第一幀嗎？"
+  },
+  "m_0cbaf2ea0b0d": {
+    "en": "This image format is not supported. Choose a supported image file.",
+    "zh-Hant": "不支援此圖片格式，請選擇支援的圖片檔。"
+  },
+  "m_0c6031e1b81a": {
+    "en": "Transparent areas use the selected background color.",
+    "zh-Hant": "透明區域使用所選的背景色。"
+  },
+  "m_876f0ddd342e": {
+    "en": "Use an SVG smaller than 2 MB.",
+    "zh-Hant": "請使用小於 2 MB 的 SVG。"
+  },
+  "m_0884e016bae8": {
+    "en": "Background color for JPG / BMP",
+    "zh-Hant": "JPG／BMP 背景色"
+  },
+  "m_d14ec49893cb": {
+    "en": "Outputs are 8-bit sRGB without EXIF or GPS. HEIC / HEIF and safe SVG are input only. Animation imports one confirmed frame.",
+    "zh-Hant": "輸出為 8 位元 sRGB，不含 EXIF 或 GPS。HEIC／HEIF 及安全 SVG 僅供匯入；動畫經確認後匯入單一幀。"
+  },
+  "m_33aba1d95f2f": {
+    "en": "Images · 20 files · 20 MB each · 100 MB total · 40 megapixels per image.",
+    "zh-Hant": "圖片 · 最多 20 個檔案 · 每個 20 MB · 合計 100 MB · 每張 4,000 萬像素。"
+  },
+  "m_39581f8fc762": {
+    "en": "Convert nine output formats; HEIC, HEIF and safe SVG are input only. Up to 20 images / 100 MB, 20 MB and 40 megapixels per image.",
+    "zh-Hant": "支援九種輸出格式；HEIC、HEIF 與安全 SVG 僅供匯入。最多 20 張／100 MB，每張 20 MB／4,000 萬像素。"
+  },
+  "m_6bf74e760cfa": {
+    "en": "Batch, Edit, Remove background and Steps have independent results. AI models download only on request. Review edges before exporting.",
+    "zh-Hant": "批次、編輯、移除背景與步驟圖各有獨立結果。AI 模型僅在要求時下載，匯出前請檢查邊緣。"
+  },
+  "m_d09b6a0e0df0": {
+    "en": "Background processing failed. Try the lightweight model or edit the mask manually.",
+    "zh-Hant": "去背景處理失敗。請嘗試輕量版模型或手動編輯遮罩。"
+  },
+  "m_1563bf461c78": {
+    "en": "Download existing PNGs or remove an image before keeping more results.",
+    "zh-Hant": "請先下載現有 PNG 或移除圖片，再保留更多結果。"
+  },
+  "m_d5d062d334dd": {
+    "en": "AI may miss fine hair, glass or low-contrast edges. Review the result and refine the mask before downloading.",
+    "zh-Hant": "AI 可能漏掉細髮、玻璃或低對比邊緣。下載前請檢查結果並修整遮罩。"
+  },
+  "m_711290120420": {
+    "en": "One supported image · 20 MB · 40 megapixels. Edit state stays on this page and is excluded from saved presets.",
+    "zh-Hant": "一張支援格式的圖片 · 20 MB · 4,000 萬像素。編輯狀態僅留在此頁，不含於保存的預設。"
+  },
+  "m_cf205815519d": {
+    "en": "Image codec component licenses",
+    "zh-Hant": "圖片編碼元件授權"
+  },
+  "m_a45f9366568a": {
+    "en": "Runtime license",
+    "zh-Hant": "執行引擎授權"
+  },
+  "m_4c8ed93f9a43": {
+    "en": "Model attribution",
+    "zh-Hant": "模型致謝"
+  },
+  "m_7b3f2ff8e3ac": {
+    "en": "BiRefNet license",
+    "zh-Hant": "BiRefNet 授權"
+  },
+  "m_44645ec21f4c": {
+    "en": "U²-Net license",
+    "zh-Hant": "U²-Net 授權"
+  },
+  "m_bbfb831ba801": {
+    "en": "Image engine source archives",
+    "zh-Hant": "圖片引擎原始碼封存檔"
+  },
+  "m_b94a79255f04": {
+    "en": "Image engine build instructions",
+    "zh-Hant": "圖片引擎建置說明"
+  },
+  "m_0b38d607a8b3": {
+    "en": "Download current results, then choose a smaller batch.",
+    "zh-Hant": "請下載目前的結果，再選擇較小的批次。"
+  }
+}

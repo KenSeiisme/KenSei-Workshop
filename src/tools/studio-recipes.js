@@ -12,6 +12,8 @@ export function recipeControls(
   legacy = () => ({}),
   recipeKind = "",
 ) {
+  const recipeVersion = tool === "image-studio" ? 2 : 1;
+  const acceptsVersion = (v) => v === 1 || (recipeVersion === 2 && v === 2);
   let current = null,
     owner = api.user?.id || "guest",
     saving = false;
@@ -53,7 +55,7 @@ export function recipeControls(
     if (
       !data?.recipe ||
       data.tool !== tool ||
-      data.recipe.version !== 1 ||
+      !acceptsVersion(data.recipe.version) ||
       (data.recipe.kind || "") !== recipeKind
     )
       throw Error("This recipe is not compatible with this tool.");
@@ -79,7 +81,7 @@ export function recipeControls(
       .filter(
         (x) =>
           x.data.tool === tool &&
-          x.data.recipe?.version === 1 &&
+          acceptsVersion(x.data.recipe?.version) &&
           (x.data.recipe.kind || "") === recipeKind,
       )) {
       const option = el("option", "", { value: item.id });
@@ -97,7 +99,7 @@ export function recipeControls(
         name: name.value.trim(),
         ...legacy(settings),
         recipe: {
-          version: 1,
+          version: recipeVersion,
           ...(recipeKind ? { kind: recipeKind } : {}),
           settings,
         },
@@ -187,7 +189,7 @@ export function recipeControls(
               tool,
               name: name.value,
               recipe: {
-                version: 1,
+                version: recipeVersion,
                 ...(recipeKind ? { kind: recipeKind } : {}),
                 settings: clean(),
               },

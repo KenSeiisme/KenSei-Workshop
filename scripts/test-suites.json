@@ -28,7 +28,8 @@
     ["tests/browser/social-account.cjs"],
     ["tests/browser/notice-audio.cjs"],
     ["tests/browser/account-content.cjs"],
-    ["tests/browser/grade-sync.cjs"]
+    ["tests/browser/grade-sync.cjs"],
+    ["tests/browser/image-upgrade.cjs"]
   ],
   "document-scanner": [
     ["tests/unit/scan-geometry.mjs"],
@@ -260,5 +261,9 @@
   "text-direct-edit": [
     ["tests/unit/text-direct-edit.mjs"],
     ["tests/browser/text-direct-edit.cjs"]
+  ],
+  "image-upgrade": [
+    ["tests/unit/image-upgrade.mjs"],
+    ["tests/browser/image-upgrade.cjs"]
   ]
 }

@@ -1,3 +1,4 @@
+import { IMAGE_INPUTS } from "./image-formats.js";
 import { plannedPackage } from "./archive-package.js";
 import { api, status } from "./common.js";
 import { el, button, row, setValue } from "./advanced-ui.js";
@@ -20,7 +21,7 @@ export const targets = {
     count: 20,
     bytes: 100 * 1048576,
     perFile: 20 * 1048576,
-    mimes: IMAGE,
+    mimes: IMAGE_INPUTS,
   },
   "image-to-text": {
     label: "Image to Text",

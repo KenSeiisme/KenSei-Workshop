@@ -1,0 +1,106 @@
+.bg-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 320px);
+  gap: 20px;
+  margin-top: 20px;
+}
+.bg-editor,
+.bg-properties {
+  min-width: 0;
+}
+.bg-properties {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.bg-properties label {
+  display: grid;
+  gap: 7px;
+}
+.bg-properties input[type="range"] {
+  padding: 0;
+  width: 100%;
+  min-height: 44px;
+}
+.bg-viewport {
+  max-height: 70dvh;
+  overflow: auto;
+  background-color: var(--surface, #201c28);
+  background-image: conic-gradient(
+    #9485aa20 25%,
+    transparent 0 50%,
+    #9485aa20 0 75%,
+    transparent 0
+  );
+  background-size: 24px 24px;
+  border: 1px solid var(--border, #9485aa40);
+  border-radius: 12px;
+  margin-top: 16px;
+}
+#bg-canvas {
+  display: block;
+  touch-action: none;
+  cursor: crosshair;
+}
+#bg-canvas:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -3px;
+}
+#image-background-mode .action-row {
+  flex-wrap: wrap;
+}
+#image-background-mode .button,
+#image-background-mode select {
+  min-height: 44px;
+}
+#bg-progress {
+  width: 100%;
+  accent-color: var(--accent);
+  height: 8px;
+  margin-top: 16px;
+}
+.bg-files {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 8px 0;
+}
+.bg-files .action-row {
+  flex-wrap: nowrap !important;
+  flex: 0 0 auto;
+  gap: 4px;
+}
+.bg-files button:first-child {
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bg-files .active {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 15%, transparent);
+}
+.bg-editor .action-row label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.bg-editor input[type="checkbox"] {
+  width: 20px;
+  min-height: 20px;
+}
+@media (max-width: 800px) {
+  .bg-workspace {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  #image-background-mode .panel {
+    padding: 16px;
+  }
+  .bg-viewport {
+    max-height: 55dvh;
+  }
+  .bg-properties .action-row > .button {
+    flex: 1 1 140px;
+  }
+}

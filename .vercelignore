@@ -9,3 +9,4 @@
 !**/vendor/sources/stockfish-js-19.0.1-source.tar.gz
 !**/vendor/sources/fairy-stockfish-1.1.12-source.tar.gz
 .env*
+!**/vendor/image-engine/sources/*.tar.gz

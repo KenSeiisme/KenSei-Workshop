@@ -1,0 +1,83 @@
+[
+  {
+    "id": "magick-wasm",
+    "repo": "dlemstra/magick-wasm",
+    "revision": "137a421b5d5f87747fb2d411c6c7d6db95e6065f",
+    "file": "magick-wasm-137a421b5d5f.tar.gz",
+    "url": "https://codeload.github.com/dlemstra/magick-wasm/tar.gz/137a421b5d5f87747fb2d411c6c7d6db95e6065f",
+    "size": 1329343,
+    "sha256": "efa382a4e72bfc63a6906f25d0236ac54139e3487b57af25083d3b06fe6148b1"
+  },
+  {
+    "id": "magick-native",
+    "repo": "dlemstra/Magick.Native",
+    "revision": "ce236bfba506817317517c3d6113b5566ecd03cd",
+    "file": "magick-native-ce236bfba506.tar.gz",
+    "url": "https://codeload.github.com/dlemstra/Magick.Native/tar.gz/ce236bfba506817317517c3d6113b5566ecd03cd",
+    "size": 73764,
+    "sha256": "dcd0e268fcf5fbda4dbf34cb00adf79ff40dd23e53ac1937b1777be637dfef25"
+  },
+  {
+    "id": "imagemagick",
+    "repo": "ImageMagick/ImageMagick",
+    "revision": "5d1bcc55f2c83bc2ff802118b7369756610f3ad4",
+    "file": "imagemagick-5d1bcc55f2c8.tar.gz",
+    "url": "https://codeload.github.com/ImageMagick/ImageMagick/tar.gz/5d1bcc55f2c83bc2ff802118b7369756610f3ad4",
+    "size": 14729957,
+    "sha256": "dfa138a2e55cd400789ec162209edf3675113b3ae95b7d4869495a606e614bbb"
+  },
+  {
+    "id": "dependencies",
+    "repo": "ImageMagick/Dependencies",
+    "revision": "8889f5cd9f0e0c1937a89350d95078d28a647a41",
+    "file": "dependencies-8889f5cd9f0e.tar.gz",
+    "url": "https://codeload.github.com/ImageMagick/Dependencies/tar.gz/8889f5cd9f0e0c1937a89350d95078d28a647a41",
+    "size": 22936,
+    "sha256": "66d37a8731642e28b13f448d8a27007ae2899f82894bd5aef02fe177298b95e4"
+  },
+  {
+    "id": "de265",
+    "repo": "ImageMagick/de265",
+    "revision": "5a0bf9f624d810de6af20e41ac3cfd92bf7de508",
+    "file": "de265-5a0bf9f624d8.tar.gz",
+    "url": "https://codeload.github.com/ImageMagick/de265/tar.gz/5a0bf9f624d810de6af20e41ac3cfd92bf7de508",
+    "size": 326375,
+    "sha256": "a6c6f0ba717bb2d317e44e055615f89cbe6a19102c49b7f1477076eaa97661ac"
+  },
+  {
+    "id": "heif",
+    "repo": "ImageMagick/heif",
+    "revision": "498042a72e805c50e5e84b57e15327f3cfdf6a63",
+    "file": "heif-498042a72e80.tar.gz",
+    "url": "https://codeload.github.com/ImageMagick/heif/tar.gz/498042a72e805c50e5e84b57e15327f3cfdf6a63",
+    "size": 2372635,
+    "sha256": "3c4febbbe877b732c794a001c5966d1dd517af90d5330a54d14b16f8348170ef"
+  },
+  {
+    "id": "glib",
+    "repo": "ImageMagick/glib",
+    "revision": "ea0118ca0d408473d320b21262a1cdc6ce3e5f40",
+    "file": "glib-ea0118ca0d40.tar.gz",
+    "url": "https://codeload.github.com/ImageMagick/glib/tar.gz/ea0118ca0d408473d320b21262a1cdc6ce3e5f40",
+    "size": 8322548,
+    "sha256": "c797ca6e45da4df7fdf7b4da4889cc7484bca2448bf03c3c1c00fe5d38104fb3"
+  },
+  {
+    "id": "lqr",
+    "repo": "ImageMagick/lqr",
+    "revision": "a2e9e8b5b41bf0569f51482707a12d354a086f3a",
+    "file": "lqr-a2e9e8b5b41b.tar.gz",
+    "url": "https://codeload.github.com/ImageMagick/lqr/tar.gz/a2e9e8b5b41bf0569f51482707a12d354a086f3a",
+    "size": 550036,
+    "sha256": "a543255184370596adff8522e585df53d3f9088c0fc351073fc1c4b8a2df54d2"
+  },
+  {
+    "id": "raw",
+    "repo": "ImageMagick/raw",
+    "revision": "71399d76efc3fa915bf3fb01ddede994b549a80a",
+    "file": "raw-71399d76efc3.tar.gz",
+    "url": "https://codeload.github.com/ImageMagick/raw/tar.gz/71399d76efc3fa915bf3fb01ddede994b549a80a",
+    "size": 613192,
+    "sha256": "78244d0dfb43d46399763b89efe4b24483d85b43f3b79b83712e3322432c76b0"
+  }
+]

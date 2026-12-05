@@ -9,7 +9,7 @@
           accept="image/jpeg,image/png,image/webp"
       /></label>
       <p class="muted small">
-        One JPG / PNG / WebP · 20 MB · 40 megapixels. Edit state stays on this
+        One supported image · 20 MB · 40 megapixels. Edit state stays on this
         page and is excluded from saved presets.
       </p>
       <div id="edit-cropper" class="edit-cropper"></div>
@@ -57,6 +57,11 @@
           max="100"
           value="85" /></label
       ><label
+        >Background color for JPG / BMP<input
+          id="edit-background"
+          type="color"
+          value="#ffffff" /></label
+      ><label
         >Text watermark (optional)<input
           id="edit-watermark"
           maxlength="100" /></label
@@ -103,3 +108,5 @@
     </section>
   </div>
 </div>
+
+<div id="image-background-mode" hidden></div>

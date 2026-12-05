@@ -1,3 +1,4 @@
+import { IMAGE_FORMATS } from "./image-formats.js";
 export function validateImageRecipe(s = {}) {
   const number = (v, min, max, fallback) => {
     v = Number(v ?? fallback);
@@ -8,7 +9,7 @@ export function validateImageRecipe(s = {}) {
   const rotation = number(s.rotation, 0, 270, 0);
   if (rotation % 90) throw Error("Use a 90 degree rotation.");
   const format = s.format || "image/webp";
-  if (!["image/png", "image/jpeg", "image/webp"].includes(format))
+  if (!IMAGE_FORMATS.some((x) => x[0] === format))
     throw Error("Unsupported image format.");
   return {
     orientation: !!s.orientation,
@@ -32,6 +33,9 @@ export function validateImageRecipe(s = {}) {
       : "bottom-right",
     encode: s.encode !== false,
     format,
+    backgroundColor: /^#[a-f0-9]{6}$/i.test(s.backgroundColor)
+      ? s.backgroundColor
+      : "#ffffff",
     quality: number(s.quality, 0.1, 1, 0.8),
     targetKiB: number(s.targetKiB, 0, 20480, 0),
   };

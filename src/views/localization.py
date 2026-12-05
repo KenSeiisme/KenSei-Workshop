@@ -309,7 +309,7 @@ def styles(route):
         }:
             files.append("visual-studios.css")
         if slug == "image-studio":
-            files.append("image-steps.css")
+            files.extend(["image-steps.css", "image-background.css"])
         if slug == "video-studio":
             files.append("video-studio.css")
         if slug == "grade-planner":
@@ -427,6 +427,10 @@ def source_files(route):
         )
     if route in {"games/go", "games/chess", "games/xiangqi"}:
         files.add("src/games/board-review.js")
+    if route == "tools/image-studio":
+        files.update(
+            {"src/tools/image-background-worker.js", "src/tools/image-codec-worker.js"}
+        )
     if route.startswith("tools/"):
         advanced = "src/tools/advanced-" + route.split("/")[-1] + ".js"
         if (ROOT / advanced).is_file():

@@ -1,6 +1,7 @@
 allowBuilds:
   canvas: false
   esbuild: true
+  protobufjs: false
   tesseract.js: false
 minimumReleaseAgeExclude:
   - mediabunny@1.66.1

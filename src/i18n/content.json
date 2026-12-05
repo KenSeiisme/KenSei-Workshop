@@ -5,8 +5,8 @@
       "zh-Hant": "圖片工作室"
     },
     "description": {
-      "en": "Batch recipes for crop, resize, watermark and target-size compression, with per-image control.",
-      "zh-Hant": "以批次配方裁切、縮放、加浮水印及壓縮至目標大小，並可逐張調整。"
+      "en": "Convert image formats, remove backgrounds locally, and batch crop, resize or watermark images.",
+      "zh-Hant": "在本機轉換圖片格式、移除背景，並批次裁切、縮放或加上浮水印。"
     },
     "aliases": [
       "image",
@@ -26,7 +26,16 @@
       "圖片轉換",
       "jpg",
       "png",
-      "webp"
+      "webp",
+      "background removal",
+      "remove background",
+      "HEIC",
+      "AVIF",
+      "JXL",
+      "去背景",
+      "去背",
+      "格式转换",
+      "格式轉換"
     ]
   },
   "tools/qr-studio": {

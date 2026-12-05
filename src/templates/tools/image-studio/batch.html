@@ -22,7 +22,8 @@
         Choose images
       </button>
       <small id="image-upload-limits"
-        >JPG, PNG or WebP · 20 MB each · 100 MB total</small
+        >Images · 20 files · 20 MB each · 100 MB total · 40 megapixels per
+        image.</small
       >
     </div>
     <p id="image-info" class="muted small" role="status">
@@ -86,6 +87,17 @@
     <p class="muted small">Each image keeps its own aspect ratio.</p>
     <p id="format-note" class="muted small">
       WebP balances size and image quality.
+    </p>
+    <label
+      >Background color for JPG / BMP<input
+        id="image-background"
+        type="color"
+        value="#ffffff"
+        data-lock
+    /></label>
+    <p class="muted small">
+      Outputs are 8-bit sRGB without EXIF or GPS. HEIC / HEIF and safe SVG are
+      input only. Animation imports one confirmed frame.
     </p>
     <button
       class="button primary full-width"

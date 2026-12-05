@@ -1,5 +1,15 @@
+import {
+  studioImage as image,
+  imagePreview,
+  encodeImage,
+  setupImageFormats,
+  imageExtension,
+  opaqueFormat,
+  lossyFormat,
+  IMAGE_ACCEPT,
+} from "./image-codecs.js";
 import { sendControl } from "./handoff.js";
-import { $, image, canvasBlob, download, status } from "./common.js";
+import { $, canvasBlob, download, status } from "./common.js";
 import { uiText, uiError } from "../site/ui.js";
 
 let cropper = null,
@@ -8,6 +18,7 @@ let cropper = null,
   revision = 0,
   previewURL = null,
   previewBlob = null,
+  previewName = null,
   sourceURL = null;
 function applyRatio() {
   if (!selection) return;
@@ -45,14 +56,19 @@ const note = (s, error = false) => {
   uiText($("#edit-status"), s);
   $("#edit-status").classList.toggle("error-text", error);
 };
-function clear() {
+function clear(replace = false) {
+  if (!replace && previewBlob) {
+    document.querySelector("#image-edit-send")?.remove();
+    uiText($("#edit-download"), "Download previous result");
+    return;
+  }
   if (previewURL) URL.revokeObjectURL(previewURL);
   previewURL = previewBlob = null;
   document.querySelector("#image-edit-send")?.remove();
   $("#edit-preview").hidden = true;
   $("#edit-download").disabled = true;
 }
-const modes = ["batch", "edit", "steps"];
+const modes = ["batch", "edit", "background", "steps"];
 for (const mode of modes)
   $("#image-mode-" + mode).onclick = async () => {
     for (const name of modes) {
@@ -62,6 +78,13 @@ for (const mode of modes)
         String(name === mode),
       );
     }
+    if (mode === "background")
+      try {
+        const bg = await import("./image-background.js");
+        await bg.init();
+      } catch (error) {
+        status(uiError(error), true);
+      }
     if (mode === "steps")
       try {
         await import("./image-steps.js");
@@ -84,12 +107,13 @@ $("#edit-file").onchange = async (e) => {
   const token = ++revision;
   clear();
   try {
-    await image(f);
+    const decoded = await image(f);
+    const sourceBlob = await imagePreview(decoded, 12000);
     const { default: Cropper } = await import("/vendor/cropper.js");
     if (token !== revision) return;
     cropper?.destroy();
     if (sourceURL) URL.revokeObjectURL(sourceURL);
-    sourceURL = URL.createObjectURL(f);
+    sourceURL = URL.createObjectURL(sourceBlob);
     const element = new Image();
     element.src = sourceURL;
     await element.decode();
@@ -182,10 +206,10 @@ $("#edit-run").onclick = async () => {
       ctx = canvas.getContext("2d");
     if (!ctx) throw Error("Canvas drawing is unavailable in this browser.");
     const format = $("#edit-format").value;
-    if (format === "image/jpeg") {
+    if (opaqueFormat(format)) {
       ctx.save();
       ctx.globalCompositeOperation = "destination-over";
-      ctx.fillStyle = "#fff";
+      ctx.fillStyle = $("#edit-background").value;
       ctx.fillRect(0, 0, width, height);
       ctx.restore();
     }
@@ -227,16 +251,22 @@ $("#edit-run").onclick = async () => {
       );
       ctx.restore();
     }
-    const blob = await canvasBlob(
+    const blob = await encodeImage(
       canvas,
       format,
       Number($("#edit-quality").value) / 100,
     );
+    const viewBlob = await imagePreview(canvas);
     canvas.width = canvas.height = 0;
     if (token !== revision) return;
-    clear();
+    clear(true);
     previewBlob = blob;
-    previewURL = URL.createObjectURL(blob);
+    previewName =
+      (current?.name.replace(/\.[^.]+$/, "") || "image") +
+      "-edited." +
+      imageExtension(blob.type);
+    uiText($("#edit-download"), "Download edit ↓");
+    previewURL = URL.createObjectURL(viewBlob);
     $("#edit-preview").src = previewURL;
     $("#edit-preview").hidden = false;
     $("#edit-download").disabled = false;
@@ -249,9 +279,7 @@ $("#edit-run").onclick = async () => {
             [previewBlob],
             (current?.name.replace(/\.[^.]+$/, "") || "image") +
               "-edited." +
-              { "image/png": "png", "image/jpeg": "jpg", "image/webp": "webp" }[
-                previewBlob.type
-              ],
+              imageExtension(previewBlob.type),
             { type: previewBlob.type },
           ),
         ],
@@ -275,15 +303,7 @@ $("#edit-run").onclick = async () => {
   }
 };
 $("#edit-download").onclick = () => {
-  if (previewBlob)
-    download(
-      previewBlob,
-      (current?.name.replace(/\.[^.]+$/, "") || "image") +
-        "-edited." +
-        { "image/png": "png", "image/jpeg": "jpg", "image/webp": "webp" }[
-          $("#edit-format").value
-        ],
-    );
+  if (previewBlob) download(previewBlob, previewName);
 };
 window.addEventListener("pagehide", (e) => {
   if (!e.persisted) {
@@ -291,4 +311,18 @@ window.addEventListener("pagehide", (e) => {
     if (sourceURL) URL.revokeObjectURL(sourceURL);
     if (previewURL) URL.revokeObjectURL(previewURL);
   }
+});
+
+setupImageFormats($("#edit-format"));
+$("#edit-file").accept = IMAGE_ACCEPT;
+$("#edit-format").addEventListener("change", () => {
+  $("#edit-quality").disabled = !lossyFormat($("#edit-format").value);
+});
+$("#edit-background").addEventListener("input", clear);
+window.addEventListener("image-use-in-edit", (event) => {
+  const dt = new DataTransfer();
+  dt.items.add(event.detail.file);
+  $("#edit-file").files = dt.files;
+  $("#image-mode-edit").click();
+  $("#edit-file").dispatchEvent(new Event("change"));
 });

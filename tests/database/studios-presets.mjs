@@ -106,6 +106,32 @@ for (const [tool, kind] of [
       ],
     ),
   );
+const background = {
+  tool: "image-studio",
+  name: "Cutout",
+  recipe: {
+    version: 2,
+    kind: "background",
+    settings: {
+      model: "high",
+      background: "transparent",
+      color: "#ffffff",
+      feather: 1,
+    },
+  },
+};
+await as("authenticated", a, () =>
+  db.query(
+    "insert into public.workspace_items(user_id,id,type,data) values($1,'cutout','preset',$2)",
+    [a, JSON.stringify(background)],
+  ),
+);
+const restored = (
+  await as("authenticated", a, () =>
+    db.query("select data from public.workspace_items where id='cutout'"),
+  )
+).rows[0].data;
+assert.deepEqual(restored, background);
 assert.equal(
   (
     await as("authenticated", b, () =>

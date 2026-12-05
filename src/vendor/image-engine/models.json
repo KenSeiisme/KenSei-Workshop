@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "runtime": "onnxruntime-web@1.31.1",
+  "runtimeBytes": 28747738,
+  "models": {
+    "high": {
+      "id": "high",
+      "side": 512,
+      "source": "https://huggingface.co/clevr-tools/birefnet-lite-web/resolve/f01535dcce4c28a8688ee631ca15719b779b3f86/birefnet_lite_512_fp16w.onnx",
+      "license": "MIT",
+      "label": "BiRefNet Lite 512",
+      "size": 101066931,
+      "sha256": "20e3fb3e7bbb75e0b4f152759413a6ab19a599a1c2e1db7ce7741792eaf639fb",
+      "parts": [
+        {
+          "name": "high-20e3fb3e7bbb-1.bin",
+          "size": 16777216,
+          "sha256": "6fc4245d09f2bb025d17b61db9324c7f1c7c5c0073debf45febbad9d854f3c27"
+        },
+        {
+          "name": "high-20e3fb3e7bbb-2.bin",
+          "size": 16777216,
+          "sha256": "70e637dd1004e555ae2b9ac39bffadc7d3fd8e6eaa26f9a767d055b3086d9f09"
+        },
+        {
+          "name": "high-20e3fb3e7bbb-3.bin",
+          "size": 16777216,
+          "sha256": "04096dc9f0f8020f1359249df33ab79f0475923ada7e6fb7e1e804a87b283589"
+        },
+        {
+          "name": "high-20e3fb3e7bbb-4.bin",
+          "size": 16777216,
+          "sha256": "1afd86253d14568ebe7fae4611601bbef3aa38aa90648f6232395438429163b6"
+        },
+        {
+          "name": "high-20e3fb3e7bbb-5.bin",
+          "size": 16777216,
+          "sha256": "134fba8f1298abea62a780c9bcf42e8e44cf87c2b7e56af19d65c03a2d0718c1"
+        },
+        {
+          "name": "high-20e3fb3e7bbb-6.bin",
+          "size": 16777216,
+          "sha256": "22d13cd476a64d76f7366500e43dedce06ed1e4ddcf9f0533102290e28ac3c4d"
+        },
+        {
+          "name": "high-20e3fb3e7bbb-7.bin",
+          "size": 403635,
+          "sha256": "a4263d421e4ef3c969da4cee5ec5d21f76f05a7f95e486a4db2d7e4d304700f6"
+        }
+      ]
+    },
+    "lite": {
+      "id": "lite",
+      "side": 320,
+      "source": "https://github.com/danielgatis/rembg/releases/download/v0.0.0/u2netp.onnx",
+      "license": "Apache-2.0",
+      "label": "U²-Net small",
+      "size": 4574861,
+      "sha256": "309c8469258dda742793dce0ebea8e6dd393174f89934733ecc8b14c76f4ddd8",
+      "parts": [
+        {
+          "name": "lite-309c8469258d-1.bin",
+          "size": 4574861,
+          "sha256": "309c8469258dda742793dce0ebea8e6dd393174f89934733ecc8b14c76f4ddd8"
+        }
+      ]
+    }
+  }
+}
