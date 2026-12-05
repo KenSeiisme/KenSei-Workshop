@@ -77,6 +77,12 @@ with tempfile.TemporaryDirectory(prefix="structure-", dir=qa) as temporary:
                 continue
             relative = path.relative_to(SOURCE / source)
             assert digest(path) == digest(output / public / relative), str(relative)
+    for entry in json.loads(
+        (SOURCE / "vendor/image-engine/sources.json").read_text(encoding="utf-8")
+    ):
+        archive = output / "vendor/image-engine/sources" / entry["file"]
+        assert archive.is_file(), entry["file"]
+        assert digest(archive) == entry["sha256"], entry["file"]
     for forbidden in (
         ".env.local",
         "src",

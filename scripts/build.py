@@ -3,6 +3,7 @@
 from pathlib import Path
 from html import escape
 import json
+import hashlib
 import shutil
 import sys
 import argparse
@@ -109,6 +110,21 @@ if not arguments.pages_only:
             )
         (OUT / "vendor/sources").mkdir(parents=True, exist_ok=True)
         shutil.copy2(archive, OUT / "vendor/sources" / archive.name)
+
+    # 只公開清單內的固定圖片引擎來源，並在建置時驗證完整性。
+    image_sources = SOURCE / "vendor/image-engine"
+    for entry in json.loads(
+        (image_sources / "sources.json").read_text(encoding="utf-8")
+    ):
+        name = entry["file"]
+        if Path(name).name != name:
+            raise ValueError("Invalid image source archive path")
+        archive = image_sources / "sources" / name
+        if hashlib.sha256(archive.read_bytes()).hexdigest() != entry["sha256"]:
+            raise ValueError("Image source archive checksum mismatch: " + name)
+        target = OUT / "vendor/image-engine/sources" / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(archive, target)
 
 
 # 靜態模板與動態內容共用一份 SVG 圖示定義。

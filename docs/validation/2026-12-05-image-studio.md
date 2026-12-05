@@ -42,6 +42,7 @@ structure, CI and deployment results are recorded at release below.
 ## Limits and remaining manual checks
 
 - Real Android performance/touch editing and device memory pressure remain pending.
+- Both real models also completed in WebKit (one run ~4.3s / ~37.6s). Firefox lightweight completed (~13s), while high quality exceeded the 60s CPU limit. A shortened-deadline recovery test retained a byte-identical previous PNG and successfully reran the real lightweight model. This is a high-quality CPU performance limitation, not a successful Firefox high-quality result.
 - Headless verification exercised CPU fallback. Physical GPU/WebGPU performance is
   not claimed as verified.
 - Quality is model-dependent; no claim of perfect hair/glass separation. Existing
@@ -57,3 +58,12 @@ Its Vercel preview built successfully; both language pages and the fixed model
 manifest returned HTTP 200. Subsequent refinements add per-image status and
 exclusive/cancellable editing. Final commit checks and deployment evidence are
 tracked in [PR #7](https://github.com/KenSeiisme/KenSei-Workshop/pull/7).
+
+Production commit `5c10ee1` was verified at the public domain: all nine real format
+outputs, animation/page imports, cancellation and both actual models passed; one
+run took ~4.3s / ~35.0s. Test Analytics was suppressed and account configuration
+was mocked; this does not claim live Google save verification. The final resource
+check found the build's general `.tar.gz` exclusion omitted new source archives.
+An explicit manifest/hash-checked copy and clean-output assertions now cover all
+nine corresponding-source downloads. The UI and image processing code are unchanged
+by this packaging correction.
