@@ -104,3 +104,13 @@
     flex: 1 1 140px;
   }
 }
+
+.bg-file-state {
+  white-space: nowrap;
+}
+.bg-file-state[data-state="ready"] {
+  color: var(--accent);
+}
+.bg-file-state[data-state="error"] {
+  color: var(--danger, #d991a8);
+}

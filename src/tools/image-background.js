@@ -348,6 +348,14 @@ export async function init() {
       label.classList.toggle("active", i === active);
       label.setAttribute("aria-pressed", String(i === active));
       label.dataset.bgFile = i;
+      label.disabled = busy;
+      const state = el(
+        "span",
+        x.error ? "Processing failed" : x.mask ? "Mask ready" : "Waiting",
+        { class: "bg-file-state small" },
+      );
+      if (x.error) state.title = String(x.error);
+      state.dataset.state = x.error ? "error" : x.mask ? "ready" : "waiting";
       const remove = button("Remove", () => {
         if (busy) return;
         items.splice(i, 1);
@@ -360,10 +368,12 @@ export async function init() {
           actions();
         }
       });
-      list.append(row(label, remove));
+      remove.disabled = busy;
+      list.append(row(label, state, remove));
     });
   }
   async function selectItem(index) {
+    if (busy) return;
     const token = ++sourceGeneration;
     setBusy(true);
     cancelImageCodec();
@@ -564,11 +574,13 @@ export async function init() {
           const img = entry === item() ? source : await studioImage(entry.file);
           const result = await infer(entry, img);
           if (token !== generation) break;
+          delete entry.error;
           entry.mask = result.mask;
           entry.side = result.side;
           entry.history.reset();
           entry.version++;
           entry.backend = result.backend;
+          renderFiles();
           if (entry === item()) paint();
           message(
             uiMsg(
@@ -578,6 +590,7 @@ export async function init() {
         } catch (e) {
           if (token !== generation) break;
           entry.error = String(e.message);
+          renderFiles();
           message(uiError(e), true);
           if (!all) break;
         }

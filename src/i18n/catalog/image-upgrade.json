@@ -350,5 +350,9 @@
   "m_0b38d607a8b3": {
     "en": "Download current results, then choose a smaller batch.",
     "zh-Hant": "請下載目前的結果，再選擇較小的批次。"
+  },
+  "m_b310796fe0e1": {
+    "en": "Mask ready",
+    "zh-Hant": "遮罩已就緒"
   }
 }
