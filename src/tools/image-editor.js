@@ -7,9 +7,10 @@ import {
   opaqueFormat,
   lossyFormat,
   IMAGE_ACCEPT,
+  cancelImageCodec,
 } from "./image-codecs.js";
 import { sendControl } from "./handoff.js";
-import { $, canvasBlob, download, status } from "./common.js";
+import { $, download, status } from "./common.js";
 import { uiText, uiError } from "../site/ui.js";
 
 let cropper = null,
@@ -20,6 +21,45 @@ let cropper = null,
   previewBlob = null,
   previewName = null,
   sourceURL = null;
+let editing = false,
+  savedControls = [];
+const cancelEdit = document.createElement("button");
+cancelEdit.id = "edit-cancel";
+cancelEdit.type = "button";
+cancelEdit.className = "button secondary";
+cancelEdit.hidden = true;
+uiText(cancelEdit, "Cancel");
+$("#edit-run").after(cancelEdit);
+function setEditing(value) {
+  editing = value;
+  document
+    .querySelector("[data-tool]")
+    ?.setAttribute("aria-busy", String(value));
+  $("#edit-cropper").inert = value;
+  if (value) {
+    savedControls = [
+      ...document.querySelectorAll(
+        "#image-edit-mode input,#image-edit-mode select,#image-edit-mode button,.image-mode-tabs button",
+      ),
+    ]
+      .filter((n) => n !== cancelEdit)
+      .map((n) => [n, n.disabled]);
+    for (const [n] of savedControls) n.disabled = true;
+  } else {
+    for (const [n, disabled] of savedControls) n.disabled = disabled;
+    savedControls = [];
+    $("#edit-run").disabled = !cropper;
+    $("#edit-download").disabled = !previewBlob;
+  }
+  cancelEdit.hidden = !value;
+  cancelEdit.disabled = false;
+}
+cancelEdit.onclick = () => {
+  revision++;
+  cancelImageCodec();
+  cancelEdit.disabled = true;
+  note("Cancelled. Finished images remain available.");
+};
 function applyRatio() {
   if (!selection) return;
   const ratio =
@@ -103,11 +143,13 @@ function dimensions() {
 $("#edit-file").onchange = async (e) => {
   const f = e.target.files[0];
   e.target.value = "";
-  if (!f) return;
+  if (!f || editing) return;
   const token = ++revision;
+  setEditing(true);
   clear();
   try {
     const decoded = await image(f);
+    if (token !== revision) return;
     const sourceBlob = await imagePreview(decoded, 12000);
     const { default: Cropper } = await import("/vendor/cropper.js");
     if (token !== revision) return;
@@ -137,11 +179,14 @@ $("#edit-file").onchange = async (e) => {
         " · Image ready. Drag the crop area, then preview the exported result.",
     );
   } catch (e) {
+    if (token !== revision) return;
     note(
       e.message ||
         "This image editor could not load. Batch processing remains available.",
       true,
     );
+  } finally {
+    setEditing(false);
   }
 };
 $("#edit-ratio").onchange = applyRatio;
@@ -185,7 +230,10 @@ for (const id of [
 ])
   $("#" + id).addEventListener("input", clear);
 $("#edit-run").onclick = async () => {
+  if (editing) return;
   const token = ++revision;
+  setEditing(true);
+  let pendingCanvas;
   try {
     if (!selection || !current) throw Error("Choose an image first.");
     const width = +$("#edit-width").value,
@@ -202,9 +250,16 @@ $("#edit-run").onclick = async () => {
       throw Error("Use dimensions up to 12,000 px and 40 megapixels.");
     $("#edit-run").disabled = true;
     note("Rendering your edit locally…");
-    const canvas = await selection.$toCanvas({ width, height }),
+    const canvas = (pendingCanvas = await selection.$toCanvas({
+        width,
+        height,
+      })),
       ctx = canvas.getContext("2d");
     if (!ctx) throw Error("Canvas drawing is unavailable in this browser.");
+    if (token !== revision) {
+      canvas.width = 0;
+      return;
+    }
     const format = $("#edit-format").value;
     if (opaqueFormat(format)) {
       ctx.save();
@@ -256,6 +311,7 @@ $("#edit-run").onclick = async () => {
       format,
       Number($("#edit-quality").value) / 100,
     );
+    if (token !== revision) return;
     const viewBlob = await imagePreview(canvas);
     canvas.width = canvas.height = 0;
     if (token !== revision) return;
@@ -297,9 +353,10 @@ $("#edit-run").onclick = async () => {
         " KB.",
     );
   } catch (e) {
-    note("Edit could not export. " + e.message, true);
+    if (token === revision) note("Edit could not export. " + e.message, true);
   } finally {
-    $("#edit-run").disabled = !cropper;
+    if (pendingCanvas) pendingCanvas.width = pendingCanvas.height = 0;
+    setEditing(false);
   }
 };
 $("#edit-download").onclick = () => {

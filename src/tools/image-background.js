@@ -1,10 +1,11 @@
-import { $, canvasBlob, download, zip } from "./common.js";
+import { $, download, zip } from "./common.js";
 import { el, button, field, row, select } from "./advanced-ui.js";
 import {
   studioImage,
   inspectImage,
   IMAGE_ACCEPT,
   cancelImageCodec,
+  encodeImage,
 } from "./image-codecs.js";
 import { maskHistory, composeMask } from "./image-mask.js";
 import { recipeControls } from "./studio-recipes.js";
@@ -21,6 +22,7 @@ export async function init() {
     manifest,
     worker,
     busy = false,
+    exporting = false,
     generation = 0,
     sourceGeneration = 0,
     currentStroke = null,
@@ -293,6 +295,9 @@ export async function init() {
   }
   function setBusy(value) {
     busy = value;
+    document
+      .querySelector("[data-tool]")
+      ?.setAttribute("aria-busy", String(value));
     for (const n of [
       choose,
       useSelected,
@@ -473,7 +478,8 @@ export async function init() {
     cancelInference = null;
     worker?.terminate();
     worker = null;
-    setBusy(false);
+    if (!exporting) setBusy(false);
+    else cancel.disabled = true;
     message(uiMsg("Cancelled. Images and completed masks have been kept."));
   }
   async function infer(entry, image) {
@@ -608,7 +614,10 @@ export async function init() {
     if (!source || !item() || busy) return;
     const entry = item(),
       version = entry.version,
-      settings = stamp();
+      settings = stamp(),
+      token = ++generation;
+    exporting = true;
+    setBusy(true);
     let canvas;
     try {
       canvas = composeMask(source, entry, source.width, source.height, {
@@ -616,8 +625,13 @@ export async function init() {
         color: color.value,
         feather: +feather.value,
       });
-      const blob = await canvasBlob(canvas, "image/png");
-      if (entry !== item() || entry.version !== version || settings !== stamp())
+      const blob = await encodeImage(canvas, "image/png");
+      if (
+        token !== generation ||
+        entry !== item() ||
+        entry.version !== version ||
+        settings !== stamp()
+      )
         return;
       if (
         items.reduce(
@@ -645,8 +659,10 @@ export async function init() {
       message(uiMsg("PNG ready. Download it or continue in another editor."));
       return value;
     } catch (e) {
-      message(uiError(e), true);
+      if (token === generation) message(uiError(e), true);
     } finally {
+      exporting = false;
+      setBusy(false);
       if (canvas) canvas.width = 0;
     }
   }

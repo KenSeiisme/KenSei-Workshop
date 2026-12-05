@@ -179,6 +179,49 @@ fs.mkdirSync(output, { recursive: true });
       await p.locator("#image-download").getAttribute("download"),
       /\.tif$/,
     );
+
+    await p.locator("#image-mode-edit").click();
+    await p.locator("#edit-file").setInputFiles({
+      name: "edit.png",
+      mimeType: "image/png",
+      buffer: Buffer.from(formats.find((x) => x.ext === "png").bytes),
+    });
+    await p.waitForFunction(
+      () => !document.querySelector("#edit-run").disabled,
+    );
+    await p.locator("#edit-run").click();
+    await p.waitForFunction(
+      () => !document.querySelector("#edit-download").disabled,
+    );
+    const oldEdit = await p.locator("#edit-preview").getAttribute("src");
+    await p.evaluate(() => {
+      window.__originalImageBlob = HTMLCanvasElement.prototype.toBlob;
+      window.__deferNextImageBlob = true;
+      HTMLCanvasElement.prototype.toBlob = function (callback, ...args) {
+        if (window.__deferNextImageBlob) {
+          window.__deferNextImageBlob = false;
+          window.__releaseImageBlob = () =>
+            window.__originalImageBlob.call(this, callback, ...args);
+        } else window.__originalImageBlob.call(this, callback, ...args);
+      };
+    });
+    await p.locator("#edit-run").click();
+    await p.waitForFunction(() => !!window.__releaseImageBlob);
+    assert(await p.locator("#image-mode-background").isDisabled());
+    assert(await p.locator("#edit-file").isDisabled());
+    await p.locator("#edit-cancel").click();
+    await p.evaluate(() => {
+      window.__releaseImageBlob();
+      HTMLCanvasElement.prototype.toBlob = window.__originalImageBlob;
+    });
+    await p.waitForFunction(
+      () => !document.querySelector("#edit-run").disabled,
+    );
+    assert.equal(await p.locator("#edit-preview").getAttribute("src"), oldEdit);
+    assert.equal(await p.locator("#edit-download").isDisabled(), false);
+    console.log(
+      "PASS edit export locks competing modes and cancellation keeps the previous valid result",
+    );
     await p.locator("#image-mode-background").click();
     await p.locator("#bg-file").waitFor({ state: "attached" });
     assert(
@@ -262,6 +305,10 @@ fs.mkdirSync(output, { recursive: true });
     );
     await p.locator("#bg-run").click();
     await waiting;
+    assert.equal(
+      await p.locator("[data-tool]").getAttribute("aria-busy"),
+      "true",
+    );
     await p.locator("#bg-cancel").click();
     release();
     await context.unroute("**/image-engine/models/*.bin");
